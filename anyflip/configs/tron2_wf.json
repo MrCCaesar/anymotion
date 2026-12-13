@@ -1,0 +1,109 @@
+{
+  "extends": "assets/tron2_wf/robot.json",
+  "sim": {
+    "friction": [
+      0.8,
+      0.005,
+      0.0001
+    ],
+    "condim": 6,
+    "solref": [
+      0.01,
+      1
+    ]
+  },
+  "mimic": {
+    "iterations": 8000
+  },
+  "targets": [
+    {
+      "id": "stand_jump",
+      "start": "stand",
+      "end": "stand",
+      "middle": {
+        "action": "jump",
+        "yaw": 0.0
+      }
+    },
+    {
+      "id": "stand_jump_yaw180",
+      "start": "stand",
+      "end": "stand",
+      "middle": {
+        "action": "jump",
+        "yaw": 180.0
+      }
+    },
+    {
+      "id": "stand_jump_yaw360",
+      "start": "stand",
+      "end": "stand",
+      "middle": {
+        "action": "jump",
+        "yaw": 360.0
+      }
+    },
+    {
+      "id": "stand_back360",
+      "start": "stand",
+      "end": "stand",
+      "middle": {
+        "action": "pitch",
+        "direction": "back",
+        "winding": 0
+      }
+    },
+    {
+      "id": "stand_back360_twist180",
+      "start": "stand",
+      "end": "stand",
+      "middle": {
+        "action": "twist",
+        "direction": "back",
+        "winding": 0,
+        "yaw": 180.0
+      }
+    },
+    {
+      "id": "stand_front360",
+      "start": "stand",
+      "end": "stand",
+      "middle": {
+        "action": "pitch",
+        "direction": "front",
+        "winding": 0
+      }
+    },
+    {
+      "id": "stand_front360_twist180",
+      "start": "stand",
+      "end": "stand",
+      "middle": {
+        "action": "twist",
+        "direction": "front",
+        "winding": 0,
+        "yaw": 180.0
+      }
+    },
+    {
+      "id": "stand_left360",
+      "start": "stand",
+      "end": "stand",
+      "middle": {
+        "action": "roll",
+        "direction": "left",
+        "winding": 0
+      }
+    },
+    {
+      "id": "stand_right360",
+      "start": "stand",
+      "end": "stand",
+      "middle": {
+        "action": "roll",
+        "direction": "right",
+        "winding": 0
+      }
+    }
+  ]
+}

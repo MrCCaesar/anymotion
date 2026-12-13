@@ -1,0 +1,725 @@
+\ifx\XeTeXversion\undefined\pdfoutput=1\fi
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\ifx\XeTeXversion\undefined\usepackage[utf8]{inputenc}\fi
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[letterpaper,margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+
+\makeatletter\newcommand{\tabinput}[1]{\@@input #1 }\makeatother
+\captionsetup{font=small,labelfont=bf,margin=0.5em}
+\setlist{itemsep=2pt,topsep=4pt}
+\emergencystretch=1.5em
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.8}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\SO}{\mathrm{SO}(3)}
+\newcommand{\SU}{\mathrm{SU}(2)}
+
+% Verification suite counts (synced with tests/ on 2026-12-15)
+\newcommand{\NumSympyProofs}{28}
+\newcommand{\NumInvTests}{56}
+\newcommand{\NumPropTests}{33}
+\newcommand{\NumUnifiedTests}{7}
+\newcommand{\NumTotalTests}{168}
+
+% Script-generated numbers (paper/figures/scripts/make_all.sh).
+\input{figures/numbers_anyto.tex}
+\input{figures/numbers_to.tex}
+\input{figures/numbers_tracker.tex}
+\input{figures/numbers_proj.tex}
+\input{figures/numbers_wheels.tex}
+\input{figures/numbers_abl.tex}
+\input{figures/numbers_anytask.tex}
+\input{figures/numbers_tn.tex}
+\input{figures/numbers_tn_wallbounce.tex}
+\input{figures/numbers_s2.tex}
+
+\title{\textbf{AnyMotion: One Declarative Trajectory Optimizer for Cross-Morphology Acrobatics and Multi-Body Tasks}}
+\author{Ziqi Fan}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+We present \textbf{AnyMotion}, an open framework for synthesizing and tracking physically consistent whole-body motion across legged, wheeled, humanoid, and coupled multi-body robots under strictly one-way dependencies (\texttt{anyto}~$\leftarrow$~\{\texttt{anyflip}, \texttt{anytask}\}). \textbf{AnyTO} is a pure-Python/CasADi direct-collocation engine built on a typed declarative IR (\texttt{MotionSpec}), one compiler (\texttt{compile\_motion}), and one frozen Froude-nondimensionalized cost (\texttt{DimensionlessCostCfg()}) with zero untyped callbacks (\texttt{n\_custom\_constraints = 0}). All $504$ tasks compile to a sparse $\R^3\times\SO$ Hermite--Simpson NLP with a fourth-order body-frame Magnus update, wheel and rounded-hand contact-patch rolling moments, adaptive four-node interior envelope collocation with Froude-scaled interior base-wrench regularization, two Gauss--Legendre ringing-damping nodes, parametric runtime block compilation (\texttt{NLP.params} + \texttt{\anytoCacheVer} auto-JIT), and exact sagittal mirror reduction ($1.77\text{--}1.97\times$ fewer variables on $236/489$ stunts), audited at $250$\,Hz via vectorized C kernels and verified by \NumSympyProofs{} SymPy proofs and $34$ numbered invariants (\texttt{I01}--\texttt{I34}), \NumPropTests{} Hypothesis suites (\texttt{B01}--\texttt{B30}), and bilateral canary regression gates (\NumTotalTests{} tests). \textbf{AnyFlip} compiles three-word commands into \statTotalN{} stunts across eight robots ($6$--$29$\,DoF), reaching \textbf{\statTotalConv/\statTotalN{} ($100\%$)} cold-start \texttt{Solve\_Succeeded} convergence in \statTotalCpuH\,CPU-h total (\bchToWallMin\,min wall-clock on \bchWorkers{} workers, $2.12\times$ faster total CPU than the pre-parametric baseline; \textbf{\statTotalQuality/\statTotalN{} [\statTotalQualityPct\%]} passing the strict motion-quality gate; zero PMSM $>1.05$ violations; \textbf{\trkTotalClips/\statTotalN{} [$100\%$]} motions exported with zero exclusions). \textbf{AnyTask} applies the same compiler to \atNtasks{} 3D parkour, apparatus, and coupled multi-body tasks up to $58$\,DoF via conservative SDFs and Newton's-third-law coupling (\textbf{\atNsolved/\atNtasks{} [$100\%$]} cold-start convergence---\atNsucc/\atNtasks{} \texttt{Solve\_Succeeded} plus \texttt{trapeze} and \texttt{vault} seg.~2 at \texttt{Solved\_To\_Acceptable\_Level}---in \atWallTotalH\,CPU-h total, all \atNaudited{} audited at $250$\,Hz and visually verified). Both domains share BlinkMimic~2 (SuperMimic-based differentiable world-model BPTT) for closed-loop physics verification from scratch with physics-derived action headroom, 4-quadrant PMSM voltage--speed clipping, non-adjacent self-collision, universal kinematic pivot identification, native implicit \texttt{mjEQ\_CONNECT} bilateral grips, and delay-Markovian domain randomization, reaching \textbf{\trkTotalStrict/\trkTotalClips{} (\trkTotalStrictPct\%)} GPU and \textbf{\trkTotalCpuStrict/\trkTotalClips{} (\trkTotalCpuStrictPct\%)} pure CPU FP32 ONNX strict tracking (\trkTotalAgree/\trkTotalClips{} [\trkTotalAgreePct\%] exact agreement; \trkFullPassRobots{}/$8$ morphologies at $100\%$ GPU and CPU ONNX; \robDfivePct\% at $5$\,ms delay, \robDtwentyPct\% at $20$\,ms delay, \robDtwentyfivePct\% OOD at $25$\,ms delay, \robEllipticPct\% under elliptic friction, and \robCombinedPct\% [\robCombinedCompPct\% completed] under simultaneous 7-axis combined stress across \robTotalRollouts{} CPU rollouts) on AnyFlip, plus \textbf{\atRlPassGpu/\atRlN{}} GPU (\textbf{\atRlPassCpu/\atRlN{}} CPU ONNX) full-episode tracking and \textbf{\atDrPass/\atDrTotal{} (\atDrPct\%)} 9-axis CPU DR (\atDrEllipticPass/\atRlN{} elliptic, \atDrCombinedPass/\atRlN{} 7-axis combined) across all \atRlN{} AnyTask arenas.
+
+\smallskip
+\noindent\textbf{Project page:} \url{https://fan-ziqi.github.io/anymotion/} \quad \textbf{Code:} \url{https://github.com/fan-ziqi/anymotion}
+\end{abstract}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/hero.png}
+\caption{AnyMotion at a glance (MuJoCo renders). Top: AnyTask arenas, with the wheeled quadruped L2-W inverted at the apex of a vertical loop, a G1 humanoid on the twin high bar, and a G1 flipping above the four-pole course. Bottom: the eight AnyFlip robots, from the $1.68$\,kg Open-Beni to the $29$-DoF G1, in mid-stunt. Every motion is compiled through the same \texttt{anyto.unified} trajectory optimizer.}
+\label{fig:hero}
+\end{figure}
+
+%======================================================================
+\section{Introduction and System Overview}
+\label{sec:intro}
+Synthesizing dynamic whole-body motion across floating-base morphologies---from $6$-DoF wheel-bipeds to $29$-DoF humanoids and $58$-DoF coupled dual-humanoid teams---requires exact multi-body dynamics, collision avoidance, realistic actuator torque--speed limits, and sparse nonlinear-programming (NLP) derivatives that are fast enough to iterate on. Centroidal and single-rigid-body planners~\cite{winkler2018,dai2014whole} abstract away limb inertia and back-EMF limits, while full-body C++ frameworks~\cite{pinocchio,mastalli2020crocoddyl} often entangle robot-specific heuristics with solver internals. Learned whole-body trackers reproduce large motion libraries on humanoids~\cite{sonic,supermimic,blinkmimic2}, but imitating human motion capture breaks down precisely where robotic athletics becomes most demanding: wheeled quadrupeds have no human counterpart on a vertical loop, motion capture lacks bar re-grasp impulses and unilateral cable tensions, and throwing and catching a second robot is physically valid only when both bodies conserve momentum together.
+
+AnyMotion synthesizes such references directly from rigid-body physics and tracks them with one unified Stage-2 world-model paradigm. It is organized into three packages (\cref{fig:stack}) sharing one hardware description per robot (\texttt{assets/<robot>/robot.json}: kinematic tree, inertias, joint/velocity/torque limits, PMSM constants, and contact points). The dependency graph is strictly one-way, \texttt{anyto}~$\leftarrow$~\{\texttt{anyflip}, \texttt{anytask}\}: \texttt{anyto} never imports \texttt{anyflip}, \texttt{anytask}, PyTorch, or the RL stack, and \texttt{anyflip} and \texttt{anytask} never import each other, enforced by automated boundary tests.
+
+\begin{figure}[t]
+\centering
+\small
+\setlength{\fboxsep}{5pt}
+\begin{tabular}{@{}c@{}}
+\fbox{\parbox{0.66\textwidth}{\centering \texttt{assets/<robot>/robot.json}\\ single hardware source of truth per robot (MJCF, limits, contacts)}}\\[3pt]
+$\Downarrow$\\[2pt]
+\fbox{\parbox{0.66\textwidth}{\centering \textbf{AnyTO} (\cref{sec:anyto})\\ typed declarative compiler (\texttt{MotionSpec} + Froude \texttt{DimensionlessCostCfg()}),\\ $\R^3\times\SO$ 4th-order Magnus HS collocation, mirror subspace, SDFs, coupling, 250\,Hz audit}}\\[3pt]
+$\Uparrow$\hspace{0.28\textwidth}$\Uparrow$\\[2pt]
+\fbox{\parbox{0.40\textwidth}{\centering \textbf{AnyFlip} (\cref{sec:anyflip})\\ 3-word stunt grammar $\to$ \texttt{MotionSpec},\\ 6-DoF flight projection, BlinkMimic~2 WM BPTT}}\hspace{0.03\textwidth}%
+\fbox{\parbox{0.40\textwidth}{\centering \textbf{AnyTask} (\cref{sec:anytask})\\ 15 3D tasks $\to$ \texttt{MotionSpec}, conservative SDFs,\\ multi-body coupling, BlinkMimic~2 WM BPTT}}\\[3pt]
+$\Downarrow$\\[2pt]
+\fbox{\parbox{0.66\textwidth}{\centering browser portal: Three.js + MuJoCo WebAssembly + FP32 ONNX (\cref{app:portal})}}
+\end{tabular}
+\caption{AnyMotion architecture. Arrows point from importer to imported package; AnyFlip and AnyTask share both the unified \texttt{anyto.unified} Stage-1 compiler and the BlinkMimic~2 (SuperMimic-based) Stage-2 world-model BPTT paradigm.}
+\label{fig:stack}
+\end{figure}
+
+\paragraph{Contributions.}
+\begin{itemize}
+\item \textbf{AnyTO and a typed declarative multi-body compiler} (\cref{sec:anyto}). One composable IR (\texttt{MotionSpec}) and one Froude-nondimensionalized cost (\texttt{DimensionlessCostCfg()}) compile all $504$ tasks ($489$ AnyFlip + $15$ AnyTask) with zero per-task dynamics code and zero untyped callbacks (\texttt{n\_custom\_constraints\,=\,0}). The formulation combines a fourth-order body-frame $\SO$ Magnus integrator, contact-patch wheel and rounded-hand rolling moments, adaptive four-node interior envelope collocation with Froude-scaled interior base-wrench bounds plus two Gauss--Legendre ringing-damping nodes, $O(N)$ single-pass joint angular momentum and base-pose-invariant local-FK self-collision, merged Simpson stage costs, exact sagittal mirror subspace projection ($1.77\text{--}1.97\times$ fewer variables on $236/489$ stunts), parametric block-deduplicated CasADi AD (\texttt{NLP.params} + \texttt{\anytoCacheVer} auto-JIT), vectorized CPU audit/export pipelines, and formal verification (\NumSympyProofs{} SymPy proofs, \NumPropTests{} Hypothesis property tests).
+\item \textbf{AnyFlip: cross-morphology flat-ground acrobatics} (\cref{sec:anyflip}). A three-word stunt grammar lowers directly into \texttt{MotionSpec} (with declarative \texttt{roll\_box} wheel-braking scopes, upright landing knee-bend cushions, twist/pitch symmetry scaling, and pure-axis \texttt{SpinGoal}) and achieves \textbf{\statTotalConv/\statTotalN{} ($100\%$)} cold-start \texttt{Solve\_Succeeded} convergence in \statTotalCpuH\,CPU-h (\bchToWallMin\,min wall-clock on \bchWorkers{} workers, $2.12\times$ CPU speedup) across eight robots ($1.68$--$36.6$\,kg, $6$--$29$\,DoF), with \textbf{\statTotalQuality/\statTotalN{} ($\statTotalQualityPct\%$)} passing the strict motion-quality gate ($100\%$ on L2-W, As2-W, and TRON~2-WF) and zero PMSM $>1.05$ violations. After exact $C^1$-consistent 6-DoF free-flight conservation projection, all \textbf{\trkTotalClips/\statTotalN{} ($100\%$)} motions export cleanly (\texttt{--max-base-resid 0.65}). Trained from scratch on all \trkTotalClips{} clips, one BlinkMimic~2 (SuperMimic-based) delay-Markovian world-model tracker per robot with axisymmetric wheel embedding, physics-derived action headroom, 4-quadrant PMSM clipping, and non-adjacent self-collision reaches \textbf{\trkTotalStrict/\trkTotalClips{} (\trkTotalStrictPct\%)} GPU and \textbf{\trkTotalCpuStrict/\trkTotalClips{} (\trkTotalCpuStrictPct\%)} pure CPU FP32 ONNX strict tracking (\trkTotalAgree/\trkTotalClips{} [\trkTotalAgreePct\%] exact agreement; \trkFullPassRobots{}/$8$ morphologies at $100.0\%$ GPU and CPU ONNX) without per-robot hyperparameter tuning, retaining \robDfivePct\% at $5$\,ms delay, \robDtwentyPct\% at $20$\,ms delay, \robDtwentyfivePct\% at out-of-distribution $25$\,ms delay, \robEllipticPct\% under elliptic friction, and \robCombinedPct\% (\robCombinedCompPct\% completed) under simultaneous 7-axis stress across \robTotalRollouts{} CPU perturbation rollouts.
+\item \textbf{AnyTask: 3D parkour, apparatus, and coupled multi-body worlds} (\cref{sec:anytask}). Co-located arena primitives with provably conservative smooth SDFs and Newton's-third-law multi-body coupling compile through the exact same \texttt{MotionSpec} IR across \atNtasks{} tasks (\atNsolved/\atNtasks{} [$100\%$] cold-start convergence---\atNsucc/\atNtasks{} strict \texttt{Solve\_Succeeded} plus \texttt{trapeze} and \texttt{vault} seg.~2 at \texttt{Solved\_To\_Acceptable\_Level}---in \atWallTotalH\,CPU-h, including passive $6$-DoF props and $58$-DoF dual-humanoid teams, all \atNaudited{} audited at $250$\,Hz and visually verified), paired with a solved $3$-$\mu$ friction sweep and the same BlinkMimic~2 differentiable world-model BPTT closed-loop architecture upgraded with RMS-weighted kinematic pivot identification, native implicit \texttt{mjEQ\_CONNECT} bilateral grips, and generic \texttt{prop\_latches} (\atRlPassGpu/\atRlN{} at $100\%$ GPU and \atRlPassCpu/\atRlN{} at $100\%$ CPU FP32 ONNX full-episode tracking in \atRlTrainH\,GPU-h from scratch under 4-quadrant PMSM clipping and non-adjacent self-collision, plus \textbf{\atDrPass/\atDrTotal{} (\atDrPct\%)} across $9$-axis CPU ONNX perturbations, \textbf{\atDrEllipticPass/\atRlN{}} under elliptic friction, and \textbf{\atDrCombinedPass/\atRlN{}} under simultaneous $7$-axis combined stress).
+\item \textbf{Single-provenance receipts and reproducibility} (\cref{sec:conc,app:repro}). Every figure, table, and macro is script-generated from on-disk receipts, solver caps and partial-tracking failures are reported explicitly, and all motions and verified ONNX policies are inspectable in a static WebAssembly browser portal.
+\end{itemize}
+
+%======================================================================
+\section{Related Work}
+\label{sec:related}
+\paragraph{Whole-body trajectory optimization.} Direct collocation~\cite{kelly2017} and its manifold extensions~\cite{bordalba2023} are the standard transcription for multi-contact motion. Contact-implicit methods~\cite{posa2014direct} discover mode sequences automatically at the cost of complementarity stiffness, while centroidal-kinematic~\cite{dai2014whole} and phase-based~\cite{winkler2018} formulations enable agile legged planning. Lie-group attitude updates eliminate Euler singularities~\cite{jackson2021attitude}. Acrobatic quadrupeds, humanoids, and wheeled-legged robots have been optimized offline with fixed contact schedules and dedicated jump controllers~\cite{chignoli2021online,chignoli2021humanoid,bjelonic2020rolling,klemm2019ascento,lee2024wheeled,zeng2026jumping}. Pinocchio~\cite{pinocchio} provides fast C++ analytical derivatives of Featherstone's algorithms~\cite{featherstone2008}, Crocoddyl~\cite{mastalli2020crocoddyl} targets multi-contact DDP, acados~\cite{verschueren2022acados} targets embedded real-time NMPC, and \texttt{roto}~\cite{roto} applies whole-trajectory SQP over MuJoCo contact-distance queries for collision-free humanoid motion retargeting. AnyMotion targets offline physics-first synthesis instead: large, sparse, one-shot NLPs solved by IPOPT~\cite{ipopt} and MUMPS~\cite{amestoy2001mumps} from symbolic CasADi~\cite{casadi} graphs, unified across all morphologies and arenas through one declarative IR and audited with SymPy~\cite{sympy} proofs and Hypothesis~\cite{hypothesis} property tests.
+
+\paragraph{Physics-based whole-body tracking and parkour.} DeepMimic~\cite{deepmimic} introduced RL imitation of physical references, and SONIC~\cite{sonic} scaled model-free humanoid tracking to large motion-capture datasets. SuperMimic~\cite{supermimic} introduced differentiable world-model whole-body tracking, and BlinkMimic~2~\cite{blinkmimic2} built directly on SuperMimic to train latent world-model policies in minutes via analytic backpropagation through time (BPTT) on GPU simulators~\cite{mujoco,mujocowarp,mjlab}, incorporating mirror symmetry~\cite{mittal2024symmetry}. Meanwhile, agile parkour policies for quadrupeds and humanoids~\cite{hwangbo2019learning,zhuang2023parkour,cheng2024extreme,zhuang2024humanoid} rely on terrain curricula rather than explicit multi-body plans. AnyMotion bridges both (\cref{tab:systems-compare}): AnyTO generates dynamically consistent, contact-annotated whole-body references across flat ground, 3D parkour, apparatus, and coupled multi-body scenes, and both AnyFlip and AnyTask track them using one unified BlinkMimic~2 (SuperMimic-based) differentiable world-model BPTT framework extended to continuous wheels, 3D arenas, moving props, and Galilean-invariant grip latches.
+
+\begin{table}[t]
+\centering
+\caption{Capability comparison against representative trajectory optimization and whole-body tracking frameworks.}
+\label{tab:systems-compare}
+\scriptsize\setlength{\tabcolsep}{3.0pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Framework & Dynamics model & Unified declarative IR & PMSM T--N envelope & Wheels / multi-body & Closed-loop Stage~2 & Formal proofs \\
+\midrule
+TOWR~\cite{winkler2018} & Centroidal SRBD & Phase splines & -- & Legged only & -- & -- \\
+Crocoddyl~\cite{mastalli2020crocoddyl} & Full-body (Pinocchio) & C++ action models & Box $\tau$ & Legged / manip. & MPC / DDP & -- \\
+Pinocchio + CasADi~\cite{pinocchio,casadi} & Full-body symbolic & User-coded NLP & User-coded & User-coded & -- & -- \\
+DeepMimic / SONIC~\cite{deepmimic,sonic} & MoCap refs + sim & -- & -- & Humanoid MoCap & Model-free PPO & -- \\
+SuperMimic / BlinkMimic~2~\cite{supermimic,blinkmimic2} & MoCap refs + sim & -- & -- & Humanoid MoCap & World-model BPTT & -- \\
+\textbf{AnyMotion (Ours)} & \textbf{Full-body $\R^3{\times}\SO$ Magnus} & \textbf{1 IR (\texttt{MotionSpec})} & \textbf{4-quad.\ + interior} & \textbf{8 morph.\ + 58-DoF} & \textbf{World-model BPTT} & \textbf{\NumSympyProofs{} SymPy + \NumPropTests{} prop.} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+%======================================================================
+\section{AnyTO: Verified Symbolic Engine and Unified Declarative Compiler}
+\label{sec:anyto}
+AnyTO is the standalone optimization core of AnyMotion (\cref{fig:anyto-overview}), written in pure Python on CasADi~\cite{casadi} and IPOPT~\cite{ipopt} with zero robot-specific branches and zero ML dependencies.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/anyto_overview.pdf}
+\caption{AnyTO pipeline. A robot description collapses into a symbolic CasADi Featherstone model, transcribes into a sparse $\R^3\times\SO$ fourth-order Magnus Hermite--Simpson NLP via hashed block archetypes, solves in one cold-start IPOPT/MUMPS call, and undergoes a $250$\,Hz batched C-JIT and MuJoCo audit.}
+\label{fig:anyto-overview}
+\end{figure}
+
+\subsection{\texorpdfstring{$\R^3\times\SO$}{R3 x SO(3)} Coordinates and Fourth-Order Body-Frame Magnus Update}
+Generalized coordinates $\mathbf{q}=(\mathbf{p},\mathbf{q}_{\text{quat}},\mathbf{q}_j)\in\R^3\times\mathbb{S}^3\times\R^{n_j}$ and velocities $\mathbf{v}=(\dot{\mathbf{p}},\bm{\omega}_b,\dot{\mathbf{q}}_j)\in\R^{6+n_j}$ separate world-frame translation $\mathbf{p}$ from body-frame angular velocity $\bm{\omega}_b$. Unlike $\mathrm{SE}(3)$ screw coordinates, which couple rotation and translation into $O(h^2\omega v)$ polynomial distortion~\cite{bordalba2023}, pure $\R^3$ translation represents ballistic parabolas exactly in the collocation polynomials.
+
+On collocation interval $k$ of duration $h_k$, acceleration is the quadratic interpolant through $(\mathbf{a}_0,\mathbf{a}_m,\mathbf{a}_1)$ at $f\in\{0,\tfrac12,1\}$:
+\begin{equation}
+\mathbf{a}(s)=\mathbf{a}_0+\mathbf{c}_1 s+\mathbf{c}_2 s^2,\qquad
+\mathbf{c}_1=\frac{4\mathbf{a}_m-3\mathbf{a}_0-\mathbf{a}_1}{h_k},\qquad
+\mathbf{c}_2=\frac{2(\mathbf{a}_0+\mathbf{a}_1-2\mathbf{a}_m)}{h_k^2},
+\label{eq:quad-acc}
+\end{equation}
+for $s=f h_k\in[0,h_k]$. Integrating yields cubic velocity $\mathbf{v}(s)=\mathbf{v}_0+\mathbf{a}_0 s+\tfrac12\mathbf{c}_1 s^2+\tfrac13\mathbf{c}_2 s^3$ and quartic Euclidean increment $\Delta\mathbf{q}_{\text{lin}}(s)=\mathbf{v}_0 s+\tfrac12\mathbf{a}_0 s^2+\tfrac16\mathbf{c}_1 s^3+\tfrac{1}{12}\mathbf{c}_2 s^4$, giving the exact Hermite--Simpson defects at $s=h_k$:
+\begin{equation}
+\mathbf{v}_1=\mathbf{v}_0+\tfrac{h_k}{6}(\mathbf{a}_0+4\mathbf{a}_m+\mathbf{a}_1),\qquad
+\mathbf{p}_1=\mathbf{p}_0+h_k\mathbf{v}_0+\tfrac{h_k^2}{6}(\mathbf{a}_0+2\mathbf{a}_m).
+\label{eq:hs}
+\end{equation}
+For the floating-base orientation, the body-frame angular velocity satisfies the right-trivialized kinematic ODE $\dot{\mathbf{R}}(s)=\mathbf{R}(s)[\bm{\omega}_b(s)]_\times$. Advancing $\mathbf{R}(s)$ solely by the naive integral $\int_0^s\bm{\omega}_b(\tau)\,d\tau$ drops the leading Lie bracket and degrades global attitude accuracy to $O(h^2)$ on tumbling rigid bodies. In \texttt{anyto/math.py}, AnyTO therefore applies the exact fourth-order $\SO$ Magnus expansion at every evaluation fraction $s=f h_k$:
+\begin{equation}
+\mathbf{R}(s) = \mathbf{R}_k\exp\!\big([\bm{\Theta}(s)]_\times\big),\qquad
+\bm{\Theta}(s) = \int_0^s \bm{\omega}_b(\tau)\,d\tau + \frac{s^2}{12}\big[\bm{\omega}_b(0),\,\bm{\omega}_b(s)\big],
+\label{eq:so3-magnus}
+\end{equation}
+where $[\bm{\omega}_b(0),\bm{\omega}_b(s)]=\bm{\omega}_b(0)\times\bm{\omega}_b(s)$ is the $\mathfrak{so}(3)$ commutator consistent with $\dot{\mathbf{R}}=\mathbf{R}[\bm{\omega}_b]_\times$. For $\|\bm{\Theta}\|^2<10^{-8}$, $\cos(\theta/2)$ and $\sin(\theta/2)/\theta$ switch to fourth-order Taylor polynomials that are $O(\theta^4)$-accurate and $C^2$ across the switch (invariant \texttt{I02}). Verified numerically on a free asymmetric tumbling rigid body ($\mathbf{I}=\mathrm{diag}(1,2,3.5)$, $\bm{\omega}_0=(0.3,4.0,0.4)$\,rad/s, $T=2$\,s against a DOP853 reference at $\text{rtol}=\text{atol}=10^{-13}$), \eqref{eq:so3-magnus} attains $O(h^5)$ local order ($4.90$--$4.95$) and $O(h^4)$ global order ($3.83\to 4.00$), reducing global attitude error from $6.24\times 10^{-3}$\,rad ($N{=}8$) to $1.11\times 10^{-7}$\,rad ($N{=}128$), whereas omitting or flipping the sign of the commutator stalls at $O(h^2)$ ($4.38\times 10^{-4}$ and $8.77\times 10^{-4}$\,rad at $N{=}128$, respectively).
+
+\subsection{Symbolic Featherstone Dynamics, Contact-Patch Moments, and Adaptive Interior Envelopes}
+Directly from MJCF (with recursive \texttt{<include>} expansion, SHA-256 recursive MJCF/include sphere-cache fingerprinting, and analytical \texttt{<geom>} inertia fallback), \nolinkurl{anyto.dynamics.RigidBodyTree} collapses fixed subtrees by exact parallel-axis spatial-inertia composition, adds reflected rotor armatures to $\mathrm{diag}(\mathbf{M})$, optionally symmetrizes left--right inertias under a verified involution, and generates symbolic RNEA, 10-parameter spatial-inertia CRBA ($7{,}601$ SX instructions and \anytoGOneCrbaUsCall\,$\mu$s/call on G1), FK, LWA Jacobians~\cite{featherstone2008}, an exact $O(N)$ single-pass Featherstone joint angular-momentum kernel (\texttt{joint\_momentum\_fn}, eliminating dense \texttt{jtimes} Hessians), and a base-pose-invariant local-FK self-collision kernel (\texttt{selfcol\_fn}, cutting self-collision Jacobian/Hessian non-zeros by $\sim 35\%$ with zero error). Dynamics enter every collocation point as an inverse-dynamics residual without inverting $\mathbf{M}$:
+\begin{equation}
+\mathrm{RNEA}(\mathbf{q},\mathbf{v},\dot{\mathbf{v}}) - \textstyle\sum_c \mathbf{w}_c(\mathbf{q},\bm{\lambda}_c) - \mathbf{S}^\top\bm{\tau} = \mathbf{0}.
+\label{eq:eom}
+\end{equation}
+
+\paragraph{Wheel and rounded-hand contact-patch rolling moment.}
+For standard point, line-sole, and flat-sole contacts, a ground force $\mathbf{f}_i\in\R^3$ acts directly at frame $i$, yielding $\mathbf{w}_i=\mathbf{J}_{v,i}^\top\mathbf{f}_i$. For rolling wheels (wheeled feet on L2-W, As2-W, Open-Beni, TRON~2-WF) and rounded hands modeled with \texttt{kind="wheel"} (e.g.\ Unitree G1 sphere hands with $r_w=0.04$\,m in \texttt{all4} and \texttt{handstand} stances), the frame sits at the hub $\mathbf{p}_{\text{hub},i}$ while the ground contact force acts at the contact patch $\mathbf{p}_{\text{patch},i}=\mathbf{p}_{\text{hub},i}-r_{w,i}\mathbf{e}_z$. AnyTO applies the exact shifted spatial wrench in both \texttt{compile\_motion} and the $250$\,Hz audit (\texttt{dense\_check}):
+\begin{equation}
+\mathbf{w}_i(\mathbf{q},\mathbf{f}_i) = \mathbf{J}_i(\mathbf{q})^\top \begin{bmatrix}\mathbf{f}_i \\ (-r_{w,i}\mathbf{e}_z)\times\mathbf{f}_i\end{bmatrix},
+\label{eq:wheel-wrench}
+\end{equation}
+paired with non-holonomic rim no-slip $\mathbf{J}_{v,i}\mathbf{v}+(\mathbf{J}_{\omega,i}\mathbf{v})\times(-r_{w,i}\mathbf{e}_z)=\mathbf{0}$ and hub height $p_{\text{hub},i,z}=r_{w,i}$. Neglecting the $(-r_w\mathbf{e}_z)\times\mathbf{f}_i$ moment arm leaves a $r_w f_x$ torque discrepancy between the optimizer and MuJoCo; including \eqref{eq:wheel-wrench} closes that discrepancy identically across both wheeled feet and G1 rounded-hand contacts.
+
+\paragraph{Adaptive interior envelopes and Gauss--Legendre ringing collocation.}
+With motor knee $\alpha=0.70$, each actuated joint obeys peak-torque, peak-speed, and linearized PMSM voltage--speed limits
+\begin{equation}
+|\tau_j|\le\gamma_\tau\,\tau_{j,\max},\qquad
+|\dot{q}_j|\le\gamma_v\,\dot{q}_{j,\max},\qquad
+\Big|\tfrac{1-\alpha}{\tau_{j,\max}}\tau_j+\tfrac{\dot{q}_j}{\dot{q}_{j,\max}}\Big|\le\gamma_{\text{env}},
+\label{eq:pmsm}
+\end{equation}
+with universal margins $(\gamma_\tau,\gamma_v,\gamma_{\text{env}})=(0.95,0.97,0.95)$. Alongside the three collocation points $f\in\{0,\tfrac12,1\}$, AnyTO enforces~\eqref{eq:pmsm} and Froude-scaled intra-interval base-wrench slacks $\mathbf{R}_{\text{int}}=(\mathbf{r}_{\text{lin}}/(mg),\,\mathbf{r}_{\text{ang}}/(mg L_c))\in[-0.55,0.55]^6$ at four interior envelope nodes $\texttt{INT\_NODES}=(\tfrac16,\tfrac26,\tfrac46,\tfrac56)$---seven evaluation points per interval---using~\eqref{eq:so3-magnus} and quadratic force interpolation, paired with a Froude-invariant diagonal penalty ($w_{\text{res,int}}=500$) on $\mathbf{R}_{\text{int}}$; on coarse (zero-interior) zero-contact floating-base phases where $\mathbf{R}_{\text{int}}$ is absent, a coarse-only dimensionless Newtonian ballistic CoM penalty (\texttt{ballistic\_cost}: $0.02\,w_{\text{res,int}}(\|\Delta\mathbf{v}_{\text{com}}/V_c\|^2 + \|\Delta\mathbf{p}_{\text{com}}(T)/L_c\|^2 + \|\Delta\mathbf{p}_{\text{com}}(t_{\text{mid}})/L_c\|^2)$ against $\mathbf{g}=(0,0,-g)$) deters net-positive phantom flight lift without over-penalizing fine-stage interior solves or adding LICQ-redundant equality rows. To avoid paying interior-node factorization cost on quiescent intervals of short single-body maneuvers, \texttt{solve\_motion(..., adaptive\_int=True)} activates automatically on single-body problems with $\le 4$ phases and no explicit interior clearances (while multi-body, $>4$-phase, or explicit \texttt{two\_stage=True} tasks solve directly with full \texttt{INT\_NODES}): Stage~1 solves without \texttt{INT\_NODES} (with full IPOPT iterative refinement, \texttt{fast\_step\_computation='no'}, and barrier-progress continuation whenever $\mu<10^{-2}$ and $\text{inf}_{\text{pr}}<5\times 10^{-2}$), runs a sub-millisecond 7-point/interval batched C audit (\texttt{\_audit\_intervals\_fast}) to flag intervals violating torque, speed, PMSM, base-residual, or clearance bounds---strictly honoring \texttt{ClearanceSpec.at} $\in\{\texttt{'interior'},\texttt{'all'}\}$ at $0.2$\,mm while also detecting component-sparse inter-knot clearance tunneling ($>5$\,mm) on \texttt{'mid'}/\texttt{'both'} clearances---and selectively compiles \texttt{INT\_NODES} dynamics/actuation and active clearance components (\texttt{clr\_intervals}) only on violated intervals ($\pm 1$ neighbor). Auto-promoted inter-knot clearances enforce the exact Hermite polynomial clearance at quarter-knots $f_q\in\{0.25,0.75\}$ with Froude-degree-0 elastic slacks $S_{\text{clr}}\ge 0$ penalized by $1{,}200\sum(S_{\text{clr}}/L_c)+12{,}000\sum(S_{\text{clr}}/L_c)^2$ and initialized strictly feasible via \texttt{eval\_hermite\_batch} ($\text{inf}_{\text{pr}}\approx 0$, eliminating chord quartic overshoot and IPOPT restoration), deferring tunneling promotion to Stage~3 when Stage~2 faces a $>0.35$ dynamics jump or promoting to full \texttt{INT\_NODES} if Stage~1 hits its iteration cap unconverged. Primal--dual multiplier transfer with a violation-adaptive warm barrier ($\mu_{\text{init}}\in\{10^{-6},10^{-4},10^{-2}\}$) is injected whenever Stage~1 converged and the interior violation jump is $\le 0.35$ (falling back to fresh duals and IPOPT's standard $\mu_{\text{init}}=0.1$ on larger jumps), followed by an optional Stage-3 verification pass and wide-barrier ($\mu_{\text{init}}=1.0$) cold-start recovery if a warm basin stalls in local infeasibility. Because the cubic mode $f(f-\tfrac12)(f-1)$ vanishes at all three collocation knots and attains its unique extrema at the 2-point Gauss--Legendre nodes $\texttt{RING\_NODES}=\{\tfrac12\pm\tfrac{1}{2\sqrt{3}}\}$ (invariant \texttt{I08}), AnyTO evaluates active contact-velocity penalties ($w_{cv,\text{int}}=250$) directly at \texttt{RING\_NODES} to suppress inter-knot foot and wheel ringing. The jerk regularizer $\int_0^h\|\dot{\mathbf{a}}\|^2dt$ is integrated in closed form (\texttt{I04}) and wrapped in a smooth pseudo-Huber cap (\texttt{I19}).
+
+\subsection{Unified Declarative Multi-Body Compiler (\texttt{anyto.unified})}
+\label{sec:unified}
+Rather than maintaining bespoke NLP builders per robot or task, \texttt{anyto.unified} (\texttt{spec.py} and \texttt{compiler.py}) compiles \emph{all $504$ tasks} in AnyMotion ($489$ AnyFlip stunts and $15$ AnyTask 3D scenes) through one typed declarative IR (\texttt{MotionSpec}) and one shared function \texttt{compile\_motion(spec)} (\cref{fig:unified-compiler}) with zero per-task dynamics code and \texttt{n\_custom\_constraints = 0}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/unified_compiler.pdf}
+\caption{Unified declarative multi-body TO compiler (\texttt{anyto.unified}) and Stage-2 BlinkMimic~2 pipeline. AnyFlip ($489$ stunts, eight morphologies) and AnyTask ($15$ 3D parkour, apparatus, and multi-body tasks up to $58$\,DoF) compile via one \texttt{MotionSpec} IR and one Froude \texttt{DimensionlessCostCfg()} with \texttt{n\_custom\_constraints = 0}, verified across all $504$ specs and $31$ representative compilations by \texttt{tests/test\_unified\_to.py}.}
+\label{fig:unified-compiler}
+\end{figure}
+
+\paragraph{Typed IR vocabulary.}
+A \texttt{MotionSpec} declares: (i) floating-base bodies (\texttt{BodySpec}), covering articulated robots ($n_j>0$) and passive $6$-DoF rigid props ($n_j=0$, such as the hoisted ladder in \texttt{hookladder}); (ii) ordered contact phases (\texttt{PhaseSpec}) attaching five \texttt{ContactSpec} kinds (\texttt{ee}, \texttt{surface}, \texttt{bar\_grip}, \texttt{tether}, \texttt{coupled}), conservative clearances (\texttt{ClearanceSpec}), and declarative waypoint goals (\cref{tab:unified-ir}); (iii) global monotone aerial spin (\texttt{SpinGoal}) and $C^1$-periodic boundaries (\texttt{PeriodicGoal}); and (iv) one universal \texttt{DimensionlessCostCfg()}. Whenever a body transitions from an airborne phase (zero contacts) into contact, \texttt{compile\_motion} automatically allocates impact impulses $\mathbf{P}_{\text{imp}}$ enforcing $\mathbf{M}(\mathbf{v}^+-\mathbf{v}^-)=\sum_c\mathbf{J}_c^\top\mathbf{P}_{\text{imp},c}$ with the matching contact cone (provably energy-dissipative, \texttt{I18}).
+
+\begin{table}[t]
+\centering
+\caption{Typed declarative primitive vocabulary of \texttt{anyto.unified} (\texttt{anyto/unified/spec.py}), compiling all $504/504$ tasks with zero untyped constraint callbacks (\texttt{n\_custom\_constraints = 0}).}
+\label{tab:unified-ir}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.28\textwidth}>{\raggedright\arraybackslash}p{0.55\textwidth}@{}}
+\toprule
+Layer & Primitives & Mathematical role in \texttt{compile\_motion} \\
+\midrule
+System & \texttt{BodySpec}, \texttt{PhaseSpec} & Floating-base bodies ($n_j{\ge}0$, passive props, optional mirror), free phase durations $T_p$, phase-interpolated \texttt{q\_nom\_override} \\
+Contacts & \texttt{ee}, \texttt{surface}, \texttt{bar\_grip}, \texttt{tether}, \texttt{coupled} & Flat-ground EE (wheel/rounded-hand rolling moment + optional \texttt{roll\_box} in-place wheel braking); 3D planes, curved manifolds and wrenches; cylindrical bar cone; unilateral cable tension; Newton's-3rd-law coupling ($\mp\mathbf{f}$ or wrenches) \\
+Clearance & \texttt{ClearanceSpec} & Conservative box/capsule/cylinder SDFs, local-FK self-collision, and inter-body bounds (\texttt{nodes}/\texttt{mid}/\texttt{both}/\texttt{interior}/\texttt{all}) \\
+Goals & \texttt{StateFix}, \texttt{OrientFix}, \texttt{BoxGoal}, \texttt{JointBox}, \texttt{RotEntry}, \texttt{QuatCone}, \texttt{PostureHint}, \texttt{RefTrackGoal}, \texttt{FrameGoal}, \texttt{FrameDiffGoal}, \texttt{MidpointGoal}, \texttt{BodyVelGoal}, \texttt{PeriodicGoal}, \texttt{SpinGoal} & Hard state/velocity pins; sign-invariant $\SO$ lock (\texttt{quat\_err}$\,{=}\,0$); coordinate, joint, and rotation-matrix boxes; sign-invariant quaternion cone; DoF-normalized soft posture and selective-axis reference tracking (\texttt{pos\_axes}); 3D frame, relative-frame, midpoint, and body-frame linear velocity boxes; exact $C^1$ boundary periodicity with spatial shift; monotone accumulated spin $W=\int(\mathbf{a}\cdot\bm{\omega}_{\text{world}})\,dt$ with optional \texttt{pure\_axis} / \texttt{axis\_body} alignment \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Exact Froude dimensionless cost scaling.}
+To guarantee strict unit invariance across morphologies spanning a $21.8\times$ mass range ($1.68$\,kg Open-Beni to $36.6$\,kg G1 / $35.7$\,kg TRON~2-SF) and $6$--$58$\,DoF, the universal cost configuration \nolinkurl{DimensionlessCostCfg()} defines per-body Froude reference scales from mass $m$, gravity $g$, and reference height $h_{\text{ref}}=\max(q_{\text{nom},z},0.12\,\text{m})$:
+\begin{align}
+L_c &= h_{\text{ref}}, & T_c &= \sqrt{h_{\text{ref}}/g}, & V_c &= \sqrt{g h_{\text{ref}}}, & \Omega_c &= \sqrt{g/h_{\text{ref}}}, \nonumber\\
+A_{\text{lin}} &= g, & A_{\text{ang}} &= g/h_{\text{ref}}, & P_c &= m V_c, & F_c &= m g,
+\label{eq:froude}
+\end{align}
+together with characteristic angular momentum $L_{\text{scale}}=m L_c V_c$, actuator limits $(\bm{\tau}_{\max},\dot{\mathbf{q}}_{\max})$, and joint half-ranges $s_{q,j}=\min((q_{j,\text{hi}}-q_{j,\text{lo}})/2,1)$ (further capped at $\min(s_{q,j},0.35)$ for axis-identified non-pitch roll/yaw joints so wide shoulder/hip ranges never weaken lateral damping). Every stage integrand is integrated with dimensionless quadrature weight $(T_p/T_c)\,w_{\text{eff}}$ via merged Simpson node and midpoint archetypes ($w_{\text{node},k}=(w_{k-1}+w_k)/6$ on interior knots and $w_{\text{mid},k}=\tfrac46 w_k$ on midpoints, cutting stage-cost AD evaluations by one-third while keeping body Hessians strictly node-local):
+\begin{align}
+\ell(\mathbf{q},\mathbf{v},\mathbf{a},\mathbf{u}) &=
+\frac{w_u}{n_j}\|\mathbf{u}\|^2
++ \frac{w_{\text{post}}(s)}{n_{\text{fin}}}\!\left\|\frac{\mathbf{q}_{\text{fin}}-\mathbf{q}_{\text{nom}}(s)}{\mathbf{s}_q}\right\|^2
++ w_{\text{tuck}}\,\beta(s)\frac{c(\mathbf{q}_j)}{c_0}
++ w_{\text{swim}}\!\left\|\frac{\mathbf{L}_j(\mathbf{q}_j,\dot{\mathbf{q}}_j)}{L_{\text{scale}}}\right\|^2 \nonumber\\
+&\quad + w_{\text{sym}}\,\ell_{\text{sym}}(\mathbf{q},\mathbf{v}/\Omega_c)
++ w_{\text{np}}\,\ell_{\text{np}}(\mathbf{q},\mathbf{v}/\Omega_c)
++ \frac{w_{\dot q,\text{ph}}}{n_j}\!\left\|\frac{\dot{\mathbf{q}}_{\text{fin}}}{\dot{\mathbf{q}}_{\max}}\right\|^2
++ \ell_{\text{hub}}(\mathbf{q},\mathbf{v})
++ \ell_{\text{reg}}(\mathbf{q},\mathbf{v},\mathbf{a}),
+\label{eq:dimless-cost}
+\end{align}
+where $\mathbf{u}=\bm{\tau}/\bm{\tau}_{\max}$, $\beta(s)=\sin^2(\pi s)$ activates aerial compactness tuck ($w_{\text{tuck}}=0.25$) while relaxing posture via $w_{\text{post}}(s)=w_{\text{post,ph}}(1-0.65\beta(s))$ with gentle universal weights $w_u=0.45$, $(w_{\text{post}},w_{\text{post,air}})=(0.16,0.16)$, $(w_{\dot q},w_{\dot q,\text{air}})=(0.045,0.045)$, $\mathbf{q}_{\text{nom}}(s)=(1-s)\mathbf{q}_{\text{nom},0}+s\mathbf{q}_{\text{nom},1}$ supports smooth phase-interpolated nominal postures, and Froude-balanced weights $(w_{\text{swim}},w_{\text{sym},q},w_{\text{sym},v},w_{\text{np}},w_{\text{np},v})=(1.50,0.60,0.03,0.35,0.175)$ preserve degree-$0$ scaling across morphologies without overpowering Newtonian dynamics or task-declared \texttt{PostureHint} goals (each \texttt{PostureHint} is DoF-normalized by $\max(n_{\text{fin}},1)$ with default $w_{\text{hint}}=0.20$). The wheel-hub term $\ell_{\text{hub}}$ cleanly separates free-rolling contacts ($w_{\text{hub}}=0.12$ on $\|\mathbf{v}_{\text{hub}}/V_c\|^2$, keeping rolling maneuvers like \texttt{halfpipe} unbraked) from in-place contacts declaring \texttt{ContactSpec.roll\_box} (which enforce hard hub excursion bounds $\pm\texttt{roll\_box}\cdot L_c$ alongside scoped in-place braking $w_{\text{hub,hold}}=16.0$ and pad yaw-spin damping $w_{\text{pad},\omega_z}=0.80$). The regularizer $\ell_{\text{reg}}$ adds normalized base-velocity ($w_{\text{base},v}=0.01$ on $\|\mathbf{v}_{\text{lin}}/V_c\|^2+\|\bm{\omega}_b/\Omega_c\|^2$), continuous-wheel velocity ($w_{\text{wheel}}=0.04$ normalized by $\dot{\mathbf{q}}_{\max}$ in contact, $w_{\text{wheel,air}}=3.20$ normalized by $\Omega_c$ in flight), acceleration ($w_{\text{acc}}=0.008$ on $\mathbf{a}/\mathbf{a}_{\text{char}}$), and---for non-mirrored \texttt{SpinGoal(pure\_axis=True)} flights---off-axis spin damping ($w_{\text{spin},\perp}\|\bm{\omega}_\perp/\Omega_c\|^2$, $w_{\text{spin},\perp}=0.80$) plus body-axis alignment ($w_{\text{spin,align}}(1-\mathbf{a}\cdot\mathbf{R}\mathbf{a}_{\text{body}})$, $w_{\text{spin,align}}=1.20$). Contact force ($w_f=3\times 10^{-5}$ on $\|\mathbf{f}/F_c\|^2$) and force smoothness ($w_{\Delta f}=0.06$) register on contact-only blocks so contact forces never couple into body Hessians. Interval terms add dimensionless phase duration ($w_T=0.06$ on $T_p/T_c$), pseudo-Huber jerk in $(h/T_c,\mathbf{a}/\mathbf{a}_{\text{char}})$, acceleration/torque smoothness, impact impulse ($w_{\text{imp}}[\|\mathbf{P}_{\text{net}}/P_c\|^2 + 0.15\sum_i\|\mathbf{P}_i/P_c\|^2]$, $w_{\text{imp}}=0.003$), and \texttt{RING\_NODES} contact-velocity damping ($w_{cv,\text{int}}=250$). All $504$ tasks use the identical frozen default \nolinkurl{DimensionlessCostCfg()}.
+
+\paragraph{Exact algebraic sagittal mirror subspace.}
+When \texttt{mirror\_subspace=True} is enabled on a \texttt{BodySpec}, \texttt{compile\_motion} builds linear lifting matrices from the verified left--right involution (retaining sagittal base $(p_x,p_z,q_y,q_w)$, velocities $(v_x,v_z,\omega_y)$, and independent joints) and transcribes the NLP directly on the reduced subspace:
+\begin{equation}
+\mathbf{q}=\mathbf{E}_q\mathbf{q}_r,\qquad
+\mathbf{v}=\mathbf{E}_v\mathbf{v}_r,\qquad
+\mathbf{u}=\mathbf{E}_u\mathbf{u}_r,\qquad
+\mathbf{f}=\mathbf{E}_f\mathbf{f}_r.
+\label{eq:mirror-subspace}
+\end{equation}
+Twin symmetric contacts deduplicate into one reduced force vector, duplicate clearance rows are pruned automatically, and the soft symmetry cost is omitted because symmetry holds to machine precision. Mirror reduction activates on $236/489$ AnyFlip stunts ($50/104$ per quadruped, $5/11$ Open-Beni, $3/9$ per TRON~2, $25/44$ G1), cutting NLP decision variables by $1.77\text{--}1.97\times$ (e.g.\ $9{,}687\to 4{,}926$ on G1, $8{,}749\to 4{,}698$ on L2-W).
+
+\subsection{Parametric Block-Deduplicated AD, Vectorized CPU Hot Paths, and Formal Verification}
+\label{sec:arch}
+\paragraph{Parametric archetype hashing and \texttt{\anytoCacheVer} auto-JIT.}
+Constraints and costs register as vectorizable blocks with separated runtime parameters (\texttt{NLP.params}: grid weights $w_k$, friction $\mu$, target poses, phase weights, and spin axes) and are keyed by a hash of the serialized parametric SX graph, cache version (\texttt{\anytoCacheVer}), compiler, and flags, so each symbolic archetype is differentiated once, reused across tasks with different numeric targets, and scattered by sparsity index. On G1, the per-node inverse-dynamics block has \anytoGOneHessNnz{} Hessian non-zeros (\anytoGOneHessInstr{} SX instructions) and builds in \anytoGOneHessBuildMs\,ms (\cref{tab:anyto-robots}). Because \texttt{NLP.params} restores high cross-task cache reuse across sweeps, \texttt{anyto/nlp.py} enables native C-JIT shared objects \texttt{blk\_<key>.so} (\texttt{-march=native}, size-tiered \texttt{-O2}/\texttt{-O1}/\texttt{-O0} for blocks of $8\text{k}\text{--}2.2\text{M}$ ops) with direct \texttt{nlp\_grad} injection by default (\texttt{ANYTO\_JIT=1}; \cref{fig:anyto-scaling}d), while \texttt{ANYTO\_JIT=0} falls back cleanly to CasADi's multi-threaded SX VM with zero NLP \texttt{.so} files. All compiled artifacts live strictly inside \texttt{outputs/anyto/cache/} (separating the compact reusable batched audit/FK kernel cache \texttt{bf\_*.so} of \anytoAuditCacheMiB\,MiB from parametric NLP block caches \texttt{blk\_*.so}).
+
+\paragraph{Batched C kernels, geometry auditing, and Stage-1.5 witness-point refinement.}
+Post-solve sampling, export, and $250$\,Hz auditing execute on contiguous NumPy arrays through \texttt{eval\_hermite\_batch} (vectorized fourth-order Magnus Hermite--Simpson evaluation) and \texttt{jit\_batch} (`-O3` C kernels for FK, RNEA, and CRBA with zero-copy `ctypes` loops, matching the SX VM with $0.0$ max absolute error). On top of compiled C RNEA ($\anytoRneaScalarLo$--$\anytoRneaScalarHi\times$ faster than scalar SX calls across the $6$--$29$\,DoF robots; $\anytoChainSpeedupLo$--$\anytoChainSpeedupHi\times$ on synthetic chains; $\anytoJitVsMapLo$--$\anytoJitVsMapHi\times$ vs.\ CasADi SX \texttt{map}) and warm robot loading ($\anytoLoadWarmLo$--$\anytoLoadWarmHi$\,ms), vectorizing the CPU hot paths accelerates \texttt{sample\_coupled\_250hz} by $36.7\text{--}45.7\times$, \texttt{export} by $26.2\text{--}28.4\times$, and \texttt{dense\_check} by $9.6\times$, turning post-solve verification and export into millisecond-scale steps. Complementing the physics audit, \texttt{anyto/audit.py} (inspired by \texttt{roto}~\cite{roto}) provides morphology-agnostic kinematic-tree self-collision discovery (\texttt{tree\_collision\_pairs}, with gimbal-collapsed \texttt{\_body\_tree\_hops} at \texttt{min\_link\_len=0.045}\,m collapsing co-located multi-axis spherical waists, shoulders, wrists, and ankles to eliminate false intra-forearm and shoulder--torso self-collisions with zero robot/joint hardcoding, finding $25\text{--}437$ non-adjacent pairs with $16.9\text{--}170.8$\,mm rest clearance in $1\text{--}3$\,ms across all eight robots, also available via opt-in \texttt{auto\_pairs}), vectorized visual-mesh convex-hull clearance (\texttt{audit\_visual\_clearance}), stance hover/penetration/slip auditing (\texttt{audit\_contact\_quality}), and deterministic MJCF/include/mesh MD5 provenance (\texttt{asset\_fingerprints}). For proxy-to-mesh geometry polish, \texttt{anyto/refine.py} implements a pure-Python Stage-1.5 \texttt{mj\_geomDistance} witness-point sparse Gauss--Newton refiner (\texttt{refine\_trajectory\_mj}, inspired by \texttt{roto}~\cite{roto}) using exact analytical manifold Jacobians ($<10^{-6}$ vs.\ central FD), zero-false-negative bounding-sphere broadphase filtering, and full regularized merit backtracking. Evaluated quantitatively on the hardest multi-body scene (\texttt{hookladder}), 10 kinematic SQP iterations ($8.8\text{--}9.8$\,s) cut active collision pairs by $69\%$ ($5{,}566\to 1{,}564$--$1{,}702$) and MuJoCo self-penetration by $52\%$ ($84.4\to 40.6$--$43.9$\,mm) while highlighting the kinematic-only RNEA trade-off (post-refinement finite-difference base residuals rise to $395$--$445\,mg$ without re-solving dynamics), which is why \texttt{ClearanceSpec(at='all')} directly enforces declarative obstacle and self-collision clearances on interior collocation nodes inside Stage~1 (cutting \texttt{poles} self-penetration from $75.6$ to $3.3$\,mm dynamically).
+
+\paragraph{Formal verification.}
+Engine assumptions are stated as numbered invariants \texttt{I01}--\texttt{I34} (\cref{tab:invariants}) and checked by \texttt{tests/test\_invariants.py} (\NumSympyProofs{} exact SymPy~\cite{sympy} proofs including $s_l$-invariant bar-cone verification in \texttt{I28} plus $28$ numerical/AD/geometry regression tests; \NumInvTests{} tests total), \texttt{tests/test\_properties.py} (\NumPropTests{} Hypothesis~\cite{hypothesis} property suites covering bug classes \texttt{B01}--\texttt{B30}), \texttt{tests/test\_unified\_to.py} (\NumUnifiedTests{} tests verifying all $504/504$ \texttt{MotionSpec}s use the exact default \texttt{DimensionlessCostCfg()}, compiling $31$ representative problems across all $15$ AnyTask modules and all $8$ AnyFlip robots in mirrored and full-3D modes with \texttt{n\_custom\_constraints == 0}, and locking in \texttt{NLP.params}, $O(N)$ \texttt{joint\_momentum\_fn}, $\mathrm{SE}(3)$-invariant \texttt{selfcol\_fn}, recursive \texttt{<include>} fingerprinting, and adaptive interior solving), and \texttt{tests/test\_canary\_quality.py} (bilateral canary regression gate protecting gentle Froude cost isolation, DoF-normalized \texttt{PostureHint}, and quantitative pose/physics invariants across both AnyTask and AnyFlip canaries), within a \NumTotalTests{}-test repository suite.
+
+\begin{table}[t]
+\centering
+\caption{Machine-checked invariants (\texttt{I01}--\texttt{I34}) proved symbolically in SymPy (\NumSympyProofs{} proofs, \NumInvTests{} invariant tests) and fuzzed via Hypothesis (\NumPropTests{} property suites covering \texttt{B01}--\texttt{B30}).}
+\label{tab:invariants}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}lll@{}}
+\toprule
+IDs & Domain & Guarantee \\
+\midrule
+\texttt{I01}--\texttt{I02} & $\SO$ & orthogonal for any quaternion norm; $O(\theta^4)$ $\exp$ Taylor branch \\
+\texttt{I03}--\texttt{I05} & Dynamics, $\SO$ & parallel axis; exact HS polynomial/jerk; 4th-order body-frame Magnus ($O(s^5)$ local) \\
+\texttt{I06}--\texttt{I09} & Unified TO & Froude homogeneity; wheel patch moment; \texttt{RING\_NODES} GL quadrature; \texttt{INT\_NODES} Lebesgue bounds \\
+\texttt{I10}--\texttt{I11} & Grips, PMSM & Galilean-invariant moving-anchor $v_{\text{rel}}$ \& momentum; 4-quadrant PMSM convexity/symmetry \\
+\texttt{I12}--\texttt{I15} & Cones, Mirror & pyramid \& $n$-gon Coulomb inscription; KS soft-min sandwich; mirror involution $M^2{=}I$ \\
+\texttt{I16}--\texttt{I19} & 3D, Impacts & conservative SDFs; $\mathbf{f}_A+\mathbf{f}_B=\mathbf{0}$; inelastic impact $\Delta T{\le}0$; Huber jerk concavity \\
+\texttt{I20}--\texttt{I23} & Flight, Wheels & ballistic parabola \& $\SU$; gimbal-lock \texttt{yaw\_mat}; wheel $U(1)$ symmetry; hemisphere continuity \\
+\texttt{I24}--\texttt{I28} & Apparatus, WM & trapeze pendulum; flair $2\pi$-periodicity; 32-bit zigzag; WM semi-implicit inverse; bar/tether cones \\
+\texttt{I29}--\texttt{I34} & Refine, Audit & \texttt{mj\_geomDistance} Jacobian, plane fallback, full-merit SQP; zero-FN broadphase; tree/visual/contact/\texttt{<include>} audit \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{CPU Engine Benchmarks}
+\label{sec:anyto-exp}
+All AnyTO measurements run on CPU only (\cref{app:machine}); micro-benchmarks report medians of $7$ repeats. Eight robots ($6$--$29$\,DoF, \cref{tab:anyto-robots}) load in \anytoLoadColdLo--\anytoLoadColdHi\,ms cold (\anytoLoadWarmLo--\anytoLoadWarmHi\,ms warm) and build all symbolic functions in \anytoSymBuildLo--\anytoSymBuildHi\,ms. Batched C kernels are $\anytoJitVsMapLo$--$\anytoJitVsMapHi\times$ faster than vectorized SX \texttt{map} and evaluate G1 RNEA in \anytoGOneRneaUsCall\,$\mu$s/call and 10-parameter CRBA in \anytoGOneCrbaUsCall\,$\mu$s/call (\cref{fig:anyto-scaling}a). On synthetic $6$--$58$\,DoF chains (\cref{tab:anyto-scaling}), symbolic RNEA builds in $\sim 0.5$\,ms/DoF and one second of $250$\,Hz audit takes \anytoAuditUsDofSix\,$\mu$s ($6$\,DoF) to \anytoAuditUsDofFiftyEight\,$\mu$s ($58$\,DoF). Three asset-free examples converge cold: pendulum swing-up (\anytoPendulumIters{} iters, \anytoPendulumWall\,s), 2-DoF hopper (\anytoMonopedIters{} iters, \anytoMonopedWall\,s warm \texttt{\anytoCacheVer} JIT vs.\ \anytoMonopedVmWall\,s VM, $\anytoMonopedSetupX\times$ faster setup; MUMPS $\anytoMumpsOverSpral\times$ faster than SPRAL), and coupled two-body toss (\anytoCoupledIters{} iters, \anytoCoupledWall\,s JIT vs.\ \anytoCoupledVmWall\,s VM).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/anyto_scaling.pdf}
+\caption{Scaling across eight real robots. (a) $250$-sample RNEA (filled) and 10-parameter CRBA (open) batch timing for SX VM loop, SX \texttt{map}, and batched C kernel. (b) Per-node inverse-dynamics AD block size. (c) IPOPT wall time across all $489$ AnyFlip tasks under parametric \texttt{\anytoCacheVer} auto-JIT and adaptive interior collocation. (d) Standalone hopper and coupled-toss wall time for SX VM vs.\ disk-cached parametric C-JIT \texttt{\anytoCacheVer}.}
+\label{fig:anyto-scaling}
+\end{figure}
+
+In the full \anytoBatchTasks{}-task AnyFlip sweep (\cref{fig:anyto-audit,fig:anyto-tn}), \textbf{\anytoBatchConv/\anytoBatchTasks{} ($100.0\%$, all \anytoBatchOpt{} strict \texttt{Solve\_Succeeded})} converge cold in \anytoBatchCpuH\,CPU-h total (\bchToWallMin\,min wall-clock on \bchWorkers{} workers, $\bchParSpeedup\times$ parallel speedup, \bchPeakRamGiB\,GiB peak RAM---a $2.12\times$ total CPU and $2.40\times$ wall-clock speedup over the pre-parametric/non-adaptive $18.9$\,CPU-h / $155.1$\,min baseline; reusable batched audit/FK kernel cache \anytoAuditCacheMiB\,MiB). The $250$\,Hz audit yields a median peak base residual of \anytoResidMed\,$mg$ (p95 \anytoResidPninetyFive\,$mg$), \textbf{\anytoEnvOver{} tasks} exceeding the $1.05$ PMSM envelope gate between knots (peak \anytoEnvMax; only \tnTasksOverOne{} tasks briefly touch $1.00\text{--}\anytoEnvMax$), and \anytoTauOver{} tasks briefly exceeding $\tau_{\max}$ between knots (peak \anytoTauMax). In the torque--speed plane (\cref{fig:anyto-tn}), \tnTasksNinety/\tnTasks{} tasks ($\tnPctNinety\%$) drive at least one joint above $90\%$ of its PMSM envelope (median peak \tnPeakMed), showing the optimizer actively exploits actuator limits while respecting the physical boundary.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/anyto_audit.pdf}
+\caption{$250$\,Hz audit of all $489$ AnyFlip solutions. (a) Peak unactuated base wrench [$mg$]. (b) Peak torque ratio (circles) and PMSM envelope ratio (triangles) per robot. (c) Solve-time CDF. (d) Solve time vs.\ IPOPT iterations.}
+\label{fig:anyto-audit}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth,height=0.48\textheight,keepaspectratio]{figures/anyto_tn_envelope.pdf}
+\caption{Motor torque--speed (T--N) operating envelopes of all \tnTasks{} AnyFlip solutions at $250$\,Hz. (a)--(h) Log-density of $(\dot{q}/\dot{q}_{\max},\tau/\tau_{\max})$ per robot against the physical PMSM hexagon (red dashed) and collocation constraint (blue solid, $|u|\le\tnTauMargin$, $|w|\le\tnVelMargin$, env$\le\tnEnvMargin$). (i) L2-W front-right knee in physical units. (j) CDF of per-task peak envelope ratio.}
+\label{fig:anyto-tn}
+\end{figure}
+
+\paragraph{External dynamics verification and zero-overhead check: AnyTO vs.\ Pinocchio~4.1.0 (\cref{tab:baseline-pinocchio}).}
+Rather than introducing a C++ ABI dependency on \texttt{pinocchio.casadi} (which is absent from PyPI wheels), AnyTO implements Featherstone RNEA and 10-parameter spatial-inertia CRBA directly in $\sim 210$ lines of pure Python/CasADi. To verify both numerical correctness and zero performance penalty against the standard C++ rigid-body library, we benchmarked all eight robots against Pinocchio~4.1.0~\cite{pinocchio} loaded from the identical MJCF files (raw inertias, matched \texttt{robot.json} armatures, single-threaded \texttt{clang -O3 -march=native}, single-round median of $7$ repeats across $250$ random states), including apples-to-apples unrolled C-compiled \texttt{Pinocchio-SX-C} in its native unwrapped body-twist convention alongside coordinate-wrapped counts matching AnyTO's $\R^3\times\SO$ world-linear/body-angular coordinates. Across all eight morphologies, AnyTO and Pinocchio agree to machine precision (max relative error $1\text{--}2\times 10^{-15}$ on both RNEA torques and CRBA mass matrices). On forward evaluation, both unrolled C kernels (\texttt{AnyTO-C} and \texttt{Pin-SX-C}) outperform Pinocchio's general C++ tree loop by $1.2\text{--}2.4\times$ (on $29$-DoF G1: $1.12 / 1.13$ vs.\ $1.34\,\mu$s RNEA; $0.95 / 1.03$ vs.\ $1.09\,\mu$s CRBA), with \texttt{AnyTO-C} matching \texttt{Pin-SX-C} across all eight robots and leading on G1 CRBA by $8\%$. For first-order derivatives alone, Pinocchio's hand-coded tangent-space \texttt{computeRNEADerivatives} is faster ($5.2\,\mu$s on G1), as expected for a dedicated C++ analytic first-order kernel; however, second-order IPOPT requires symbolic CasADi graphs for the Lagrangian Hessian $\nabla^2(\bm{\lambda}^\top\bm{\tau})$. Comparing against unwrapped raw \texttt{Pinocchio-SX} (\cref{tab:baseline-pinocchio}), AnyTO produces an $8.6\%$ smaller raw RNEA graph on G1 ($6.6$k vs.\ $7.2$k raw / $7.3$k wrapped) and $7\%$ faster G1 CasADi Jacobian evaluation ($17.5$ vs.\ $18.8\,\mu$s raw / $21.6\,\mu$s wrapped). Pinocchio's raw body-twist parameterization yields compact unwrapped Hessian graphs on smaller quadrupeds and bipeds ($18$k--$55$k vs.\ $30$k--$73$k; $232$k / $60.3\,\mu$s vs.\ $242$k / $63.0\,\mu$s on G1), whereas wrapping \texttt{Pinocchio-SX} into the $\R^3\times\SO$ velocity coordinates needed for exact ballistic collocation inflates its Hessian graph to $72$k--$74$k on wheeled quadrupeds and $282$k ($73.2\,\mu$s) on G1---$14\%$ slower than AnyTO.
+
+\begin{table}[t]
+\centering
+\caption{External dynamics verification and symbolic AD baseline: AnyTO vs.\ Pinocchio~4.1.0~\cite{pinocchio} across all eight AnyFlip robots ($250$ random states, single thread, \texttt{clang -O3 -march=native}, single-round median of $7$ repeats, $\mu$s/call). \texttt{Pin-SX-C} / \texttt{Pin-SX} compile unwrapped native-convention \texttt{pinocchio/autodiff/casadi.hpp} traces through the identical CasADi C pipeline; RNEA SX lists raw (and $\R^3{\times}\SO$ coordinate-wrapped) instruction counts. Both engines match to machine precision ($\le 2\times 10^{-15}$).}
+\label{tab:baseline-pinocchio}
+\scriptsize\setlength{\tabcolsep}{2.0pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}lrrrrrrrrrrr@{}}
+\toprule
+ & & Max rel. & \multicolumn{2}{c}{RNEA [$\mu$s]} & \multicolumn{2}{c}{CRBA [$\mu$s]} & \multicolumn{2}{c}{$\partial$RNEA [$\mu$s]} & RNEA SX [k] & Hess [k] & Hess C [$\mu$s] \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Robot & DoF & err & AnyTO/Pin-SX-C & Pin C++ & AnyTO/Pin-SX-C & Pin C++ & AnyTO/Pin-SX & Pin ana. & AnyTO/Pin raw (wrap) & AnyTO/Pin & AnyTO/Pin \\
+\midrule
+\tabinput{figures/tab_baseline_pinocchio.tex}
+\bottomrule
+\end{tabular}}
+\end{table}
+
+%======================================================================
+\section{AnyFlip: Cross-Morphology Acrobatics via TO and BlinkMimic~2}
+\label{sec:anyflip}
+Whole-body acrobatics across eight heterogeneous morphologies (\cref{tab:flip-robots}) exposes three coupled bottlenecks: (i) heterogeneous contacts (rolling wheels, point feet, line/flat soles, rounded hands) and voltage-limited actuators; (ii) free-flight collocation drift over $0.6$--$1.2$\,s ballistic flights; and (iii) unbounded continuous wheel angles that break phase invariance in default-pose trackers. AnyFlip resolves all three in one pipeline (\cref{fig:anyflip-overview}) driven by per-robot JSON overlays.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/anyflip_overview.pdf}
+\caption{AnyFlip pipeline. Three-word stunt commands lower via per-robot JSON overlays into \texttt{anyto.unified} (\statTotalConv/\statTotalN{} converged across eight morphologies). Stage~2 enforces exact 6-DoF CoM and $\SU$ angular-momentum conservation before training one BlinkMimic~2 (SuperMimic-based) delay-Markovian axisymmetric world-model tracker per robot (\trkTotalStrict/\trkTotalClips{} GPU and \trkTotalCpuStrict/\trkTotalClips{} CPU ONNX strict).}
+\label{fig:anyflip-overview}
+\end{figure}
+
+\subsection{Stage 1: Stunt Grammar, Unified Compilation, and Full-Library Results}
+Each maneuver is declared by three tokens (\emph{start stance, middle action, end stance}), spanning quadruped stances (\texttt{Q}, \texttt{H}, \texttt{F}), biped \texttt{stand}, and G1 \texttt{stand}/\texttt{all4}/\texttt{handstand} across pitch flips ($\pm 180^\circ$--$810^\circ$), $180^\circ$ twists, barrel rolls ($\pm 360^\circ$), yaw jumps, and grounded transitions (\statTotalN{} total tasks). Airborne stunts auto-expand into geometrically refined phases (\emph{push}, optional \emph{pivot}, \emph{flight}, \emph{land}) and lower via \texttt{problem\_to\_motion\_spec} directly into \texttt{MotionSpec} using the frozen default \texttt{DimensionlessCostCfg()} and \texttt{n\_custom\_constraints = 0}. Sagittally symmetric stunts ($236/489$) automatically invoke the exact mirror subspace~\eqref{eq:mirror-subspace}; 3D asymmetric twists, rolls, and yaw jumps retain full coordinates with active left--right symmetry scaling (\texttt{sym\_scale=25} pre-landing / $8$ landing on pitch/twist stunts whenever start and end poses are symmetric), pure-axis \texttt{SpinGoal(pure\_axis=True, axis\_body=...)} alignment, phase-interpolated flight nominal postures \texttt{q\_nom\_override=(q\_start, q\_end)}, declarative \texttt{ContactSpec.roll\_box} ($0.08$ push / $0.12$ landing and pivot) scoping in-place wheel hub limits and braking, upright landing knee-bend cushion \texttt{BoxGoal} ($p_z\le 0.82\,q_{\text{end},z}$ at quarter-landing for taller morphologies $q_{\text{end},z}>0.20$\,m, omitting $0.11$\,m Open-Beni), and push/landing \texttt{QuatCone}, \texttt{BoxGoal} XY bounds, and selective-axis \texttt{RefTrackGoal(pos\_axes=(0,1))} attitude priors (note that while \texttt{DimensionlessCostCfg()} is frozen globally, these declarative per-task conditioning specs---including \texttt{sym\_scale}, \texttt{RefTrackGoal} weights, and multi-body \texttt{res\_box}---remain expressible inside \texttt{MotionSpec}). Contact kinematics adapt from the robot descriptor (point feet, rolling wheels and G1 rounded hands with the contact-patch moment~\eqref{eq:wheel-wrench}, 5-DoF line soles, 6-DoF four-corner flat soles), while self-collision compresses MJCF geoms into reachability-pruned sphere chains aggregated via a shifted KS soft-min ($\beta=400\,\text{m}^{-1}$) evaluated with base-pose-invariant local FK.
+
+\begin{table}[t]
+\centering
+\caption{The eight AnyFlip robots (five morphology classes, \statTotalN{} stunts: $160$ pitch flips, $86$ twists, $82$ rolls, $131$ yaw jumps, $30$ transitions). Contacts: W = wheel (radius in mm), P = point foot, H = rounded hand ($40$\,mm).}
+\label{tab:flip-robots}
+\footnotesize\setlength{\tabcolsep}{2.6pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llrrllll@{}}
+\toprule
+Robot & Type & Mass [kg] / DoF & Contacts & Peak $\tau$ [Nm] & $\dot q_{\max}$ [rad/s] & Armature [kg\,m$^2$] & Tasks (F/T/R/J/Tr) \\
+\midrule
+L2-W & W-quad & 28.5 / 16 & 4W (80) & 75/75/75/11 & 23; W: 178 & 0.01569; W: 0.00178 & 104 (35/18/18/27/6) \\
+L2 & P-quad & 22.0 / 12 & 4P & 75/75/75 & 23 & 0.01569 & 104 (35/18/18/27/6) \\
+As2-W & W-quad & 26.0 / 16 & 4W (86) & 60/60/90/15 & 17--25; W: 99 & 0.026/0.038; W: 0 & 104 (35/18/18/27/6) \\
+As2 & P-quad & 17.6 / 12 & 4P & 60/60/90 & 16--24 & 0.026/0.038 & 104 (35/18/18/27/6) \\
+Open-Beni & W-biped & 1.68 / 6 & 2W (38) & 1.4/3.6/0.6 & 149--209; W: 400 & 1.6e-4/5.4e-4; W: 0 & 11 (4/2/2/3/0) \\
+TRON~2-WF & W-biped & 35.5 / 10 & 2W (100) & 200/70/200/22 & 16--17; W: 42 & 0.018--0.075; W: 0.011 & 9 (2/2/2/3/0) \\
+TRON~2-SF & sole biped & 35.7 / 10 & 2 line soles & 200/70/200/70 & 16--17 & 0.018--0.075 & 9 (2/2/2/3/0) \\
+G1 & humanoid & 36.6 / 29 & 2 soles, 2H (40) & 13.4--139 & 20--37 & 0.0036--0.025 & 44 (12/8/4/14/6) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Full-library Stage-1 planning (\cref{tab:flip-to} in \cref{app:tables}, \cref{fig:anyflip-filmstrips}).}
+In the full unified-compiler sweep combining parametric \texttt{\anytoCacheVer} auto-JIT, single-body $\le 4$-phase adaptive interior collocation with wide-barrier cold-start recovery, fourth-order Magnus integration~\eqref{eq:so3-magnus}, contact-patch rolling moments~\eqref{eq:wheel-wrench}, Froude-scaled interior base-wrench regularization plus coarse-only airborne \texttt{ballistic\_cost}, \texttt{RING\_NODES} contact-velocity damping, and the frozen gentle Froude cost~\eqref{eq:dimless-cost} with declarative \texttt{roll\_box} braking and upright landing cushions, \textbf{\statTotalConv/\statTotalN{} ($100.0\%$, all \statTotalOpt{} strict \texttt{Solve\_Succeeded})} stunts converge cold in \statTotalCpuH\,CPU-h total (\statTotalCpuS\,CPU-s; \bchToWallMin\,min wall-clock on \bchWorkers{} workers with $\bchParSpeedup\times$ parallel speedup and \bchPeakRamGiB\,GiB peak RAM, a $2.12\times$ CPU and $2.40\times$ wall-clock reduction over the $18.9$\,CPU-h / $155.1$\,min unaccelerated baseline). Median solve times span \statBsolvemed\,s on Open-Beni, \statApsolvemed--\statAsolvemed\,s across all four quadrupeds, \statTwsolvemed--\statTpsolvemed\,s on TRON~2, and \statGsolvemed\,s on $29$-DoF G1, closing both narrow two-point double front flips (\texttt{l2/H2H\_front720} and \texttt{as2/H2H\_front720}) cleanly to \texttt{Solve\_Succeeded}. At $250$\,Hz, median base-wrench residuals stay within $0.006\text{--}0.067\,mg$ across all eight robots (global median \statResidMedAll\,$mg$); \textbf{all eight robots show zero PMSM $>1.05$ exceedances} (peak \statEnvMax), and six of eight robots show zero torque exceedances (only \statTauOverN{} tasks across all \statTotalConv{} solves---one on TRON~2-SF at $1.012$ and one on G1 at $\statTauMax$---briefly exceed $\tau_{\max}$ between knots). Pairing the frozen gentle universal cost with declarative \texttt{roll\_box} wheel braking, twist/pitch symmetry scaling, and upright landing knee cushions raises strict motion-quality pass rates from $361/489$ ($73.8\%$) to \textbf{\statTotalQuality/\statTotalN{} ($\statTotalQualityPct\%$)} (p95 stance contact speed $<0.15$\,m/s, contact height error $<5$\,mm, post-landing rotation $<40^\circ$, MuJoCo self-penetration $<5$\,mm), achieving $100\%$ on L2-W (\statLquality/104), As2-W (\statAquality/104), and TRON~2-WF (\statTwquality/9), $98/104$ on As2, $95/104$ on L2, $41/44$ on G1, $8/9$ on TRON~2-SF, and $9/11$ on Open-Beni. All \textbf{\trkTotalClips/\statTotalN{} ($100.0\%$)} motions clear the universal \texttt{--max-base-resid 0.65} export gate (peak $0.607\,mg$ on hip-limited \texttt{l2/H2H\_front720}) with zero clips excluded.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/anyflip_filmstrips.pdf}
+\caption{Representative Stage-1 trajectories across five action families and all eight morphologies synthesized from one code path.}
+\label{fig:anyflip-filmstrips}
+\end{figure}
+
+\subsection{Stage 2: 6-DoF Free-Flight Projection and BlinkMimic 2 World-Model BPTT}
+\paragraph{Exact 6-DoF free-flight projection.}
+Over $0.6$--$1.2$\,s flights, discrete collocation residuals accumulate into vertical CoM acceleration errors (up to \projAzRawMax\,m/s$^2$ on L2) and angular-momentum drift, violating $\ddot{\mathbf{c}}=-g\mathbf{e}_z$ and world-frame angular-momentum conservation $\mathbf{L}_{\text{com}}=\mathbf{I}_w\bm{\omega}_w+\mathbf{L}_j=\mathbf{R}_b\mathbf{I}_c\bm{\omega}_b+\mathbf{L}_j\equiv\mathbf{L}_0$ (where $\mathbf{I}_w=\mathbf{R}_b\mathbf{I}_c\mathbf{R}_b^\top$, $\bm{\omega}_w=\mathbf{R}_b\bm{\omega}_b$ for body-frame angular velocity $\bm{\omega}_b$, and $\mathbf{L}_j=\mathbf{R}_b\mathbf{h}_b(\mathbf{q}_j,\dot{\mathbf{q}}_j)$ is the world-frame limb angular momentum). Before training, AnyFlip projects every aerial clip onto exact MuJoCo~\cite{mujoco} conservation while keeping internal limb trajectories $\mathbf{q}_j(t)$ intact: (1) $C^1$-consistent apex-matched flight re-timing $T_{\text{phys}}=\sqrt{2(c_{\max}-c_{z,0})/g}+\sqrt{2(c_{\max}-c_{z,1})/g}$ (capping $c_{\max}\le c_{z,0}+v_{z,\text{pre}}^2/(2g)$ from pre-takeoff vertical CoM velocity) with exact parabolic root translation, and (2) $\SU$ midpoint exponential integration of $\bm{\omega}_b=\mathbf{I}_c^{-1}\mathbf{R}_b^\top(\mathbf{L}_0-\mathbf{L}_j)$ via the exact MuJoCo $\mathbf{M}(\mathbf{q})$ whenever raw $\mathbf{L}_{\text{com}}$ axis drift exceeds $35^\circ$ or magnitude drift exceeds $25\%$.
+
+\paragraph{BlinkMimic 2 (SuperMimic-based) axisymmetric world-model tracking.}
+Built on BlinkMimic~2~\cite{blinkmimic2} and SuperMimic~\cite{supermimic} inside \texttt{mjlab}~\cite{mjlab} and MuJoCo Warp~\cite{mujocowarp}, AnyFlip trains one differentiable world-model policy per robot from scratch with identical hyperparameters ($4096$ parallel environments, imagination horizon $H=32$, $8$-step world-model window, $3\times 1024$ world-model MLP, $2048$--$1024$--$512$--$256$ encoder/decoder, $10$-frame history/goal, learning rate $4\times 10^{-4}$, EMA $0.995$):
+\begin{itemize}
+\item \emph{Zero-retuning morphology compilation and physics-derived action headroom.} Position actuators derive PD gains from reflected armature ($k_p=J\omega_n^2$, $k_d=2\zeta J\omega_n$) and action scales $\alpha_j=0.25\tau_{\max}/k_p$, while per-joint action headroom $A_{j,\lim}=\max\!\big(20,\,(\Delta q_{\text{reach},j}+(\tau_{j,\max}+k_{d,j}\dot{q}_{j,\max})/k_{p,j})/\alpha_j\big)$ guarantees every position-PD joint can command full $\pm\tau_{j,\max}$ up to $\pm\dot{q}_{j,\max}$ anywhere inside $[q_{j,\text{lo}},q_{j,\text{hi}}]$ without artificial action saturation (velocity joints remain bounded by $\min(20,\dot{q}_{j,\max}/\alpha_j)$, and substep PMSM clipping enforces physical torque bounds). Auto-detected left--right joint mirrors drive $50\%$ world-model mirror augmentation~\cite{mittal2024symmetry}.
+\item \emph{Axisymmetric wheel embedding and hub-adaptive spin damping.} Continuous wheel angles $q_w$ are zero-masked in observations, rewards, structured world-model drift, reference targets, and encoder noise, guaranteeing exact $U(1)$ phase invariance under arbitrary prior roll (\texttt{I22}). Wheels run under pure velocity control ($\tau_w=k_d(\dot{q}_w^{\text{cmd}}-\dot{q}_w)$, $k_p=0$, $\alpha_w=1/r_w$) with a hub-adaptive Charbonnier penalty ($w_s=0.15$, $d=0.25$) suppressing airborne/static wheel runaway:
+\begin{equation}
+r_{\text{wheel}} = -w_s\Delta t\sum_{i\in\mathcal{W}}\Big[\phi_d\big([|\dot{q}_i r_i|-v_i^{\text{al}}]_+\big) + \tfrac{1}{2}\phi_d\big([|a_i|-v_i^{\text{al}}]_+\big)\Big],
+\label{eq:wheelspin}
+\end{equation}
+where $\phi_d(x)=\sqrt{x^2+d^2}-d$, $c_i=\sigma((z_{c,i}-z_{\text{hub},i})/\delta_c)$, and $v_i^{\text{al}}=\mathrm{sg}(1.25\,c_i\|\mathbf{v}_{\text{hub},i,xy}\|+0.03\,c_i+10^{-3})$.
+\item \emph{Sim-to-real domain randomization, 4-quadrant PMSM clipping, self-collision, and delay-Markovian world model.} Both \nolinkurl{anyflip/mimic/mdp/dr.py} and \nolinkurl{anytask/mimic/sim.py} share unified domain randomization over ground/robot friction, $0$--$20$\,ms actuator-delay ring buffers ($0$--$4$ physics substeps at $5$\,ms), $\pm 10\%$ body mass/inertia scaling, and $\pm 15\%$ PD-gain scaling, exposed as normalized sim-context $\bm{\xi}$ to the world model and critic. Conditioning the world model on both the current and previous control action $(\mathbf{a}_t,\mathbf{a}_{t-1})$ preserves exact Markovian dynamics and causal BPTT gradients across the full $0$--$20$\,ms ($1$-step) delay range. Both GPU Warp training and CPU/browser ONNX rollouts enforce exact 4-quadrant PMSM voltage--speed torque clipping ($\alpha=0.70$) at every physics substep and enable gimbal-collapsed non-adjacent intra-robot self-collision (\texttt{hops >= 3} via \texttt{tree\_collision\_pairs}). Training supports lossless checkpoint continuation (\texttt{--resume}, restoring live actor \texttt{pi\_live}, EMA weights, world model, critic, and optimizer states) and strict-metric checkpoint selection (\texttt{select-best} $\to$ \texttt{best.pt}), while \texttt{export\_web.py} and \texttt{eval\_robustness.py} evaluate identical unit-renormalized float32 \texttt{reference/*.bin} clips in deterministic float64 MuJoCo via shared \texttt{\_pmsm\_clip\_ctrl\_np} for bit-for-bit cross-script and browser WASM parity. Evaluation enforces stature-normalized vertical and lateral gates ($\max_t|e_z|<\min(0.10,0.25 h_0)$, $e_{xy,\text{end}}<\max(0.35,0.75 h_0)$ alongside $|\Delta\theta_{\text{rot}}|<30^\circ$, $e_{\text{end}}<30^\circ$, and no early termination), plus substep-resolution ($200$\,Hz) closed-loop PMSM (\texttt{pmsm\_audit}) and full-$50$\,Hz (\texttt{stride=1}) intra-robot self-collision (\nolinkurl{self_collision_audit}) scans on CPU ONNX rollouts.
+\end{itemize}
+
+\subsection{Ablations, Tracking Accuracy, and Sim-to-Real Robustness}
+\begin{table}[t]
+\centering
+\caption{Single-provenance unified Stage-1 ablation on the frozen unified compiler (12 3D L2-W tasks, $84/84$ \texttt{Solve\_Succeeded}). Med: median solve time; OL rot: median open-loop flight attitude drift [$^\circ$]; Pre / Post: excess base rotation med/max [$^\circ$] before takeoff and after touchdown; Asym med/max: median/peak left/right leg spread; Env pk: peak PMSM ratio at $250$\,Hz (tasks $>1.05$).}
+\label{tab:abl}
+\small
+\input{figures/tab_abl_body.tex}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Stage-2 projection ablation across \projNflight{} airborne L2 flights. OL: open-loop replay ($e_z$ in cm, pass if $e_z\le 10$\,cm); CL: historical closed-loop ablation on the pre-PMSM 104-clip policy.}
+\label{tab:proj}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Projection & $|\ddot{c}_z{+}g|_{\max}$ [m/s$^2$] & OL $e_z$ med/p90/max ($>$10) & OL pass & CL strict \\
+\midrule
+Raw TO & \projAzRawMax & \projOlZRawMed/\projOlZRawPninety/\projOlZRawMax{} (\projOlZRawOverTen/\projNflight) & \projOlZRawPass/\projNflight & 102/104 \\
+Linear CoM & $\projAzLinMax$ & \projOlZLinMed/\projOlZLinPninety/\projOlZLinMax{} (\projOlZLinOverTen/\projNflight) & \projNflight/\projNflight & -- \\
+\textbf{Full 6-DoF} & $\mathbf{\projAzPrjMax}$ & \textbf{\projOlZPrjMed/\projOlZPrjPninety/\projOlZPrjMax{} (\projOlZPrjOverTen/\projNflight)} & \textbf{\projNflight/\projNflight} & \textbf{104/104} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Conditioning and projection ablations (\cref{tab:abl,tab:proj}, \cref{fig:anyflip-projection}).}
+Across all $84/84$ converged unified-compiler ablations on 3D L2-W maneuvers, \textbf{Full AnyTO} solves in \ablFullMed\,s median with tight pre/post base excursion (\ablFullPreMed/\ablFullPreMax$^\circ$ and \ablFullPostMed/\ablFullPostMax$^\circ$), low median leg asymmetry (\ablFullAsymMed$^\circ$, max \ablFullAsymMax$^\circ$ on 360$^\circ$ yaw-spin jumps), and $0/12$ envelope exceedances (peak \ablFullEnvPk). Dropping the PMSM constraint~\eqref{eq:pmsm} causes $\ablNoEnvEnvPk\times$ envelope violations ($\ablNoEnvEnvOver/12$ tasks above $1.05$) and slows median solve time by $32\%$ (\ablFullMed$\to$\ablNoEnvMed\,s); dropping the 4 interior nodes \texttt{INT\_NODES} saves $4.5$\,s median (confirming adaptive interior collocation adds minimal overhead) while degrading peak envelope margin ($0.958\to 0.988$) and peak base residual ($0.049\to 0.059\,mg$). Omitting off-axis and symmetry regularization explodes median leg scissoring by $5.4\times$ ($\ablFullAsymMed^\circ\to\ablNoSymAsymMed^\circ$, max $\ablNoSymAsymMax^\circ$) and raises peak pre/post rotation ($\ablFullPreMax^\circ\to\ablNoSymPreMax^\circ$, $\ablFullPostMax^\circ\to\ablNoSymPostMax^\circ$); dropping attitude-hold anchoring doubles peak pre-takeoff and post-landing excess rotation ($\ablFullPreMax^\circ\to\ablNoOriPreMax^\circ$, $\ablFullPostMax^\circ\to\ablNoOriPostMax^\circ$); dropping landing damping more than quadruples median post-landing wobble ($\ablFullPostMed^\circ\to\ablNoLandPostMed^\circ$) and explodes peak post-landing excursion $7.1\times$ ($\ablFullPostMax^\circ\to\ablNoLandPostMax^\circ$); and running constraints-only slows median solve time to \ablNoneMed\,s, worsens open-loop drift to $\ablNoneOlRotMed^\circ$, drives leg asymmetry to $\ablNoneAsymMed^\circ$ median / $\ablNoneAsymMax^\circ$ peak, and inflates peak pre/post rotation ($\ablNonePreMax^\circ$/$\ablNonePostMax^\circ$). On Stage~2, raw collocation clips still leave up to \projAzRawMax\,m/s$^2$ vertical CoM residuals on L2 (\projOlZRawOverTen/\projNflight{} open-loop height failures up to \projOlZRawMax\,cm), stalling policy training at $102/104$; full 6-DoF projection removes vertical defects ($\projAzPrjMax$\,m/s$^2$, $0/\projNflight$ failures, max $e_z=\projOlZPrjMax$\,cm) and restores full open-loop flight fidelity (\projNflight/\projNflight). Simultaneously, the fourth-order Magnus update~\eqref{eq:so3-magnus} keeps raw free-flight $\mathbf{L}_{\text{com}}$ axis drift bounded at $\projSuTwoGraw^\circ$ on G1 \texttt{all42stand\_front270\_twist180} and $\projSuTwoTraw^\circ$ on L2 \texttt{H2Q\_back270\_twist180\_approx} (\cref{fig:anyflip-projection}b), well below the $35^\circ$ $\SU$ safeguard threshold.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/anyflip_projection.pdf}
+\caption{Stage-2 6-DoF conservation ablation: (a) $\ddot{c}_z=-g$ on L2 \texttt{F2Q\_back810}; (b) free-flight $\mathbf{L}_{\text{com}}$ axis drift under fourth-order Magnus collocation ($\projSuTwoGraw^\circ$ on G1 \texttt{all42stand\_front270\_twist180}, $\projSuTwoTraw^\circ$ on L2, both well under the $35^\circ$ $\SU$ trigger); (c) L2 flight height CDF (\projNflight{} flights).}
+\label{fig:anyflip-projection}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Closed-loop DR BlinkMimic~2 tracking across all eight robots on one RTX~4090 (\trkTotalStrict/\trkTotalClips{} strict on GPU Warp, \trkTotalCpuStrict/\trkTotalClips{} on deterministic FP32 CPU ONNX, \trkTotalAgree/\trkTotalClips{} pass/fail agreement). Min~$100\%$: minutes to first $100\%$-strict checkpoint; Total: training wall minutes.}
+\label{tab:tracker}
+\scriptsize\setlength{\tabcolsep}{3.0pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Robot (tasks) & $|\Delta\theta_{\text{rot}}|$ med / max [$^\circ$] & Ori peak / end med [$^\circ$] & Joint MAE / max $e_z$ & GPU strict & CPU strict (agree) & CPU--GPU diff [$^\circ$] & Min~100\% / Total [min] \\
+\midrule
+L2-W (\trkLclips) & \trkLdrotMed/\trkLdrotMax & \trkLoriMaxMed/\trkLoriMed & \trkLlegMed$^\circ$ / \trkLzMax\,cm & \textbf{\trkLstrict/\trkLclips} & \textbf{\trkLcpuStrict/\trkLclips} (\trkLagree) & \trkLcpuDrotMed & \textbf{\trkLminMinutes} / \trkLminutes \\
+L2 (\trkLpclips) & \trkLpdrotMed/\trkLpdrotMax & \trkLporiMaxMed/\trkLporiMed & \trkLplegMed$^\circ$ / \trkLpzMax\,cm & \trkLpstrict/\trkLpclips & \trkLpcpuStrict/\trkLpclips{} (\trkLpagree) & \trkLpcpuDrotMed & \trkLpminMinutes{} / \trkLpminutes \\
+As2-W (\trkAclips) & \trkAdrotMed/\trkAdrotMax & \trkAoriMaxMed/\trkAoriMed & \trkAlegMed$^\circ$ / \trkAzMax\,cm & \textbf{\trkAstrict/\trkAclips} & \textbf{\trkAcpuStrict/\trkAclips} (\trkAagree) & \trkAcpuDrotMed & \textbf{\trkAminMinutes} / \trkAminutes \\
+As2 (\trkApclips) & \trkApdrotMed/\trkApdrotMax & \trkAporiMaxMed/\trkAporiMed & \trkAplegMed$^\circ$ / \trkApzMax\,cm & \trkApstrict/\trkApclips & \trkApcpuStrict/\trkApclips{} (\trkApagree) & \trkApcpuDrotMed & \trkApminMinutes{} / \trkApminutes \\
+Open-Beni (\trkBclips) & \trkBdrotMed/\trkBdrotMax & \trkBoriMaxMed/\trkBoriMed & \trkBlegMed$^\circ$ / \trkBzMax\,cm & \trkBstrict/\trkBclips & \textbf{\trkBcpuStrict/\trkBclips} (\trkBagree) & \trkBcpuDrotMed & \textbf{\trkBminMinutes} / \trkBminutes \\
+TRON~2-WF (\trkTwclips) & \trkTwdrotMed/\trkTwdrotMax & \trkTworiMaxMed/\trkTworiMed & \trkTwlegMed$^\circ$ / \trkTwzMax\,cm & \textbf{\trkTwstrict/\trkTwclips} & \textbf{\trkTwcpuStrict/\trkTwclips} (\trkTwagree) & \trkTwcpuDrotMed & \textbf{\trkTwminMinutes} / \trkTwminutes \\
+TRON~2-SF (\trkTpclips) & \trkTpdrotMed/\trkTpdrotMax & \trkTporiMaxMed/\trkTporiMed & \trkTplegMed$^\circ$ / \trkTpzMax\,cm & \textbf{\trkTpstrict/\trkTpclips} & \textbf{\trkTpcpuStrict/\trkTpclips} (\trkTpagree) & \trkTpcpuDrotMed & \textbf{\trkTpminMinutes} / \trkTpminutes \\
+G1 (\trkGclips) & \trkGdrotMed/\trkGdrotMax & \trkGoriMaxMed/\trkGoriMed & \trkGlegMed$^\circ$ / \trkGzMax\,cm & \textbf{\trkGstrict/\trkGclips} & \textbf{\trkGcpuStrict/\trkGclips} (\trkGagree) & \trkGcpuDrotMed & \textbf{\trkGminMinutes} / \trkGminutes \\
+\midrule
+Total (\trkTotalClips) & \trkDrotMedLo--\trkDrotMedHi{} med & \trkOriMaxMedLo--\trkOriMaxMedHi/\trkOriMedLo--\trkOriMedHi & $\le\trkLegMedHi^\circ$ / $\le\trkZMaxHi$\,cm & \textbf{\trkTotalStrict/\trkTotalClips} & \textbf{\trkTotalCpuStrict/\trkTotalClips{} (\trkTotalAgree)} & \trkCpuDrotMedLo--\trkCpuDrotMedHi & \textbf{\trkMinMinutesLo--\trkMinMinutesHi} / \trkMinutesLo--\trkMinutesHi \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Closed-loop tracking, training budget, and matched pairs (\cref{tab:tracker}, \cref{fig:anyflip-tracker,fig:anyflip-convergence}).}
+Across all eight robots trained from scratch on all \trkTotalClips{} exported clips with unified delay-Markovian DR, physics-derived action headroom, active 4-quadrant PMSM voltage--speed clipping, and gimbal-collapsed non-adjacent self-collision enabled, BlinkMimic~2 achieves \textbf{\trkTotalStrict/\trkTotalClips{} (\trkTotalStrictPct\%)} strict closed-loop tracking on GPU Warp and \textbf{\trkTotalCpuStrict/\trkTotalClips{} (\trkTotalCpuStrictPct\%)} on deterministic FP32 CPU ONNX with \textbf{\trkTotalAgree/\trkTotalClips{} (\trkTotalAgreePct\%)} exact pass/fail agreement (\trkCpuDrotMedLo$^\circ$--\trkCpuDrotMedHi$^\circ$ median turn difference, peak vertical error $\le\trkZMaxHi$\,cm across tracked clips, median leg-joint MAE $\le\trkLegMedHi^\circ$; browser WASM deploys block-quantized INT8 weights derived from these CPU-verified FP32 ONNX models). \textbf{Five of eight morphologies reach $100.0\%$ GPU, $100.0\%$ CPU FP32 ONNX, and $100.0\%$ exact agreement} (L2-W $104/104$, As2-W $104/104$, TRON~2-WF $9/9$, TRON~2-SF $9/9$, and $29$-DoF G1 $44/44$), and Open-Beni reaches $11/11$ ($100.0\%$) on CPU ONNX ($10/11$ GPU, single borderline discrepancy on \texttt{stand\_front360\_twist180}; reached $11/11$ at iter $13{,}000$ in \trkBminMinutes\,min). Across the six morphologies hitting $100\%$, \texttt{first\_100\_strict} lands in \trkMinMinutesLo--\trkMinMinutesHi\,min on one RTX~4090. The remaining failures concentrate exclusively in extreme multi-turn point-foot flips ($540^\circ$--$810^\circ$) on L2 ($99/104$ GPU, $98/104$ CPU: \texttt{F2F\_front720}, \texttt{F2H\_front540}, \texttt{F2Q\_front630}, \texttt{H2H\_front720}, \texttt{Q2Q\_front720}, plus a CPU-only borderline miss on \texttt{H2H\_right360}) and As2 ($102/104$ GPU, $101/104$ CPU: \texttt{F2F\_front720}, \texttt{H2H\_front720}, plus a CPU-only borderline miss on \texttt{Q2F\_front810}). Closed-loop peak PMSM stays $\le 1.00$ on $5/8$ robots (L2-W, As2-W, Open-Beni [$0.60$], TRON~2-WF, and G1) and $\le 1.074$--$1.139$ on TRON~2-SF, As2, and L2 (brief passive impact overspeed with $\max|\tau|/\tau_{\max}=1.00$), with closed-loop max self-penetration ranging from $0.00$\,mm (Open-Beni, TRON~2-WF) and $7.66\text{--}8.36$\,mm (L2-W, As2-W) to $42.71$\,mm (G1). Hub-adaptive wheel damping~\eqref{eq:wheelspin} cuts L2-W hold wheel speed by $11\times$ ($\wspNoHoldPninetyFive\to\wspFullHoldPninetyFive$\,rad/s p95), and ablating axisymmetric wheel masking causes L2-W pass rates to collapse from $104/104$ to $70/104$, $35/104$, and $0/104$ under initial wheel offsets of $\pi$, $2\pi$, and $12.5$\,rad. Across the three matched wheeled/legged pairs (L2-W/L2, As2-W/As2, TRON~2-WF/SF), airborne wheel angular momentum is only $0.05\%$--$0.12\%$ of $|\mathbf{L}_{\text{com}}|$, whereas grounded wheels roll $0.21$--$0.31$\,m during push-off and landing, lowering flight-replay drift by \whlArotRatio--$\whlTrotRatio\times$ and closed-loop vertical error by \whlTzRatio--$\whlLzRatio\times$. Scanning all \trkNumCkpts{} saved DR checkpoints (\cref{fig:anyflip-convergence}) verifies convergence across the \trkRunIters{}-iteration total budget (\trkRecIters{} recommended); the full eight-robot DR sweep completed in \trkTrainTotalMin\,GPU-min (\trkTrainTotalH\,GPU-h, $\le\trkPeakVramGiB$\,GiB VRAM).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/anyflip_tracker.pdf}
+\caption{Closed-loop tracking across all eight robots: rollout-vs.-reference overlays (top), peak vertical errors (left), terminal attitude errors (center), and training curves marking first $100\%$-strict checkpoints for the six robots reaching $100\%$ (right).}
+\label{fig:anyflip-tracker}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/anyflip_convergence.pdf}
+\caption{DR training convergence across eight robots (\trkNumCkpts{} saved checkpoints, 500-iteration spacing): (a) strict pass rate; (b) normalized return with plateau ($\blacktriangledown$); (c) per-robot training budget and first $100\%$-strict checkpoint (circle for the six robots reaching $100\%$; peak strict count annotated for L2 [\trkLpMaxStrict/104] and As2 [\trkApMaxStrict/104]).}
+\label{fig:anyflip-convergence}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Sim-to-real perturbation robustness of the DR-trained AnyFlip BlinkMimic~2 policies across \robNScenarios{} CPU MuJoCo FP32 ONNX scenarios (\robTotalRollouts{} closed-loop rollouts across all $8$ robots, stature-normalized strict gate). ID: in-distribution DR; OOD: out-of-distribution test shift.}
+\label{tab:robustness}
+\scriptsize\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}llccccc@{}}
+\toprule
+Scenario & Perturbation & All Strict & All Completed & G1 Strict & L2-W Strict & TRON~2 Strict \\
+\midrule
+\tabinput{figures/tab_robustness_body.tex}
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Sim-to-real perturbation robustness (\cref{tab:robustness}).}
+Evaluating all eight DR-trained BlinkMimic~2 policies on deterministic CPU MuJoCo FP32 ONNX (with active 4-quadrant PMSM clipping via shared \texttt{\_pmsm\_clip\_ctrl\_np} and full-$50$\,Hz \texttt{stride=1} non-adjacent self-collision) across \robNScenarios{} deployment shifts (\robTotalRollouts{} rollouts) demonstrates exact nominal parity and high resilience across every axis of variation. Nominal CPU evaluation matches \cref{tab:tracker} bit-for-bit at \textbf{\robNomStrict/\trkTotalClips{} (\robNomPct\%)} strict pass (\robNomComp/\trkTotalClips{} [\robNomCompPct\%] completed; L2-W $104/104$, As2-W $104/104$, G1 $44/44$, TRON~2 $18/18$, Open-Beni $11/11$). With delay-Markovian $(\mathbf{a}_t,\mathbf{a}_{t-1})$ world-model conditioning and $0$--$20$\,ms actuator-delay randomization, strict pass rates hold \textbf{\robDfiveStrict/\trkTotalClips{} (\robDfivePct\%)} at $5$\,ms delay, \robDfifteenStrict/\trkTotalClips{} (\robDfifteenPct\%) at $15$\,ms delay, \textbf{\robDtwentyStrict/\trkTotalClips{} (\robDtwentyPct\%)} at $20$\,ms delay (G1 $44/44$, L2-W $104/104$, As2-W $104/104$, TRON~2 $16/18$), and generalize out-of-distribution to \textbf{\robDtwentyfiveStrict/\trkTotalClips{} (\robDtwentyfivePct\%)} at $25$\,ms delay (\robDtwentyfiveComp/\trkTotalClips{} completed; G1 $42/44$, L2-W $103/104$, As2-W $104/104$, TRON~2 $18/18$). Mass shifts ($\pm 10\%$), PD-gain shifts ($\pm 15\%$), and uniform IMU/encoder noise all maintain $96.5\text{--}98.0\%$ strict pass ($472\text{--}479/\trkTotalClips$; L2-W $104/104$ across all five, G1 $43\text{--}44/44$, TRON~2 $18/18$), mid-clip velocity pushes ($\Delta v_x=+0.25$\,m/s at $30\%$ and $\Delta v_y=+0.20$\,m/s at $65\%$) hold \robPushStrict/\trkTotalClips{} (\robPushPct\% strict, \robPushComp/\trkTotalClips{} completed), switching to MuJoCo's out-of-distribution elliptic friction cone holds \robEllipticStrict/\trkTotalClips{} (\robEllipticPct\% strict, \robEllipticComp/\trkTotalClips{} [\robEllipticCompPct\%] completed; G1 $44/44$, L2-W $104/104$, As2-W $104/104$, TRON~2 $18/18$), high friction ($\mu=1.4$) holds \robFricHiStrict/\trkTotalClips{} (\robFricHiPct\%), and low friction ($\mu=0.5$) retains \robFricLoStrict/\trkTotalClips{} (\robFricLoPct\%, with L2-W at $99/104$ and As2-W at $100/104$). Under the hardest \textbf{simultaneous 7-axis combined stress} ($\mu=0.8$, $+5\%$ mass, $-10\%$ PD, sensor noise, $10$\,ms delay, mid-clip push, and elliptic friction cone), the policies retain \textbf{\robCombinedStrict/\trkTotalClips{} (\robCombinedPct\%)} strict pass and \textbf{\robCombinedComp/\trkTotalClips{} (\robCombinedCompPct\%)} full completion (As2-W $104/104$, L2-W $103/104$, TRON~2 $18/18$, Open-Beni $11/11$, G1 $43/44$).
+
+\paragraph{External Stage-2 tracking baselines: open-loop PD replay and model-free PPO (\cref{tab:baseline-tracking}).}
+To isolate the gain of differentiable world-model BPTT over standard tracking baselines, we evaluated two alternatives on the \emph{exact same} \trkTotalClips{}-clip corpus, MuJoCo Warp simulator (including 4-quadrant PMSM clipping and non-adjacent self-collision), reward (including foot contact reward $w_{\text{contact}}=0.25$ and early-termination penalty with $2{,}000$-iteration warmup---noting that because PPO collects $24\times 4096=98{,}304$ env steps/iter versus $10{,}240$ for BlinkMimic~2, the $2{,}000$-iter warmup corresponds to $196.6$\,M env steps on PPO versus $20.5$\,M on BlinkMimic~2, so early-termination penalty activates only in the last $19\%$ of the $243$\,M L2-W PPO run and stays inactive during the $148$\,M G1 PPO run; PPO also runs in FP32 without CUDA Graphs, affecting wall-clock rather than sample efficiency), domain randomization, adaptive start-frame sampling, observation history, goal encoding, physics-derived action headroom, residual reference skip, and stature-normalized strict evaluation gate: (i)~\emph{open-loop PD replay} (zero residual policy) across all eight robots (\trkTotalClips{} clips), and (ii)~\emph{asymmetric model-free PPO}~\cite{schulman2017ppo,rudin2022learning} with matched network capacity ($2048$--$1024$--$512$--$256$), separate \texttt{AdamW} actor/critic optimizers, DoF-invariant per-joint KL scheduling with early stopping, and a $0.02$ Smooth-L1 sagittal mirror symmetry regularization penalty on the policy mean $\bm{\mu}$ ($4096$ parallel environments) on two representative morphologies spanning wheeled quadrupeds (L2-W, $16$\,DoF, $104$ stunts) and humanoids (G1, $29$\,DoF, $44$ stunts). Open-loop PD replay passes only \textbf{$4/\trkTotalClips$ ($0.8\%$)} strict ($6/\trkTotalClips$ [$1.2\%$] completed: L2 $1/104$, As2 $3/104$; $0$ strict on L2-W, As2-W, G1, Open-Beni, and TRON~2), confirming that dynamic acrobatics cannot be executed without closed-loop stabilization. Asymmetric PPO improves monotonically with budget without collapse, yet trails world-model BPTT by nearly an order of magnitude: on L2-W, PPO passes $6/104$ ($5.8\%$) at $45.5$\,M steps ($11.0$\,min), $8/104$ ($7.7\%$) at $60.8$\,M ($14.6$\,min), $12/104$ ($11.5\%$) at $121.0$\,M ($28.9$\,min), and $13/104$ ($12.5\%$) at $243.0$\,M steps ($57.8$\,min---$1.7\times$ steps and $2.3\times$ wall time of BlinkMimic~2's \texttt{best.pt})---solving only $1/35$ pitch flips and $0/36$ twists/rolls---whereas BlinkMimic~2 reaches \textbf{$104/104$ ($100.0\%$)} ($35/35$ flips, $18/18$ twists, $18/18$ rolls) at $142.6$\,M steps ($25.0$\,min \texttt{best.pt}, first $100\%$ in \trkLminMinutes\,min). On $29$-DoF G1, PPO at $74.0$\,M ($23.6$\,min) and $148.0$\,M steps ($46.7$\,min) passes $2/44$ ($4.5\%$, $0/24$ flips/twists/rolls) versus \textbf{$44/44$ ($100.0\%$)} GPU and \textbf{$44/44$ ($100.0\%$)} CPU FP32 ONNX strict ($12/12$ flips, $8/8$ twists, $4/4$ rolls) for BlinkMimic~2 ($209.2$\,M steps in $46.5$\,min \texttt{best.pt} wall time---slightly faster wall-clock than $148$\,M PPO, with first $100\%$ at \trkGminMinutes\,min).
+
+\begin{table}[t]
+\centering
+\caption{External Stage-2 tracking baselines on the identical MuJoCo Warp environment (with 4-quadrant PMSM clipping and non-adjacent self-collision), reward, DR, and strict evaluation gate ($1\times$ RTX~4090, $4096$ envs). Asymmetric PPO~\cite{schulman2017ppo,rudin2022learning} uses matched $2048$--$1024$--$512$--$256$ capacity, per-joint KL scheduling, separate actor/critic optimizers, and sagittal mirror symmetry regularization. Flips / Twists / Rolls report strict passes on the three aerial stunt families.}
+\label{tab:baseline-tracking}
+\scriptsize\setlength{\tabcolsep}{3.0pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}llrrrrc@{}}
+\toprule
+Robot (clips) & Method & Env steps & Wall [min] & Completed & Strict pass & Flips / Twists / Rolls \\
+\midrule
+\tabinput{figures/tab_baseline_tracking.tex}
+\bottomrule
+\end{tabular}}
+\end{table}
+
+%======================================================================
+\section{AnyTask: Physics-First 3D Parkour, Apparatus, and Multi-Body Worlds}
+\label{sec:anytask}
+AnyTask leaves flat ground to vault walls, swing on high bars and unilateral cables, ride a wheeled vertical loop, hoist and climb a passive 6-DoF ladder, and throw and catch a second robot (\cref{fig:anytask-overview}). Every one of its \atNtasks{} tasks lowers via \texttt{build\_motion\_spec} into the exact same \texttt{anyto.unified} compiler (\cref{sec:unified}) with \texttt{DimensionlessCostCfg()} and \texttt{n\_custom\_constraints = 0}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/anytask_overview.pdf}
+\caption{The fifteen-task AnyTask suite across three domains (MuJoCo renders in exported arenas; \texttt{tosscatch} shows throw, triple flip, and catch). Badges report one task-specific quantity from each $250$\,Hz receipt.}
+\label{fig:anytask-overview}
+\end{figure}
+
+\subsection{Conservative SDF Arenas and Action--Reaction Coupling}
+\paragraph{Co-located conservative smooth SDFs.}
+Every obstacle primitive replaces Euclidean norms $r=\|\mathbf{u}\|$ by $r_\varepsilon=\sqrt{r^2+\varepsilon}-\sqrt{\varepsilon}$, which is smooth at $r=0$ and satisfies $0\le r-r_\varepsilon\le\sqrt{\varepsilon}$ (\texttt{I16}, verified on box, capsule, and cylinder axis/rim). Because the smoothed distance never exceeds the exact distance, any satisfied clearance constraint holds in the exact geometry. Each primitive emits its own MuJoCo XML geom via \texttt{to\_xml()}, guaranteeing exact geometric correspondence between optimizer and simulator.
+
+\paragraph{Action--reaction multi-body coupling.}
+For coupled bodies $A$ and $B$ exchanging a world-frame force $\mathbf{f}_{AB}$ at points $\mathbf{p}_A,\mathbf{p}_B$, \texttt{ContactSpec(kind='coupled')} inserts $\mathbf{f}_{AB}$ once into both inverse-dynamics residuals with opposite signs:
+\begin{equation}
+\mathbf{M}_A\mathbf{a}_A+\mathbf{h}_A = \mathbf{S}_A^{\top}\bm{\tau}_A+\mathbf{J}_A^{\top}\mathbf{f}_{AB},\qquad
+\mathbf{M}_B\mathbf{a}_B+\mathbf{h}_B = \mathbf{S}_B^{\top}\bm{\tau}_B-\mathbf{J}_B^{\top}\mathbf{f}_{AB}.
+\label{eq:coupling}
+\end{equation}
+Invariant \texttt{I17} proves zero net internal force and bounds phantom internal torque by $\|\mathbf{p}_A-\mathbf{p}_B\|\,\|\mathbf{f}_{AB}\|$, audited directly at $250$\,Hz ($0.0$\,N force residual across \texttt{tosscatch}, \texttt{hookladder}, and \texttt{trapeze}).
+
+\subsection{The Fifteen-Task Benchmark and Solved Multi-Friction Sweep}
+The benchmark spans three domains:
+\emph{Parkour (6)}: \texttt{poles} (four 160\,mm-cap poles with CoP bounds and flips), \texttt{climb} ($8^\circ$ overhang bouldering dyno), \texttt{wallbounce} (four alternating chimney wall kicks to a $2.38$\,m roof), \texttt{wallflip} (two-step wall-kick backflip), \texttt{webster} (one-leg-takeoff front flip), and \texttt{vault} (three walls, $7.3$\,m travel in 27 phases across three staged NLPs).
+\emph{Apparatus (6)}: \texttt{twinbar} (high-bar giant swing, release, re-grasp impact, and twisting dismount), \texttt{thomas} (periodic Thomas flair), \texttt{diving} ($10$\,m platform dive with \atDivingRevs{} total 3D revolutions), \texttt{ladder} (periodic inverted four-limb ladder climb), \texttt{spiderman} (unilateral tension-only web swing and flip), and \texttt{halfpipe} (L2-W wheeled vertical loop, \atHalfpipeGapM\,m gap flight, and backflip).
+\emph{Multi-body (3)}: \texttt{tosscatch} (G1 throws and catches a 1080$^\circ$-flipping Open-Beni), \texttt{hookladder} (G1 hoists a passive $6$-DoF ladder across three stories), and \texttt{trapeze} ($58$-DoF dual-G1 cable release and wrist-to-wrist catch).
+
+\begin{table}[t]
+\centering
+\caption{Single-provenance cold-start unified-compiler solves and $250$\,Hz audits for all \atNtasks{} AnyTask tasks (\textbf{\atNsolved/\atNtasks{} [$100\%$] converged}: \atNsucc/\atNtasks{} strict \texttt{Solve\_Succeeded}, plus \texttt{trapeze}$^\ddagger$ and \texttt{vault}$^\ddagger$ seg.~2 at \texttt{Solved\_To\_Acceptable\_Level}; all \atNaudited{} visually verified). $n_x$: cumulative NLP variables across IPOPT calls ($(k)$ denotes $k$ calls; \texttt{vault} sums $15$ calls across $3$ segments); Wall: single-process CPU wall time (total \atWallTotalH\,h, median \atWallMedMin\,min). Bold marks $\tau/\tau_{\max}>1.0$ or MuJoCo pen.\ $>10$\,mm.}
+\label{tab:anytask}
+\small
+\setlength{\tabcolsep}{4.0pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}llrrrrrrrrr@{}}
+\toprule
+Task & Robot & $T$ [s] & Ph & $n_x$ & It & Wall [min] & $\tau$ ratio & PMSM & Resid.\ [$mg$] & Pen.\ [mm] \\
+\midrule
+\tabinput{figures/tab_anytask_body.tex}
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Solver and physics audit results (\cref{tab:anytask}, \cref{fig:anytask-physics,fig:anytask-tn}).}
+All \atNaudited{} tasks run cold from scratch on the current unified compiler (fourth-order Magnus, wheel/rounded-hand contact-patch moment, full four-node interior envelope collocation across all 15 AnyTask arenas---since every arena either spans $>4$ phases, couples multiple bodies, or declares explicit interior clearances---\texttt{RING\_NODES}, frozen gentle Froude cost, parametric \texttt{\anytoCacheVer} auto-JIT) on pure MJCF models, spanning \atItMin{}--\atItMax{} iterations, \atNxMin{}--\atNxMax{} cumulative variables, and \atWallMinMin{}--\atWallMaxMin\,min end-to-end wall time (median \atWallMedMin\,min, \atWallTotalH\,h total single-process). \textbf{All \atNsolved/\atNtasks{} ($100\%$) tasks converge cold and pass visual verification} (\atNsucc/\atNtasks{} strict \texttt{Solve\_Succeeded}, plus $58$-DoF dual-G1 \texttt{trapeze} at \texttt{Solved\_To\_Acceptable\_Level} in $882$ iters / $98.6$\,min with $0.02\,mg$ base residual and $0.71$ PMSM, and 3-stage \texttt{vault} whose final segment~2 exits \texttt{Solved\_To\_Acceptable\_Level} in \atVaultIters{} total iters / \atWallMaxMin\,min, $83.8$\,mm unmasked pen)---alongside \texttt{twinbar} in $404$ iters ($37.4$\,min, $2.8$\,mm pen), \texttt{tosscatch} in $93$ iters ($7.3$\,min, $0.01\,mg$ res), \texttt{spiderman} in $145$ iters (\atWallMinMin\,min), and $31.90$\,s 3-story \texttt{hookladder} in \atHookArchIters{} iters ($31.3$\,min, $0.26\,mg$ base residual, $\tau/\tau_{\max}=1.065$). Across all \atNaudited{} audited trajectories, median base-wrench residual is \atResMed\,$mg$ (max \atResMax\,$mg$), PMSM ratio never exceeds \atPmMax{}, and only \atTauOverN{} tasks (\atTauOverList) briefly exceed $\tau_{\max}$ between knots (peak \atTauMax{}). In \texttt{wallbounce} (\cref{fig:anytask-tn}), all $29$ G1 joints stay inside the physical PMSM boundary ($\max|u|=\tnWbTau$ on \tnWbTauJoint{}, $\max\text{env}=\tnWbEnv$ on \tnWbEnvJoint{}), confirming a torque-bound chimney ascent. Across all \atNaudited{} arenas, \atPenCleanN{} stay strictly within $5$\,mm (\texttt{climb}, \texttt{ladder}, \texttt{poles} at $3.3$\,mm via \texttt{ClearanceSpec(at='all')}, and \texttt{twinbar} at $2.8$\,mm), while \atPenOverN{} (\atPenOverList) exceed $10$\,mm (peak \atPenMax\,mm self-penetration on \texttt{hookladder} and $83.8$\,mm on unmasked wrist/hand/ankle \texttt{vault} contact) where reduced collision spheres under-approximate full MuJoCo meshes. Filmstrips and phase schedules appear in \cref{app:visuals}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/anytask_physics_audit.pdf}
+\caption{$250$\,Hz physics audit across the audited unified-compiler AnyTask solves (colors denote domain). (a) Peak $|\tau|/\tau_{\max}$, PMSM envelope, and $|\dot{q}|/\dot{q}_{\max}$. (b) Peak base-wrench residual [$mg$] and MuJoCo penetration [mm]. (c)--(e) Normalized contact and coupling force traces for \texttt{wallbounce}, \texttt{twinbar}, and dual-G1 \texttt{trapeze}.}
+\label{fig:anytask-physics}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth,height=0.56\textheight,keepaspectratio]{figures/anytask_tn_wallbounce.pdf}
+\caption{Torque--speed analysis of the unified-compiler G1 \texttt{wallbounce} solution (\tnWbN{} samples at $250$\,Hz). (a) Normalized trajectories of all $29$ joints colored by contact phase against physical (red dashed) and TO constraint (blue solid) PMSM envelopes. (b) Peak $|u|$, $|0.3u+w|$, and $|w|$ over time. (c)--(j) Eight most loaded joints in physical units.}
+\label{fig:anytask-tn}
+\end{figure}
+
+\paragraph{Solved multi-friction \texttt{poles} sweep (\cref{fig:anytask-sweep}).}
+Changing arena constants preserves NLP sparsity identically: across the frozen-geometry friction sweep $\mu\in\{0.75,0.85,0.95\}$ on \texttt{poles} (\nolinkurl{outputs/anytask/sweeps/poles/sweep.json}, solved on a frozen $n_x=\atSweepNx$ \texttt{poles} mesh prior to the final $n_x=23{,}458$ pose refinement), all three variants build identical NLPs ($n_x=\atSweepNx$, \atSweepNph{} phases) and all three solve cold to \texttt{Solve\_Succeeded}:
+$\mu=0.75$ in \atSwLoIt{} iters (\atSwLoWall\,min, $\tau=\atSwLoTau$, PMSM $=\atSwLoPm$, resid.\ $\atSwLoRes\,mg$, CoP $\atSwLoCop$\,mm, cone viol.\ $\atSwLoCone\,mg$);
+$\mu=0.85$ in \atSwMidIt{} iters (\atSwMidWall\,min, $\tau=\atSwMidTau$, PMSM $=\atSwMidPm$, resid.\ $\atSwMidRes\,mg$, CoP $\atSwMidCop$\,mm, cone viol.\ $\atSwMidCone\,mg$); and
+$\mu=0.95$ in \atSwHiIt{} iters (\atSwHiWall\,min, $\tau=\atSwHiTau$, PMSM $=\atSwHiPm$, resid.\ $\atSwHiRes\,mg$, CoP $\atSwHiCop$\,mm, cone viol.\ $\atSwHiCone\,mg$).
+Each solution rides its active friction boundary during push-off while keeping center of pressure strictly inside the $160$\,mm pole cap ($\le 136$\,mm).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/anytask_sweep.pdf}
+\caption{Solved $3$-$\mu$ friction sweep on \texttt{poles} ($\mu\in\{0.75,0.85,0.95\}$, all \texttt{Solve\_Succeeded}, $n_x=\atSweepNx$). (a) Friction demand $\max_i\|\mathbf{f}_{t,i}\|/f_{z,i}$ of loaded sole points ($f_z>20$\,N) riding each variant's friction boundary. (b) Cold-start iteration counts, wall times, and $250$\,Hz audit ratios.}
+\label{fig:anytask-sweep}
+\end{figure}
+
+\subsection{Unified Stage-2 BlinkMimic 2 World-Model BPTT for 3D Arenas}
+\label{sec:anytask-mimic}
+Rather than introducing a separate control algorithm for 3D arenas, AnyTask shares the exact same Stage-2 paradigm as AnyFlip: \textbf{BlinkMimic~2} (SuperMimic-based differentiable world-model BPTT), implemented in \nolinkurl{anytask/mimic/} (\texttt{wm.py}, \texttt{track.py}, \texttt{sim.py}, \texttt{reference.py}, and \texttt{export\_web.py}) directly on the collision-exact MuJoCo arena MJCFs exported by the TO pipeline.
+\begin{itemize}
+\item \textbf{Autonomous grip-conditioned world model, physics-derived horizon, and BPTT (\texttt{wm.py}, \texttt{track.py}).} A PyTorch \texttt{DiffFK} module uses elementwise $3{\times}3$ matrix operations (\texttt{mm3}/\texttt{mv3}) and contiguous slice spans to reproduce MuJoCo body positions \texttt{d.xpos} and orientations differentiably across arbitrary single-robot, dual-robot, and passive-prop kinematic trees inside fused \texttt{torch.compile} + \texttt{bfloat16} Triton kernels (with per-task \texttt{torch.\_dynamo.reset()} preventing multi-task recompilation cache exhaustion). A time-invariant autonomous semi-implicit residual \texttt{WorldModel} ($3\times 1024$ SiLU+LayerNorm MLP with \texttt{no\_sync} Welford normalization) predicts full scene transitions $\mathbf{s}_{t+1}=f_\psi(\mathbf{s}_t,\mathbf{u}_t,\mathbf{u}_{t-1},\mathbf{g}_t,\bm{\xi})$ directly from physical body-frame velocities, exact full-command actuator targets $\mathbf{u}_t=\mathbf{u}_{\text{base}}(f_t)+\mathbf{s}_a\odot\mathbf{a}_t$ (delayed through the unified $0$--$20$\,ms actuator ring buffer), and differentiable active grip-stretch features $\mathbf{g}_t$, masking out invalid (\texttt{bad}) transitions in the replay buffer while trained over \texttt{wm\_window=8} rollout windows. The residual policy ($1024$--$512$--$256$, $4$-frame observation history \texttt{hist=4}, fused \texttt{MuonAdam}, EMA $0.995$, norm-before-value gradient clipping $1.0$/$0.1$) automatically derives its imagination horizon $H\in[32,64]$ from the longest ballistic or unpinned grip-flight span in the reference (\texttt{\_auto\_horizon} with $12$-frame padding and zero task-name hardcoding) and unrolls through the frozen \texttt{WorldModel}, \texttt{DiffFK}, and non-negative $\Delta t$-scaled \texttt{SceneMDP} reward ($\max(r_t,0)\Delta t$ with tightened linear/angular velocity kernels $0.50$\,m/s and $1.50$\,rad/s, plus a multi-scale grip-approach bonus $0.30\,[0.5\exp(-(d_g/0.25)^2)+0.5\exp(-(d_g/0.08)^2)]$ with $2$-frame lookahead) under a two-phase uniform-to-frontier curriculum ($5$-bin frontier lookback $10$--$60$ frames, $25\%$ zero-frame exam after Phase~0, and gripped free-body prop root tracking). Because TO feed-forward torques and reference velocities fold into the torque-limited PD/velocity servos, zero residual action recovers the open-loop PD+FF baseline exactly.
+\item \textbf{Universal kinematic pivot identification, native implicit \texttt{mjEQ\_CONNECT} grips, and mechanically hooked props (\texttt{reference.py}, \texttt{sim.py}).} Because the G1 MJCF lacks articulated fingers, bilateral rigid grasps use a single universal implicit \texttt{mjEQ\_CONNECT} palm-grasp abstraction whenever Stage-1 TO employs a wrap or hook force cone---\texttt{climb}, \texttt{twinbar}, \texttt{ladder}, \texttt{hookladder}, \texttt{trapeze}, and strictly the $1.36$\,m high wall of \texttt{vault} (frames $286$--$364$ on \texttt{right\_palm}, matching Stage-1 \texttt{\_edge\_hook\_cone}, which requires $+573$\,N horizontal ledge-pull to balance the $-526$\,N vertical wall foot kick)---while \texttt{vault}'s $0.58$\,m low and $0.88$\,m medium walls (frames $0$--$280$, zero grips) and all ground, pole, chimney, and toss-and-catch contacts remain $100\%$ pure unilateral MuJoCo contact, and \texttt{spiderman} uses a unilateral tension-only cable. Across every multi-frame grip span ($\ge 5$ frames) on body $b$ and anchor $a$, \texttt{reference.py} solves a ridge-regularized linear least-squares problem for the stationary body-local contact pivot offset $\Delta\mathbf{p}_{\text{loc}}$ ($\|\Delta\mathbf{p}_{\text{loc}}\|\le 0.12$\,m, RMS-weighted acceptance requiring squared anchor-frame drift to drop below $0.72\times$, i.e., $>15\%$ RMS drop):
+\begin{equation}
+\min_{\Delta\mathbf{p}_{\text{loc}},\,\{\mathbf{p}_{a,s}\}} \sum_{s}\sum_{t\in\mathcal{T}_s}\big\|\mathbf{x}_{b,t}+\mathbf{R}_{b,t}(\mathbf{p}_{\text{loc}}+\Delta\mathbf{p}_{\text{loc}})-(\mathbf{x}_{a,t}+\mathbf{R}_{a,t}\mathbf{p}_{a,s})\big\|_2^2 + \lambda\|\Delta\mathbf{p}_{\text{loc}}\|_2^2,
+\label{eq:pivot-id}
+\end{equation}
+recovering exact Stage-1 TO contact pivots with zero task or robot hardcoding (cutting pivot drift from $93.3\to 0.2$\,mm on \texttt{twinbar}, $35.9\to 0.1$\,mm on \texttt{trapeze} ankles, and $61.3\to 7.5$\,mm on \texttt{hookladder}), followed by refined $0.25$\,m/s kinematic no-slip segmentation and a $3$-frame ($<60$\,ms) transient proximity glitch filter. Generic \texttt{prop\_latches} handle mechanically hooked passive props (e.g., \texttt{hookladder}'s hook-on-sill latching under $<80$\,mm and $<0.08$\,m/s during static climb/straddle phases, releasing cleanly to full $6$-DoF free-floating dynamics during hoists). Bilateral rigid grasps are enforced natively via MuJoCo implicit \texttt{mjEQ\_CONNECT} equality constraints (\texttt{solref=[0.004,1.0]}, \texttt{solimp=[0.95,0.99,0.001,0.5,2.0]}) inside the Newton solver using per-world \texttt{eq\_active}, tiled \texttt{eq\_data}, and substep-rate latching at $\Delta t=5$\,ms ($\times 4$ substeps)---eliminating elastic bungee sag, guaranteeing unconditional stability on light $0.10$\,kg wrist links, running $2.5\times$ faster than explicit $2$\,ms springs, and matching bit-for-bit across GPU Warp, CPU MuJoCo, and Browser WASM. Unilateral tension-only cables (\texttt{spiderman}) retain the Galilean-invariant spring--damper tether ($\Delta t=2$\,ms $\times 10$) damping purely relative anchor velocity:
+\begin{equation}
+\mathbf{v}_{\text{rel}} = \frac{(\mathbf{p} - \mathbf{g}_{\text{prev}}) - (\mathbf{a} - \mathbf{a}_{\text{prev}})}{\Delta t}.
+\label{eq:galilean-grip}
+\end{equation}
+For finger-less rigid palm proxies grasping dynamic anchor bodies, \texttt{load\_scene\_model} automatically derives generic wrap-around \texttt{<exclude>} pairs from \texttt{ref.grips} alongside \texttt{hold*}/\texttt{rung\_*} BVH collision masks via \texttt{mujoco.MjSpec.from\_file}, matching solver tolerances (\texttt{iterations=10}, \texttt{ls\_iterations=20}) and preserving $<10^{-6}$ dynamics parity across GPU Warp, CPU MuJoCo, and stripped browser XMLs.
+\item \textbf{Sim-to-real DR, 4-quadrant PMSM clipping, full 15-task benchmark, and standalone CPU ONNX audit (\cref{tab:anytask-mimic}).} Every arena enforces active 4-quadrant PMSM torque--speed clipping and non-adjacent intra-robot self-collision alongside unified domain randomization (relative friction scaling $0.70$--$1.25\times$, $\pm 10\%$ mass/inertia, $\pm 15\%$ PD gains, $0$--$20$\,ms full-command actuator delay, and per-substep kinematics refresh), evaluated on independent held-out $32$-env DR seeds (\texttt{seed+1009}) and exported as standalone FP32 ONNX policies audited on pure CPU. Across all \atRlN{} tasks trained from scratch on one RTX~4090 (\atRlTrainH\,GPU-h total), BlinkMimic~2 outperforms open-loop PD+FF on every task, holds peak PMSM $\le 1.00$ on $11/15$ tasks (the four exceptions---\texttt{thomas} at $1.08$, \texttt{halfpipe} at $1.15$, \texttt{vault} at \atRlVaultPmsm{}, and \texttt{twinbar} at \atRlTwinbarPmsm{}---arise from transient passive overspeed $|\dot{q}|/\dot{q}_{\max}>1.30$ driven by external wall/bar/floor impacts or swings while the 4-quadrant clipper drives active motor torque to full opposing regenerative braking $u=-\operatorname{sign}(\dot{q})$), and caps max intra-robot self-penetration at \atRlMaxSelfPen\,mm (down from $105.3$\,mm without Stage-2 self-collision). \textbf{\atRlPassGpu{} of \atRlN{} tasks} reach $100.0\%$ GPU full-episode tracking and \textbf{\atRlPassCpu{} of \atRlN{}} (\atRlPassList) reach \textbf{$100.0\%$ GPU and $100.0\%$ CPU FP32 ONNX full-episode tracking}---including \texttt{wallflip} ($1.0$\,cm, $100.0\%$ DR), \texttt{ladder} ($1.1$\,cm, $100.0\%$ DR), \texttt{webster} ($1.9$\,cm, $100.0\%$ DR), \texttt{thomas} ($2.1$\,cm, $100.0\%$ DR), \texttt{halfpipe} ($2.1$\,cm, $96.9\%$ DR), \texttt{twinbar} (\atRlTwinbarPos\,cm, \atRlTwinbarSelfPen\,mm self-pen, \atRlTwinbarGrip\,N grip, \atRlTwinbarRob\% DR), \texttt{diving} ($2.8$\,cm, $96.9\%$ DR), pure-contact coupled \texttt{tosscatch} ($2.9$\,cm, $0.53\times$ PMSM, $71.9\%$ DR), \texttt{wallbounce} ($3.0$\,cm, $84.4\%$ DR), $58$-DoF ($n_q=86$) dual-humanoid \texttt{trapeze} (\atRlTrapezePos\,cm, $\atRlTrapezePmsm\times$ PMSM, \atRlTrapezeSelfPen\,mm self-pen, \atRlTrapezeGrip\,N grip, \textbf{\atRlTrapezeRob\%} held-out $32$-env DR), \texttt{vault} (\atRlVaultPos\,cm, \atRlVaultSelfPen\,mm self-pen, \atRlVaultGrip\,N high-ledge grip, \atRlVaultRob\% held-out DR, using pure unilateral contact on the $0.58$\,m/$0.88$\,m walls and \texttt{mjEQ\_CONNECT} on the $1.36$\,m ledge), \texttt{climb} (\atRlClimbPos\,cm, \atRlClimbRob\% DR), and \texttt{spiderman} ($5.5$\,cm, $100.0\%$ DR)---and ship live in the browser portal. On \texttt{poles}, GPU Warp reaches $100.0\%$ (\atRlPolesGpuPos\,cm / $\atRlPolesGpuOri^\circ$, \atRlPolesRob\% held-out DR), while deterministic CPU FP32 ONNX completes \atRlPolesCpu\% before tripping on a late narrow-cap pole step; on the $31.9$\,s $3$-story \texttt{hookladder}, both GPU and CPU reach \atRlHookGpu\% / \atRlHookCpu\%. Across $9$-axis deterministic CPU ONNX perturbation shifts (\nolinkurl{anytask_dr_eval.json}), the fresh $15$-task single-provenance sweep passes \textbf{\atDrPass/\atDrTotal{} (\atDrPct\%)}---reaching $9/9$ ($100.0\%$) on \texttt{webster}, \texttt{twinbar}, \texttt{diving}, \texttt{ladder}, and $58$-DoF \texttt{trapeze}, and $8/9$ ($88.9\%$) on \texttt{wallbounce}, \texttt{wallflip}, \texttt{thomas}, \texttt{spiderman}, \texttt{halfpipe}, and \texttt{tosscatch}---plus \textbf{\atDrEllipticPass/\atRlN{}} under MuJoCo's elliptic friction cone and \textbf{\atDrCombinedPass/\atRlN{}} under simultaneous $7$-axis combined stress ($\mu=0.8$, $+5\%$ mass, $-10\%$ PD, sensor noise, $10$\,ms delay, $0.20$\,m/s push, and elliptic cone).
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Stage-2 unified BlinkMimic~2 (SuperMimic-based differentiable world-model BPTT) results across all \atRlN{} AnyTask arenas on one RTX~4090 (\atRlTrainH\,GPU-h total, with active 4-quadrant PMSM clipping and non-adjacent self-collision; \atRlPassGpu/\atRlN{} at $100\%$ GPU and \atRlPassCpu/\atRlN{} at $100\%$ CPU FP32 ONNX full-episode tracking). PD: open-loop PD+FF completion; GPU / CPU: closed-loop GPU Warp and deterministic FP32 CPU ONNX completion; Rob: held-out 32-env DR pass rate; Pos / PMSM / Grip: CPU ONNX mean root error, peak PMSM ratio, and peak latch force (\texttt{vault} uses pure unilateral contact on the $0.58$\,m/$0.88$\,m walls and \texttt{mjEQ\_CONNECT} on the $1.36$\,m ledge matching Stage-1 \texttt{\_edge\_hook\_cone}).}
+\label{tab:anytask-mimic}
+\scriptsize\setlength{\tabcolsep}{3.4pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}llrrrrrrrrr@{}}
+\toprule
+Task & Robot & Iters & Train [min] & PD [\%] & GPU [\%] & CPU [\%] & Rob [\%] & Pos [cm] & PMSM & Grip [N] \\
+\midrule
+\tabinput{figures/tab_anytask_mimic_body.tex}
+\bottomrule
+\end{tabular}}
+\end{table}
+
+%======================================================================
+\section{Discussion, Limitations, and Conclusion}
+\label{sec:conc}
+\paragraph{One compiler, one tracker paradigm, single-provenance receipts.}
+Through \texttt{anyto.unified}, one typed \texttt{MotionSpec} IR, one Froude-nondimensionalized \texttt{DimensionlessCostCfg()}, and one \texttt{compile\_motion} path compile all $504$ tasks ($489$ AnyFlip + $15$ AnyTask) across $6$--$58$\,DoF with zero per-task dynamics code and \texttt{n\_custom\_constraints = 0}. Likewise, Stage~2 unifies flat-ground acrobatics and 3D multi-body arenas under one BlinkMimic~2 (SuperMimic-based) delay-Markovian differentiable world-model BPTT paradigm. Every number, figure, and table in this manuscript is script-generated from one completed single-provenance corpus audited uniformly at $250$\,Hz (TO) and $50$\,Hz CPU FP32 ONNX (closed loop).
+
+\paragraph{Limitations.}
+\begin{itemize}
+\item \emph{Prescribed contact schedules.} Contact sequences are generated by the stunt grammar in AnyFlip and specified declaratively in AnyTask; AnyMotion optimizes durations, forces, and states rather than discovering contact modes implicitly~\cite{posa2014direct}.
+\item \emph{Offline solve times and solver margins.} While parametric \texttt{\anytoCacheVer} auto-JIT and single-body $\le 4$-phase adaptive interior collocation cut AnyFlip total CPU solve time $2.12\times$ (to \statTotalCpuH\,CPU-h / \bchToWallMin\,min wall-clock on \bchWorkers{} workers with \statTotalConv/\statTotalN{} \texttt{Solve\_Succeeded}), long-horizon humanoid and multi-body solves still take minutes to hours (up to \statGOneMaxMin\,min in the G1 3D-twist tail, $31.3$\,min on 3-story \texttt{hookladder}, $98.6$\,min on $58$-DoF \texttt{trapeze} at \texttt{Solved\_To\_Acceptable\_Level}, and \atWallMaxMin\,min on 27-phase \texttt{vault} (seg.~2 at \texttt{Solved\_To\_Acceptable\_Level}); \atWallTotalH\,h total across all \atNtasks{} AnyTask arenas), targeting offline reference synthesis rather than online MPC.
+\item \emph{Geometry approximation, hardware kinematic limits, and inter-knot defects.} Across the full single-provenance sweeps, \statQualMiss/\statTotalN{} AnyFlip stunts miss the strict motion-quality gate (mostly narrow two-point point-foot stances and line-sole twists), \statTauOverN{} AnyFlip and \atTauOverN{} AnyTask trajectories briefly exceed $\tau_{\max}$ between knots (up to \statTauMax{} and \atTauMax; zero AnyFlip or AnyTask trajectories exceed PMSM $1.05$), and reduced collision spheres leave $>10$\,mm MuJoCo penetration on \atPenOverN{} AnyTask scenes (peak \atPenMax\,mm self-penetration and \atHookTowerPen\,mm tower/window-sill penetration on \texttt{hookladder}, plus $83.8$\,mm on unmasked \texttt{vault} contact).
+\item \emph{Extreme multi-turn point-foot flips, multi-story clearance, finger-less grasps, and hardware transfer.} Enforcing physical 4-quadrant PMSM clipping and gimbal-collapsed non-adjacent self-collision from scratch in Stage~2 yields \textbf{\trkTotalStrict/\trkTotalClips{} (\trkTotalStrictPct\%)} GPU and \textbf{\trkTotalCpuStrict/\trkTotalClips{} (\trkTotalCpuStrictPct\%)} pure CPU FP32 ONNX strict tracking (\trkTotalAgree/\trkTotalClips{} [\trkTotalAgreePct\%] agreement, \trkFullPassRobots{}/$8$ morphologies at $100\%$, \robCombinedPct\% strict / \robCombinedCompPct\% completed under 7-axis combined stress) on AnyFlip---leaving honest physical bottlenecks on extreme $540^\circ\text{--}810^\circ$ point-foot flips on L2 ($99/104$ GPU, $98/104$ CPU) and As2 ($102/104$ GPU, $101/104$ CPU) and a single GPU-only borderline miss on Open-Beni ($10/11$ GPU, $11/11$ CPU)---plus \atRlPassGpu/\atRlN{} GPU (\atRlPassCpu/\atRlN{} CPU ONNX) full-episode passes on AnyTask (with \atDrPass/\atDrTotal{} [\atDrPct\%] 9-axis CPU DR and \atDrEllipticPass/\atRlN{} elliptic / \atDrCombinedPass/\atRlN{} 7-axis combined stress, including \texttt{vault}, \texttt{twinbar}, and $58$-DoF \texttt{trapeze} at $100\%$ GPU/CPU and \atRlTrapezeRob\% held-out DR on \texttt{trapeze}), leaving open gaps on \texttt{poles} CPU transfer (\atRlPolesCpu\% CPU vs.\ $100.0\%$ GPU) and $31.9$\,s $3$-story \texttt{hookladder} (\atRlHookGpu\% GPU / \atRlHookCpu\% CPU, where coarse inter-knot Stage-1 window-sill penetration of \atHookTowerPen\,mm and self-penetration of \atHookSelfPen\,mm impede rigid-body passage); moreover, because implicit \texttt{mjEQ\_CONNECT} lacks a physical breakaway force cap against rigid static-wall contact, transient grip reaction spikes reach $2.4$--$3.7$\,kN on \texttt{climb}/\texttt{vault}. Finer multi-story collision collocation, articulated hands with breakaway grasp limits, and physical hardware deployment remain the primary next milestones.
+\end{itemize}
+
+\paragraph{Conclusion.}
+AnyMotion shows that a single typed declarative multi-body TO compiler (\texttt{anyto.unified}) with exact fourth-order $\SO$ Magnus integration, contact-patch rolling moments, Froude dimensionless scaling, and formal invariant checks unifies $504$ whole-body tasks spanning eight robots and $15$ 3D parkour, apparatus, and multi-body arenas up to $58$\,DoF. Paired with one unified BlinkMimic~2 (SuperMimic-based) delay-Markovian differentiable world-model BPTT Stage-2 paradigm, the framework delivers single-provenance trajectories, \robNScenarios{}-scenario sim-to-real robustness receipts, and browser-runnable ONNX controllers from one open codebase.
+
+\section*{Acknowledgments}
+We thank all members of miao-org (\url{https://github.com/miao-org}), an independent community of leading robotics researchers and engineers, for their help.
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+
+%======================================================================
+\clearpage
+\appendix
+\section{Per-Robot and Per-Task Benchmark Tables}
+\label{app:tables}
+
+\begin{table}[h]
+\centering
+\caption{AnyTO per-robot model construction, batched kernels ($250$ samples), and AD of the per-node inverse-dynamics block.}
+\label{tab:anyto-robots}
+\small\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+Robot & DoF & Load [ms] & Symbolic [ms] & RNEA instr. & RNEA C [$\mu$s] & C vs.\ \texttt{map} & CRBA C [$\mu$s] & $\nabla$ nnz & $\nabla^2$ nnz & $\nabla^2$ build [ms] \\
+\midrule
+\tabinput{figures/tab_anyto_robots.tex}
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{AnyTO synthetic chain scaling: RNEA build and $250$-sample audit with the SX VM loop vs.\ the batched C kernel.}
+\label{tab:anyto-scaling}
+\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+DoF & $n_q$ & $n_v$ & Build [ms] & VM [ms] & C [$\mu$s] & Speedup \\
+\midrule
+\tabinput{figures/tab_anyto_scaling.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{AnyFlip Stage-1 benchmark over all \statTotalN{} tasks (\statTotalConv/\statTotalN{} \texttt{Solve\_Succeeded}, \statTotalCpuH\,CPU-h total under parametric \texttt{\anytoCacheVer} auto-JIT and adaptive interior collocation). Quality gate: stance contact speed p95 $<0.15$\,m/s, contact height error $<5$\,mm, post-landing base rotation $<40^\circ$, MuJoCo self-penetration $<5$\,mm. Flight replay: forward integration from take-off (medians).}
+\label{tab:flip-to}
+\small\setlength{\tabcolsep}{3.0pt}
+\resizebox{\textwidth}{!}{\input{figures/tab_to_body.tex}}
+\end{table}
+
+\clearpage
+\section{AnyTask Visual Filmstrips and Phase Schedules}
+\label{app:visuals}
+\Cref{fig:anytask-phases} summarizes the optimized contact-phase durations and NLP scaling across all \atNaudited{} unified-compiler AnyTask solves, and \cref{fig:anytask-filmstrips} shows fixed-camera MuJoCo filmstrips for ten representative arenas spanning parkour, apparatus, and coupled multi-body tasks.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/anytask_phases.pdf}
+\caption{(a) Optimized contact-phase schedules across all \atNaudited{} unified-compiler AnyTask solves (phase durations are decision variables; numbers give phase counts). (b) NLP size $n_x$ vs.\ cold-start CPU wall time.}
+\label{fig:anytask-phases}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth,height=0.88\textheight,keepaspectratio]{figures/anytask_filmstrips.pdf}
+\caption{Ten representative unified-compiler AnyTask solves, five evenly spaced frames each, cropped from fixed-camera MuJoCo renders of the $250$\,Hz trajectories (rows marked with domain color; durations and phase counts from the receipts). From top: four-pole traverse, $8^\circ$ overhang dyno, four-kick chimney bounce, wall-kick backflip, twin high bar, $10$\,m platform dive, inverted four-limb ladder climb, unilateral web swing, L2-W wheeled vertical loop, and dual-G1 flying trapeze.}
+\label{fig:anytask-filmstrips}
+\end{figure}
+
+\clearpage
+\section{Benchmark Machine, Software, and Reproducibility}
+\label{app:machine}
+\label{app:repro}
+\paragraph{Hardware and software.}
+All numbers were measured on one workstation: AMD Ryzen~9~9950X (16 cores, 32 threads), $60$\,GiB RAM, one NVIDIA RTX~4090 GPU, Ubuntu~22.04.5, Python~3.13.15, CasADi~3.8.2, and IPOPT~3.14.19 with MUMPS~5.8.2. All trajectory optimization, audits, and figure generation run on CPU only; only BlinkMimic~2 training and GPU Warp evaluation use the GPU.
+
+\paragraph{Reproducing results.}
+The repository uses a single Python~3.13 environment (\texttt{uv sync}):
+\begin{itemize}
+\item \texttt{scripts/anyto.sh demo|bench|test} runs the three zero-asset examples, CPU benchmark suite, and SymPy proofs.
+\item \texttt{scripts/anyflip.sh to|verify|export|train|eval|web} executes the AnyFlip Stage-1 and Stage-2 BlinkMimic~2 pipeline.
+\item \texttt{scripts/anytask.sh list|run|sweep|mimic} lists tasks, solves/audits individual arenas, runs arena parameter sweeps, and launches BlinkMimic~2 world-model training.
+\item \texttt{scripts/web.sh build} builds the static portal; \texttt{scripts/paper.sh} compiles this paper to \nolinkurl{paper/build/main.pdf}; \nolinkurl{paper/figures/scripts/make_all.sh} regenerates figures, tables, and macros on CPU.
+\item \texttt{.venv/bin/python -m unittest discover -s tests} runs the SymPy invariants (\NumSympyProofs{} exact proofs, \NumInvTests{} invariant tests), Hypothesis properties (\NumPropTests{} suites), 504-task unified compiler checks (\NumUnifiedTests{} tests), boundary guards, and package tests (\NumTotalTests{} tests total).
+\end{itemize}
+
+\section{Interactive Browser Portal}
+\label{app:portal}
+All results can be inspected interactively at \url{https://fan-ziqi.github.io/anymotion/}. The static portal renders trajectories with Three.js and replays them in MuJoCo WebAssembly, running exported ONNX BlinkMimic~2 policies directly in the viewer's browser via ONNX Runtime Web (INT8 weight-quantized for the \trkTotalClips{} AnyFlip clips and FP32 for the \atRlPassCpu{} CPU-verified AnyTask policies, with 4-quadrant PMSM clipping, native implicit \texttt{mjEQ\_CONNECT} bilateral grips, and deterministic FP32 CPU ONNX verification for both) with zero server backend.
+
+\end{document}

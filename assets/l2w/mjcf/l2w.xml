@@ -1,0 +1,157 @@
+<mujoco model="l2w">
+  <compiler angle="radian" meshdir="../meshes" autolimits="true" inertiafromgeom="false" />
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast" iterations="80" cone="elliptic" />
+  <asset>
+    <mesh name="BASE_LINK" file="BASE_LINK.STL" />
+    <mesh name="FAR_ABAD_LINK" file="FAR_ABAD_LINK.STL" />
+    <mesh name="FAR_FOOT_LINK" file="FAR_FOOT_LINK.STL" />
+    <mesh name="FAR_HIP_LINK" file="FAR_HIP_LINK.STL" />
+    <mesh name="FAR_KNEE_LINK" file="FAR_KNEE_LINK.STL" />
+    <mesh name="FBL_ABAD_LINK" file="FBL_ABAD_LINK.STL" />
+    <mesh name="FBL_FOOT_LINK" file="FBL_FOOT_LINK.STL" />
+    <mesh name="FBL_HIP_LINK" file="FBL_HIP_LINK.STL" />
+    <mesh name="FBL_KNEE_LINK" file="FBL_KNEE_LINK.STL" />
+    <mesh name="RAR_ABAD_LINK" file="RAR_ABAD_LINK.STL" />
+    <mesh name="RAR_FOOT_LINK" file="RAR_FOOT_LINK.STL" />
+    <mesh name="RAR_HIP_LINK" file="RAR_HIP_LINK.STL" />
+    <mesh name="RAR_KNEE_LINK" file="RAR_KNEE_LINK.STL" />
+    <mesh name="RBL_ABAD_LINK" file="RBL_ABAD_LINK.STL" />
+    <mesh name="RBL_FOOT_LINK" file="RBL_FOOT_LINK.STL" />
+    <mesh name="RBL_HIP_LINK" file="RBL_HIP_LINK.STL" />
+    <mesh name="RBL_KNEE_LINK" file="RBL_KNEE_LINK.STL" />
+  </asset>
+  <worldbody>
+    <body name="BASE_LINK" pos="0 0 .45">
+      <freejoint name="root" />
+      <inertial pos="2.2777371e-02 4.9421888e-03 9.3316270e-03" mass="1.2242955e+01" fullinertia="6.4130011e-02 2.4957936e-01 2.6747311e-01 8.5544126e-04 -9.3482733e-03 1.0816486e-03" />
+      <geom name="BASE_LINK_visual_0" density="0" pos="0 0 0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="BASE_LINK" contype="0" conaffinity="0" group="1" rgba="0.72 0.75 0.79 1" />
+      <geom name="BASE_LINK_collision_0" density="0" pos="0 0 0" quat="1.0 0.0 0.0 0.0" type="box" group="3" contype="1" conaffinity="1" condim="6" friction="0.8 0.005 0.0001" solref="0.01 1" size="0.15 0.07675 0.075" />
+      <geom name="BASE_LINK_collision_1" density="0" pos="0.27 0 0.03" quat="0.7071054825112363 0.7071080798594735 0.0 0.0" type="cylinder" group="3" contype="1" conaffinity="1" condim="6" friction="0.8 0.005 0.0001" solref="0.01 1" size="0.065 0.075" />
+      <geom name="BASE_LINK_collision_2" density="0" pos="0.35 0 0.085" quat="0.7071054825112363 0.7071080798594735 0.0 0.0" type="cylinder" group="3" contype="1" conaffinity="1" condim="6" friction="0.8 0.005 0.0001" solref="0.01 1" size="0.006 0.05" />
+      <geom name="BASE_LINK_collision_3" density="0" pos="-0.23 0 0.04" quat="0.7071054825112363 0.7071080798594735 0.0 0.0" type="cylinder" group="3" contype="1" conaffinity="1" condim="6" friction="0.8 0.005 0.0001" solref="0.01 1" size="0.05 0.025" />
+      <body name="FAR_ABAD_LINK" pos="0.219991 -0.0729982 0" quat="1.0 0.0 0.0 0.0">
+        <joint name="FAR_ABAD_JOINT" type="hinge" axis="1 0 0" armature="0" damping="0" range="-0.4887 0.4887" />
+        <inertial pos="-2.7483796e-02 1.3992127e-02 0.0000000e+00" mass="5.1444291e-01" fullinertia="2.4323632e-04 5.2208263e-04 5.5780242e-04 -1.3132859e-04 0.0000000e+00 0.0000000e+00" />
+        <geom name="FAR_ABAD_LINK_visual_0" density="0" pos="0 0 0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="FAR_ABAD_LINK" contype="0" conaffinity="0" group="1" rgba="0.72 0.75 0.79 1" />
+        <body name="FAR_HIP_LINK" pos="0 -0.09992 0" quat="1.0 0.0 0.0 0.0">
+          <joint name="FAR_HIP_JOINT" type="hinge" axis="0 1 0" armature="0" damping="0" range="-1.1519 2.967" />
+          <inertial pos="-4.2573821e-03 4.3588107e-02 -2.4596514e-02" mass="1.9045429e+00" fullinertia="9.3436022e-03 6.7077763e-03 4.0564732e-03 -3.3965760e-04 -6.3839849e-04 -2.0529944e-03" />
+          <geom name="FAR_HIP_LINK_visual_0" density="0" pos="0 0 0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="FAR_HIP_LINK" contype="0" conaffinity="0" group="1" rgba="0.72 0.75 0.79 1" />
+          <geom name="FAR_HIP_LINK_collision_0" density="0" pos="0 0.03 0" quat="0.7073882691671998 0.706825181105366 0.0 0.0" type="cylinder" group="3" contype="1" conaffinity="1" condim="6" friction="0.8 0.005 0.0001" solref="0.01 1" size="0.025 0.037" />
+          <geom name="FAR_HIP_LINK_collision_1" density="0" pos="-0.01 0 -0.1" quat="0.9987502603949663 0.0 0.04997916927067833 0.0" type="box" group="3" contype="1" conaffinity="1" condim="6" friction="0.8 0.005 0.0001" solref="0.01 1" size="0.012 0.0125 0.06" />
+          <body name="FAR_KNEE_LINK" pos="0 0 -0.2" quat="1.0 0.0 0.0 0.0">
+            <joint name="FAR_KNEE_JOINT" type="hinge" axis="0 1 0" armature="0" damping="0" range="-2.723 -0.602" />
+            <inertial pos="0.00540539 -0.02125709 -0.16629407" mass="0.92904206" fullinertia="0.0059209 0.0058311 0.00102821 -0.00008978 -0.00020717 -0.00097628" />
+            <geom name="FAR_KNEE_LINK_visual_0" density="0" pos="0 0 0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="FAR_KNEE_LINK" contype="0" conaffinity="0" group="1" rgba="0.72 0.75 0.79 1" />
+            <geom name="FAR_KNEE_LINK_collision_0" density="0" pos="0.01 0 -0.06" quat="0.9887710779360422 0.0 -0.14943813247359922 0.0" type="box" group="3" contype="1" conaffinity="1" condim="6" friction="0.8 0.005 0.0001" solref="0.01 1" size="0.01 0.01 0.055" />
+            <geom name="FAR_KNEE_LINK_collision_1" density="0" pos="0.02 0 -0.16" quat="0.992197667229329 0.0 0.12467473338522769 0.0" type="box" group="3" contype="1" conaffinity="1" condim="6" friction="0.8 0.005 0.0001" solref="0.01 1" size="0.01 0.01 0.03" />
+            <body name="FAR_FOOT_LINK" pos="0 0 -0.218999" quat="1.0 0.0 0.0 0.0">
+              <joint name="FAR_FOOT_JOINT" type="hinge" axis="0 1 0" armature="0" damping="0" limited="false" />
+              <inertial pos="0 -0.04379637 0" mass="0.72612231" fullinertia="0.00117037 0.00212411 0.00117037 0 0 0" />
+              <geom name="FAR_FOOT_LINK_visual_0" density="0" pos="0 0 0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="FAR_FOOT_LINK" contype="0" conaffinity="0" group="1" rgba="0.16 0.19 0.23 1" />
+              <geom name="FAR_FOOT_LINK_collision_0" density="0" pos="0.0 -0.03400000184774399 0.0" quat="0.7071067811865476 0.7071067811865476 0 0" type="cylinder" group="3" contype="1" conaffinity="1" condim="6" friction="0.8 0.005 0.0001" solref="0.01 1" size="0.0799 0.029" />
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="FBL_ABAD_LINK" pos="0.219991 0.0729982 0" quat="1.0 0.0 0.0 0.0">
+        <joint name="FBL_ABAD_JOINT" type="hinge" axis="1 0 0" armature="0" damping="0" range="-0.4887 0.4887" />
+        <inertial pos="-2.7483796e-02 -1.3992127e-02 0.0000000e+00" mass="5.1444291e-01" fullinertia="2.4323632e-04 5.2208263e-04 5.5780242e-04 1.3132859e-04 0.0000000e+00 0.0000000e+00" />
+        <geom name="FBL_ABAD_LINK_visual_0" density="0" pos="0 0 0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="FBL_ABAD_LINK" contype="0" conaffinity="0" group="1" rgba="0.72 0.75 0.79 1" />
+        <body name="FBL_HIP_LINK" pos="0 0.09992 0" quat="1.0 0.0 0.0 0.0">
+          <joint name="FBL_HIP_JOINT" type="hinge" axis="0 1 0" armature="0" damping="0" range="-1.1519 2.967" />
+          <inertial pos="-4.2573821e-03 -4.3588107e-02 -2.4596514e-02" mass="1.9045429e+00" fullinertia="9.3436022e-03 6.7077763e-03 4.0564732e-03 3.3965760e-04 -6.3839849e-04 2.0529944e-03" />
+          <geom name="FBL_HIP_LINK_visual_0" density="0" pos="0 0 0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="FBL_HIP_LINK" contype="0" conaffinity="0" group="1" rgba="0.72 0.75 0.79 1" />
+          <geom name="FBL_HIP_LINK_collision_0" density="0" pos="0 -0.03 0" quat="0.7073882691671998 0.706825181105366 0.0 0.0" type="cylinder" group="3" contype="1" conaffinity="1" condim="6" friction="0.8 0.005 0.0001" solref="0.01 1" size="0.025 0.037" />
+          <geom name="FBL_HIP_LINK_collision_1" density="0" pos="-0.01 0 -0.1" quat="0.9987502603949663 0.0 0.04997916927067833 0.0" type="box" group="3" contype="1" conaffinity="1" condim="6" friction="0.8 0.005 0.0001" solref="0.01 1" size="0.012 0.0125 0.06" />
+          <body name="FBL_KNEE_LINK" pos="0 0 -0.2" quat="1.0 0.0 0.0 0.0">
+            <joint name="FBL_KNEE_JOINT" type="hinge" axis="0 1 0" armature="0" damping="0" range="-2.723 -0.602" />
+            <inertial pos="0.00581457 0.02132183 -0.1663067" mass="0.92705614" fullinertia="0.00593731 0.00584579 0.00102653 0.00009097 -0.00020776 0.00097954" />
+            <geom name="FBL_KNEE_LINK_visual_0" density="0" pos="0 0 0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="FBL_KNEE_LINK" contype="0" conaffinity="0" group="1" rgba="0.72 0.75 0.79 1" />
+            <geom name="FBL_KNEE_LINK_collision_0" density="0" pos="0.01 0 -0.06" quat="0.9887710779360422 0.0 -0.14943813247359922 0.0" type="box" group="3" contype="1" conaffinity="1" condim="6" friction="0.8 0.005 0.0001" solref="0.01 1" size="0.01 0.01 0.055" />
+            <geom name="FBL_KNEE_LINK_collision_1" density="0" pos="0.02 0 -0.16" quat="0.992197667229329 0.0 0.12467473338522769 0.0" type="box" group="3" contype="1" conaffinity="1" condim="6" friction="0.8 0.005 0.0001" solref="0.01 1" size="0.01 0.01 0.03" />
+            <body name="FBL_FOOT_LINK" pos="0 0 -0.218999" quat="1.0 0.0 0.0 0.0">
+              <joint name="FBL_FOOT_JOINT" type="hinge" axis="0 1 0" armature="0" damping="0" limited="false" />
+              <inertial pos="0 0.04379637 0" mass="0.72612231" fullinertia="0.00117037 0.00212411 0.00117037 0 0 0" />
+              <geom name="FBL_FOOT_LINK_visual_0" density="0" pos="0 0 0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="FBL_FOOT_LINK" contype="0" conaffinity="0" group="1" rgba="0.16 0.19 0.23 1" />
+              <geom name="FBL_FOOT_LINK_collision_0" density="0" pos="0.0 0.03400000184774399 0.0" quat="0.7071067811865476 0.7071067811865476 0 0" type="cylinder" group="3" contype="1" conaffinity="1" condim="6" friction="0.8 0.005 0.0001" solref="0.01 1" size="0.0799 0.029" />
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="RAR_ABAD_LINK" pos="-0.219991 -0.0729982 0" quat="1.0 0.0 0.0 0.0">
+        <joint name="RAR_ABAD_JOINT" type="hinge" axis="1 0 0" armature="0" damping="0" range="-0.4887 0.4887" />
+        <inertial pos="2.7483796e-02 1.3992127e-02 0.0000000e+00" mass="5.1444291e-01" fullinertia="2.4323632e-04 5.2208263e-04 5.5780242e-04 1.3132859e-04 0.0000000e+00 0.0000000e+00" />
+        <geom name="RAR_ABAD_LINK_visual_0" density="0" pos="0 0 0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="RAR_ABAD_LINK" contype="0" conaffinity="0" group="1" rgba="0.72 0.75 0.79 1" />
+        <body name="RAR_HIP_LINK" pos="0 -0.09992 0" quat="1.0 0.0 0.0 0.0">
+          <joint name="RAR_HIP_JOINT" type="hinge" axis="0 1 0" armature="0" damping="0" range="-1.1519 2.967" />
+          <inertial pos="-4.1234289e-03 4.3066293e-02 -2.5969758e-02" mass="1.8700984e+00" fullinertia="9.1125860e-03 6.5371067e-03 3.9408094e-03 -3.2590039e-04 -6.1687397e-04 -1.9640859e-03" />
+          <geom name="RAR_HIP_LINK_visual_0" density="0" pos="0 0 0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="RAR_HIP_LINK" contype="0" conaffinity="0" group="1" rgba="0.72 0.75 0.79 1" />
+          <geom name="RAR_HIP_LINK_collision_0" density="0" pos="0 0.03 0" quat="0.7073882691671998 0.706825181105366 0.0 0.0" type="cylinder" group="3" contype="1" conaffinity="1" condim="6" friction="0.8 0.005 0.0001" solref="0.01 1" size="0.025 0.037" />
+          <geom name="RAR_HIP_LINK_collision_1" density="0" pos="-0.01 0 -0.1" quat="0.9987502603949663 0.0 0.04997916927067833 0.0" type="box" group="3" contype="1" conaffinity="1" condim="6" friction="0.8 0.005 0.0001" solref="0.01 1" size="0.012 0.0125 0.06" />
+          <body name="RAR_KNEE_LINK" pos="0 0 -0.2" quat="1.0 0.0 0.0 0.0">
+            <joint name="RAR_KNEE_JOINT" type="hinge" axis="0 1 0" armature="0" damping="0" range="-2.723 -0.602" />
+            <inertial pos="0.00540539 -0.02125709 -0.16629407" mass="0.92904206" fullinertia="0.0059209 0.0058311 0.00102821 -0.00008978 -0.00020717 -0.00097628" />
+            <geom name="RAR_KNEE_LINK_visual_0" density="0" pos="0 0 0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="RAR_KNEE_LINK" contype="0" conaffinity="0" group="1" rgba="0.72 0.75 0.79 1" />
+            <geom name="RAR_KNEE_LINK_collision_0" density="0" pos="0.01 0 -0.06" quat="0.9887710779360422 0.0 -0.14943813247359922 0.0" type="box" group="3" contype="1" conaffinity="1" condim="6" friction="0.8 0.005 0.0001" solref="0.01 1" size="0.01 0.01 0.055" />
+            <geom name="RAR_KNEE_LINK_collision_1" density="0" pos="0.02 0 -0.16" quat="0.992197667229329 0.0 0.12467473338522769 0.0" type="box" group="3" contype="1" conaffinity="1" condim="6" friction="0.8 0.005 0.0001" solref="0.01 1" size="0.01 0.01 0.03" />
+            <body name="RAR_FOOT_LINK" pos="0 0 -0.218999" quat="1.0 0.0 0.0 0.0">
+              <joint name="RAR_FOOT_JOINT" type="hinge" axis="0 1 0" armature="0" damping="0" limited="false" />
+              <inertial pos="0 -0.04379637 0" mass="0.72612231" fullinertia="0.00117037 0.00212411 0.00117037 0 0 0" />
+              <geom name="RAR_FOOT_LINK_visual_0" density="0" pos="0 0 0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="RAR_FOOT_LINK" contype="0" conaffinity="0" group="1" rgba="0.16 0.19 0.23 1" />
+              <geom name="RAR_FOOT_LINK_collision_0" density="0" pos="0.0 -0.03400000184774399 0.0" quat="0.7071067811865476 0.7071067811865476 0 0" type="cylinder" group="3" contype="1" conaffinity="1" condim="6" friction="0.8 0.005 0.0001" solref="0.01 1" size="0.0799 0.029" />
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="RBL_ABAD_LINK" pos="-0.219991 0.0729982 0" quat="1.0 0.0 0.0 0.0">
+        <joint name="RBL_ABAD_JOINT" type="hinge" axis="1 0 0" armature="0" damping="0" range="-0.4887 0.4887" />
+        <inertial pos="2.7483796e-02 -1.3992127e-02 0.0000000e+00" mass="5.1444291e-01" fullinertia="2.4323632e-04 5.2208263e-04 5.5780242e-04 -1.3132859e-04 0.0000000e+00 0.0000000e+00" />
+        <geom name="RBL_ABAD_LINK_visual_0" density="0" pos="0 0 0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="RBL_ABAD_LINK" contype="0" conaffinity="0" group="1" rgba="0.72 0.75 0.79 1" />
+        <body name="RBL_HIP_LINK" pos="0 0.09992 0" quat="1.0 0.0 0.0 0.0">
+          <joint name="RBL_HIP_JOINT" type="hinge" axis="0 1 0" armature="0" damping="0" range="-1.1519 2.967" />
+          <inertial pos="-4.1234289e-03 -4.3066293e-02 -2.5969758e-02" mass="1.8700984e+00" fullinertia="9.1125860e-03 6.5371067e-03 3.9408094e-03 3.2590039e-04 -6.1687397e-04 1.9640859e-03" />
+          <geom name="RBL_HIP_LINK_visual_0" density="0" pos="0 0 0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="RBL_HIP_LINK" contype="0" conaffinity="0" group="1" rgba="0.72 0.75 0.79 1" />
+          <geom name="RBL_HIP_LINK_collision_0" density="0" pos="0 -0.03 0" quat="0.7073882691671998 0.706825181105366 0.0 0.0" type="cylinder" group="3" contype="1" conaffinity="1" condim="6" friction="0.8 0.005 0.0001" solref="0.01 1" size="0.025 0.037" />
+          <geom name="RBL_HIP_LINK_collision_1" density="0" pos="-0.01 0 -0.1" quat="0.9987502603949663 0.0 0.04997916927067833 0.0" type="box" group="3" contype="1" conaffinity="1" condim="6" friction="0.8 0.005 0.0001" solref="0.01 1" size="0.012 0.0125 0.06" />
+          <body name="RBL_KNEE_LINK" pos="0 0 -0.2" quat="1.0 0.0 0.0 0.0">
+            <joint name="RBL_KNEE_JOINT" type="hinge" axis="0 1 0" armature="0" damping="0" range="-2.723 -0.602" />
+            <inertial pos="0.00581457 0.02132183 -0.1663067" mass="0.92705614" fullinertia="0.00593731 0.00584579 0.00102653 0.00009097 -0.00020776 0.00097954" />
+            <geom name="RBL_KNEE_LINK_visual_0" density="0" pos="0 0 0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="RBL_KNEE_LINK" contype="0" conaffinity="0" group="1" rgba="0.72 0.75 0.79 1" />
+            <geom name="RBL_KNEE_LINK_collision_0" density="0" pos="0.01 0 -0.06" quat="0.9887710779360422 0.0 -0.14943813247359922 0.0" type="box" group="3" contype="1" conaffinity="1" condim="6" friction="0.8 0.005 0.0001" solref="0.01 1" size="0.01 0.01 0.055" />
+            <geom name="RBL_KNEE_LINK_collision_1" density="0" pos="0.02 0 -0.16" quat="0.992197667229329 0.0 0.12467473338522769 0.0" type="box" group="3" contype="1" conaffinity="1" condim="6" friction="0.8 0.005 0.0001" solref="0.01 1" size="0.01 0.01 0.03" />
+            <body name="RBL_FOOT_LINK" pos="0 0 -0.218999" quat="1.0 0.0 0.0 0.0">
+              <joint name="RBL_FOOT_JOINT" type="hinge" axis="0 1 0" armature="0" damping="0" limited="false" />
+              <inertial pos="0 0.04379637 0" mass="0.72612231" fullinertia="0.00117037 0.00212411 0.00117037 0 0 0" />
+              <geom name="RBL_FOOT_LINK_visual_0" density="0" pos="0 0 0" quat="1.0 0.0 0.0 0.0" type="mesh" mesh="RBL_FOOT_LINK" contype="0" conaffinity="0" group="1" rgba="0.16 0.19 0.23 1" />
+              <geom name="RBL_FOOT_LINK_collision_0" density="0" pos="0.0 0.03400000184774399 0.0" quat="0.7071067811865476 0.7071067811865476 0 0" type="cylinder" group="3" contype="1" conaffinity="1" condim="6" friction="0.8 0.005 0.0001" solref="0.01 1" size="0.0799 0.029" />
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="FAR_ABAD_JOINT_actuator" joint="FAR_ABAD_JOINT" forcelimited="true" forcerange="-75.0 75.0" kp="68.86989093734714" kv="7.028380617010489" ctrlrange="-0.4887 0.4887" />
+    <position name="FAR_HIP_JOINT_actuator" joint="FAR_HIP_JOINT" forcelimited="true" forcerange="-75.0 75.0" kp="41.01279025286561" kv="4.952008004125585" ctrlrange="-1.1519 2.967" />
+    <position name="FAR_KNEE_JOINT_actuator" joint="FAR_KNEE_JOINT" forcelimited="true" forcerange="-75.0 75.0" kp="48.16458562874878" kv="3.632755820298223" ctrlrange="-2.723 -0.602" />
+    <velocity name="FAR_FOOT_JOINT_actuator" joint="FAR_FOOT_JOINT" forcelimited="true" forcerange="-11.0 11.0" kv="0.5" ctrlrange="-178 178" />
+    <position name="FBL_ABAD_JOINT_actuator" joint="FBL_ABAD_JOINT" forcelimited="true" forcerange="-75.0 75.0" kp="68.86989093734714" kv="7.023175197016294" ctrlrange="-0.4887 0.4887" />
+    <position name="FBL_HIP_JOINT_actuator" joint="FBL_HIP_JOINT" forcelimited="true" forcerange="-75.0 75.0" kp="41.01279025286561" kv="4.947586238211895" ctrlrange="-1.1519 2.967" />
+    <position name="FBL_KNEE_JOINT_actuator" joint="FBL_KNEE_JOINT" forcelimited="true" forcerange="-75.0 75.0" kp="48.16458562874878" kv="3.6319035892660976" ctrlrange="-2.723 -0.602" />
+    <velocity name="FBL_FOOT_JOINT_actuator" joint="FBL_FOOT_JOINT" forcelimited="true" forcerange="-11.0 11.0" kv="0.5" ctrlrange="-178 178" />
+    <position name="RAR_ABAD_JOINT_actuator" joint="RAR_ABAD_JOINT" forcelimited="true" forcerange="-75.0 75.0" kp="68.86989093734714" kv="7.0264540351655755" ctrlrange="-0.4887 0.4887" />
+    <position name="RAR_HIP_JOINT_actuator" joint="RAR_HIP_JOINT" forcelimited="true" forcerange="-75.0 75.0" kp="41.01279025286561" kv="4.950941614024409" ctrlrange="-1.1519 2.967" />
+    <position name="RAR_KNEE_JOINT_actuator" joint="RAR_KNEE_JOINT" forcelimited="true" forcerange="-75.0 75.0" kp="48.16458562874878" kv="3.632755820298223" ctrlrange="-2.723 -0.602" />
+    <velocity name="RAR_FOOT_JOINT_actuator" joint="RAR_FOOT_JOINT" forcelimited="true" forcerange="-11.0 11.0" kv="0.5" ctrlrange="-178 178" />
+    <position name="RBL_ABAD_JOINT_actuator" joint="RBL_ABAD_JOINT" forcelimited="true" forcerange="-75.0 75.0" kp="68.86989093734714" kv="7.021247186840151" ctrlrange="-0.4887 0.4887" />
+    <position name="RBL_HIP_JOINT_actuator" joint="RBL_HIP_JOINT" forcelimited="true" forcerange="-75.0 75.0" kp="41.01279025286561" kv="4.946518894849033" ctrlrange="-1.1519 2.967" />
+    <position name="RBL_KNEE_JOINT_actuator" joint="RBL_KNEE_JOINT" forcelimited="true" forcerange="-75.0 75.0" kp="48.16458562874878" kv="3.631903589266097" ctrlrange="-2.723 -0.602" />
+    <velocity name="RBL_FOOT_JOINT_actuator" joint="RBL_FOOT_JOINT" forcelimited="true" forcerange="-11.0 11.0" kv="0.5" ctrlrange="-178 178" />
+  </actuator>
+  <keyframe>
+    <key name="Q" qpos="0.0 0.0 0.3403539550954401 1.0 0.0 0.0 0.0 0.0 0.9 -1.8 0.0 0.0 0.9 -1.8 0.0 0.0 0.9 -1.8 0.0 0.0 0.9 -1.8 0.0" ctrl="0.08183453824145998 0.9362214963122607 -1.6180471640110126 0 -0.08461933684432772 0.936667137328929 -1.6129891128501403 0 0.09674270385556445 0.9392412812621117 -1.5909923343044348 0 -0.09952750245843212 0.9396869222787799 -1.5859342831435628 0" />
+    <key name="H" qpos="0.0 0.0 0.6034788353234367 0.7071067811865476 0.0 -0.7071067811865475 0.0 0.0 0.8004755414800336 -1.5013866231877122 0.0 0.0 0.8004755414800336 -1.5013866231877122 0.0 0.0 2.2742628996988823 -1.5130409724289247 0.0 0.0 2.2742628996988823 -1.5130409724289247 0.0" ctrl="-1.0026978995452584e-17 0.6823835294321227 -1.549533094895592 0 1.0021265910760263e-17 0.6825644576951945 -1.5494353660000233 0 4.967909216717179e-17 2.377624742042162 -1.1049961277491285 0 -5.0910078093618666e-17 2.379577061231335 -1.0956589592017 0" />
+    <key name="F" qpos="0.0 0.0 0.481515365399263 0.7071067811865476 0.0 0.7071067811865475 0.0 0.0 -0.302045177572519 -2.2479685478398572 0.0 0.0 -0.302045177572519 -2.2479685478398572 0.0 0.0 2.0732040783926844 -1.56993593995078 0.0 0.0 2.0732040783926844 -1.56993593995078 0.0" ctrl="4.9648586973620634e-17 -0.3089665675481419 -1.7799067526420054 0 -5.0879572900067434e-17 -0.3096769576117264 -1.7691842485086853 0 -9.996473841094395e-18 2.0941333320958346 -1.5135076453219527 0 9.990760756402073e-18 2.094154617834145 -1.5135284751866624 0" />
+  </keyframe>
+</mujoco>

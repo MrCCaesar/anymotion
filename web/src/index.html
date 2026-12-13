@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f5f5f7">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="AnyMotion: one declarative R3 x SO(3) multi-body compiler (anyto.unified) with one universal zero-tuning dimensionless cost and 0/504 custom constraints, powering 489 AnyFlip acrobatic stunts across 8 robots and 15 AnyTask 3D parkour, apparatus, and multi-body tasks live in MuJoCo WASM.">
+  <link rel="canonical" href="https://fan-ziqi.github.io/anymotion/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AnyMotion">
+  <meta property="og:title" content="AnyMotion: One Declarative Trajectory Optimizer for Cross-Morphology Acrobatics and Multi-Body Tasks">
+  <meta property="og:description" content="One declarative R³ × SO(3) compiler (anyto.unified), one dimensionless cost, and zero custom constraints across all 504 AnyFlip and AnyTask motions.">
+  <meta property="og:url" content="https://fan-ziqi.github.io/anymotion/">
+  <meta property="og:image" content="https://fan-ziqi.github.io/anymotion/media/anymotion_hero.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AnyMotion: One Declarative Trajectory Optimizer for Cross-Morphology Acrobatics and Multi-Body Tasks">
+  <meta name="twitter:description" content="One declarative R³ × SO(3) compiler (anyto.unified), one dimensionless cost, and zero custom constraints across all 504 AnyFlip and AnyTask motions.">
+  <meta name="twitter:image" content="https://fan-ziqi.github.io/anymotion/media/anymotion_hero.webp">
+  <title>AnyMotion: One Declarative Trajectory Optimizer for Cross-Morphology Acrobatics and Multi-Body Tasks</title>
+  <link rel="icon" type="image/svg+xml" href="anymotion.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="site.css?v=__BUILD_HASH__">
+</head>
+<body>
+  <svg hidden aria-hidden="true">
+    <symbol id="ic-vpause" viewBox="0 0 18 18"><path d="M4 2.5h3.4v13H4zM10.6 2.5H14v13h-3.4z" fill="currentColor"/></symbol>
+    <symbol id="ic-vplay" viewBox="0 0 18 18"><path d="M5 2.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+    <symbol id="ic-tpause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="ic-tplay" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7Z"/></symbol>
+    <symbol id="ic-restart" viewBox="0 0 24 24"><path d="M5 9a8 8 0 1 1-.6 5M5 4v5h5"/></symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="nav" aria-label="AnyMotion navigation">
+    <a class="nav-title" href="#top"><img src="anymotion.svg" alt="" width="20" height="20">AnyMotion</a>
+    <div class="nav-links hide-md" id="pillarNav">
+      <a href="#anyto" data-pillar="anyto"><i>01</i>AnyTO</a>
+      <a href="#anyflip" data-pillar="anyflip"><i>02</i>AnyFlip</a>
+      <a href="#anytask" data-pillar="anytask"><i>03</i>AnyTask</a>
+      <a href="#results" data-pillar="results">Results</a>
+      <a href="#citation" data-pillar="citation">Cite</a>
+    </div>
+    <a class="pill out hide-sm" href="https://github.com/fan-ziqi/anymotion/releases/latest/download/paper.pdf" target="_blank" rel="noopener">Paper</a>
+    <a class="pill out hide-sm" href="https://github.com/fan-ziqi/anymotion" target="_blank" rel="noopener">GitHub</a>
+    <a class="pill solid" href="media/anymotion_promo.mp4" data-film>Watch Film</a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileNav">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path class="ic-open" d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="ic-close" d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </nav>
+  <div class="nav-drawer" id="mobileNav" hidden role="navigation" aria-label="Mobile navigation">
+    <a href="#anyto" data-pillar="anyto"><i>01</i>AnyTO</a>
+    <a href="#anyflip" data-pillar="anyflip"><i>02</i>AnyFlip</a>
+    <a href="#anytask" data-pillar="anytask"><i>03</i>AnyTask</a>
+    <a href="#results" data-pillar="results">Results</a>
+    <a href="#citation" data-pillar="citation">Cite</a>
+    <a href="https://github.com/fan-ziqi/anymotion/releases/latest/download/paper.pdf" target="_blank" rel="noopener">Paper (PDF) ↗</a>
+    <a href="https://github.com/fan-ziqi/anymotion" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+  <main id="main">
+    <!-- ANYMOTION HERO: seamless white-studio banner + trilogy map -->
+    <header class="hero" id="top">
+      <div class="wrap">
+        <h1 class="hx rv">One trajectory optimizer. <br>8 robots, <span data-k="totalTasks">504</span> motions.</h1>
+        <p class="hero-sub rv">Every motion is written as a declarative spec and solved with the same cost and <b>zero hand-written constraints</b>. Learned tracking policies then execute the motions in closed-loop physics, live in your browser.</p>
+        <p class="hero-authors rv"><a href="https://github.com/fan-ziqi" target="_blank" rel="noopener">Ziqi Fan</a></p>
+      </div>
+      <figure class="hero-art rv" id="heroArt" hidden><img id="heroImg" alt="The eight AnyMotion robots: wheeled and point-foot quadrupeds, wheeled and sole-foot bipeds, a small wheeled biped, and a humanoid mid-vault." decoding="async" fetchpriority="high"></figure>
+      <div class="wrap-mid hero-stage" id="heroStage" hidden>
+        <div class="ph media white rv" id="heroMedia">
+          <video id="heroV" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="AnyMotion showcase of cross-morphology acrobatic stunts."></video>
+          <button class="vbtn" id="heroBtn" type="button" aria-label="Pause video"><svg viewBox="0 0 18 18" aria-hidden="true"><use class="i-pause" href="#ic-vpause"/><use class="i-play" href="#ic-vplay"/></svg></button>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="hero-actions rv">
+          <a class="btn solid" href="media/anymotion_promo.mp4" data-film><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z" fill="currentColor"/></svg>Watch the Film</a>
+          <a class="btn" href="#demo">Run a policy live</a>
+          <a class="btn" href="https://github.com/fan-ziqi/anymotion/releases/latest/download/paper.pdf" target="_blank" rel="noopener" title="arXiv cs.RO preprint PDF (public ID pending announcement)">Paper (PDF) ↗</a>
+          <a class="btn" href="https://github.com/fan-ziqi/anymotion" target="_blank" rel="noopener">Code ↗</a>
+        </div>
+      </div>
+      <div class="trilogy-map wrap-mid rv" id="trilogyMap" aria-label="AnyMotion three-pillar architecture">
+        <article class="trilogy-card core" data-pillar="anyto">
+          <div class="tc-head"><span class="tc-idx">01 · Unified TO compiler</span><span class="tc-arrow">CasADi + IPOPT</span></div>
+          <h3><a href="#anyto">AnyTO</a></h3>
+          <p>Declarative multi-body trajectory optimization compiler. One spec language and one cost for every task.</p>
+          <div class="tc-tags" id="tcTagsAnyto"></div>
+          <div class="tc-links"><a href="#anyto">Explore ↓</a><a data-link="anytoBench" href="https://github.com/fan-ziqi/anymotion/tree/main/anyto" target="_blank" rel="noopener">Benchmark ↗</a><a data-link="anyto" href="https://github.com/fan-ziqi/anymotion/tree/main/anyto" target="_blank" rel="noopener">Code ↗</a></div>
+        </article>
+        <article class="trilogy-card" data-pillar="anyflip">
+          <div class="tc-head"><span class="tc-idx">02 · Cross-morphology acrobatics</span><span class="tc-arrow">live in browser</span></div>
+          <h3><a href="#anyflip">AnyFlip</a></h3>
+          <p>Flips, twists and jumps from a three-word grammar, tracked by one learned policy per robot.</p>
+          <div class="tc-tags" id="tcTagsAnyflip"></div>
+          <div class="tc-links"><a href="#anyflip">Explore ↓</a><a data-link="anyflipBench" href="https://github.com/fan-ziqi/anymotion/tree/main/anyflip" target="_blank" rel="noopener">Benchmark ↗</a><a data-link="anyflip" href="https://github.com/fan-ziqi/anymotion/tree/main/anyflip" target="_blank" rel="noopener">Code ↗</a></div>
+        </article>
+        <article class="trilogy-card" data-pillar="anytask">
+          <div class="tc-head"><span class="tc-idx">03 · 3D terrain &amp; multi-body</span><span class="tc-arrow">3D playground</span></div>
+          <h3><a href="#anytask">AnyTask</a></h3>
+          <p>3D parkour, gymnastics apparatus and coupled multi-body systems up to 58 DoF.</p>
+          <div class="tc-tags" id="tcTagsAnytask"></div>
+          <div class="tc-links"><a href="#anytask">Explore ↓</a><a data-link="anytaskBench" href="https://github.com/fan-ziqi/anymotion/tree/main/anytask" target="_blank" rel="noopener">Benchmark ↗</a><a data-link="anytask" href="https://github.com/fan-ziqi/anymotion/tree/main/anytask" target="_blank" rel="noopener">Code ↗</a></div>
+        </article>
+      </div>
+    </header>
+    <dialog class="film-dlg" id="filmDlg" aria-label="AnyMotion technical film">
+      <div class="film-top">
+        <div class="film-chaps" id="filmChaps" role="group" aria-label="Film chapters"></div>
+        <button class="film-x" id="filmX" type="button" aria-label="Close the film"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      </div>
+      <video id="filmV" controls playsinline preload="none"></video>
+    </dialog>
+
+    <!-- PILLAR 1: ANYTO FOUNDATION SOLVER -->
+    <section class="sec band pillar-sec" id="anyto">
+      <div class="wrap">
+        <div class="story-head">
+          <p class="eyebrow rv">01 · AnyTO</p>
+          <h2 class="hx rv">Declarative trajectory optimization</h2>
+          <p class="lede rv">Loads any MJCF, compiles symbolic Featherstone dynamics on R³ × SO(3) with CasADi and solves with IPOPT. All <span data-k="totalTasks">504</span> AnyFlip and AnyTask problems use one universal <code>DimensionlessCostCfg</code>.</p>
+        </div>
+        <dl class="kpis rv" id="anytoKpis"></dl>
+        <div class="quick rv"><span>Try it</span><code>uv sync &amp;&amp; scripts/anyto.sh demo</code><a data-link="anytoReadme" href="https://github.com/fan-ziqi/anymotion/tree/main/anyto" target="_blank" rel="noopener">README ↗</a></div>
+        <div class="abl-box ftile-lite rv" id="anytoUnifiedBox">
+          <h4>How a <code>MotionSpec</code> is compiled</h4>
+          <div class="unified-flow" id="anytoUnifiedFlow"></div>
+          <div class="table-scroll"><table class="data spec-table" id="anytoPrimitives"></table></div>
+        </div>
+        <details class="eng rv" id="anytoEng">
+          <summary><b>Engineering details</b><span id="anytoEngSum">Measured hot paths · solver speed · per-robot scaling · SymPy-proved invariants</span></summary>
+          <div class="anyto-grid">
+            <div class="abl-box">
+              <h4>Measured hot paths</h4>
+              <p>Robot loading, symbolic dynamics, the 250 Hz audit kernel, and standalone example solves, measured on the benchmark host.</p>
+              <div class="table-scroll"><table class="data" id="anytoBench"></table></div>
+            </div>
+            <div class="abl-box">
+              <h4>Solver speed &amp; C-JIT policy</h4>
+              <p id="anytoPolicyNote">Controlled single-task runs on an idle CPU; all variants reach identical optimal objectives.</p>
+              <div class="table-scroll"><table class="data" id="anytoPolicy"></table></div>
+            </div>
+          </div>
+          <div class="abl-box">
+            <h4>Scaling across the eight AnyFlip morphologies</h4>
+            <p>Compiled forward kinematics, inverse dynamics (RNEA) and mass matrix (CRBA) per robot: time per 250-sample batch and speed-up over scalar evaluation.</p>
+            <div class="table-scroll"><table class="data" id="anytoScaling"></table></div>
+          </div>
+          <div class="abl-box" id="anytoPinBox" hidden>
+            <h4>External dynamics verification vs. Pinocchio 4.1.0</h4>
+            <p>250 random states, single-threaded clang -O3 -march=native. Both engines agree to machine precision (&le; 2&times;10<sup>&minus;15</sup>); Pinocchio-SX compiles unwrapped native-convention C++ RNEA traces onto CasADi SX for apples-to-apples IPOPT derivative comparison.</p>
+            <div class="table-scroll"><table class="data" id="anytoPin"></table></div>
+          </div>
+          <div class="abl-box">
+            <h4>Symbolic invariants</h4>
+            <p>Algebraic properties of the transcription proved with SymPy in <code>tests/test_invariants.py</code>; historical bugs are locked into property tests.</p>
+            <div class="proof-list" id="anytoProofs"></div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- PILLAR 2: ANYFLIP (OVERVIEW, LIVE SANDBOX + T-N TELEMETRY, RESULTS) -->
+    <section class="sec pillar-sec" id="anyflip">
+      <div class="wrap">
+        <div class="story-head">
+          <p class="eyebrow rv">02 · AnyFlip</p>
+          <h2 class="hx rv">8 robots, <span data-k="flipTasks">489</span> stunts</h2>
+          <p class="lede rv">Each stunt is <b>start stance → action → end stance</b>. Stage 1 solves it with AnyTO. Stage 2 trains one domain-randomized tracking policy per robot with <b>BlinkMimic 2</b> (differentiable world-model BPTT built on SuperMimic), verified on GPU and again as FP32 ONNX on CPU MuJoCo.</p>
+        </div>
+        <dl class="kpis rv" id="flipKpis"></dl>
+      </div>
+      <div class="wrap sub-sec" id="demo">
+        <div class="story-head">
+          <h3 class="hx sm rv">Run a policy live</h3>
+          <p class="lede rv">Pick a robot and compose a stunt. MuJoCo WASM and the exported ONNX policy run in your browser. The <b>T–N</b> panels trace every joint against its motor torque–speed limit.</p>
+        </div>
+        <div class="robots rv" id="robots" role="tablist" aria-label="Robot"></div>
+        <div class="composer rv" id="composer">
+          <section class="pick"><h4>Start stance</h4><div class="opts col" id="starts" role="group" aria-label="Start stance"></div></section>
+          <span class="arrow-sep" aria-hidden="true">→</span>
+          <section class="pick mid"><h4>Middle action</h4>
+            <div class="opts" id="motions" role="group" aria-label="Middle motion"></div>
+            <div class="sub" id="dir-row"><span id="dir-label">Direction</span><div class="opts sm" id="dirs" role="group" aria-label="Direction"></div></div>
+            <div class="sub" id="turn-row"><span>Flips</span><div class="opts sm" id="turns" role="group" aria-label="Number of flips"></div></div>
+          </section>
+          <span class="arrow-sep" aria-hidden="true">→</span>
+          <section class="pick"><h4>End stance</h4><div class="opts col" id="ends" role="group" aria-label="End stance"></div></section>
+        </div>
+        <p class="rot" id="rot" role="status"></p>
+        <div class="stage-card rv">
+          <div class="stage-shell">
+            <div class="stage-3d" id="stage">
+              <canvas id="stage-canvas" aria-label="Interactive 3D view of the selected robot"></canvas>
+              <div class="stage-top">
+                <div class="legend" id="legend" hidden><span><i class="ldot solid"></i>Policy</span><span class="lg-ghost"><i class="ldot ghost"></i>Reference</span></div>
+                <div class="stage-top-r">
+                  <span class="status" id="status" hidden><span id="status-text"></span></span>
+                  <button type="button" class="tbtn" id="flipTnBtn" aria-pressed="true" aria-label="Toggle Stage-1 Ref T–N telemetry"><span>T–N</span></button>
+                  <button type="button" class="tbtn" id="stageReset" aria-label="Reset camera view"><span>Reset</span></button>
+                </div>
+              </div>
+              <div class="stage-hint" aria-hidden="true">Drag: orbit · Right-drag: pan · Scroll/Pinch: zoom · Click robot: push</div>
+              <div class="loader" id="loader" hidden>
+                <img class="loader-thumb" id="loader-thumb" alt="" hidden>
+                <div class="loader-row"><span class="spin" aria-hidden="true"></span><p id="loader-text">Loading</p></div>
+                <div class="bar"><i id="loader-bar"></i></div>
+              </div>
+            </div>
+            <div class="tn-hud" id="flipTn" hidden aria-label="Stage-1 Reference PMSM torque–speed telemetry">
+              <div class="tn-side tn-left">
+                <div class="tn-shead"><p class="tn-ttl"><b>A</b> Stage-1 Ref T–N</p><label class="tn-sel"><span class="vh">Joint</span><select id="flipTnJoint" aria-label="Joint shown in the torque–speed panels"></select></label></div>
+                <div class="tn-cv" id="flipTnA"></div>
+                <div class="tn-foot" id="flipTnSub"></div>
+              </div>
+              <div class="tn-side tn-right">
+                <div class="tn-shead"><p class="tn-ttl"><b>B</b> Ref Peak Ratios</p><div class="tn-pills" id="flipTnPills"></div></div>
+                <div class="tn-cv" id="flipTnB" role="slider" tabindex="0" aria-label="Stage-1 Reference telemetry timeline" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+                <div class="tn-leg" id="flipTnLeg"></div>
+              </div>
+            </div>
+          </div>
+          <div class="playbar">
+            <button type="button" class="round" id="play" aria-label="Pause" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><use class="i-pause" href="#ic-tpause"/><use class="i-play" href="#ic-tplay"/></svg></button>
+            <button type="button" class="round" id="restart" aria-label="Restart" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-restart"/></svg></button>
+            <input type="range" id="scrub" min="0" max="1" step="0.001" value="0" aria-label="Timeline" disabled>
+            <span class="clock" id="clock">0.00 s</span>
+            <button type="button" class="tbtn" id="speed" aria-label="Playback speed"><span>1×</span></button>
+            <div class="seg small" id="mode" role="group" aria-label="View">
+              <button type="button" data-mode="policy" aria-pressed="true">Live Policy</button>
+              <button type="button" data-mode="reference" aria-pressed="false">Reference</button>
+            </div>
+            <button type="button" class="tbtn" id="ghost" aria-pressed="true" aria-label="Show reference ghost"><span>Ghost</span></button>
+          </div>
+          <dl class="metrics" id="metrics"></dl>
+          <p class="note" id="note" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sub-sec" id="results">
+      <div class="wrap">
+        <div class="story-head">
+          <h3 class="hx sm rv" id="results-title">Results</h3>
+        </div>
+        <figure class="cfig rv">
+          <div class="sc-head">
+            <div class="sc-t"><p class="sc-h" id="convTitle">Closed-loop strict pass rate against training minutes</p><p class="sc-sub" id="convSub">Every 500-iteration checkpoint on 1× RTX 4090; dashed lines mark the first 100% strict checkpoint</p></div>
+            <div class="seg" id="convSeg" role="group" aria-label="Morphology family">
+              <button type="button" data-grp="all" aria-pressed="true"><span>All 8 Robots</span></button>
+              <button type="button" data-grp="quad_w" aria-pressed="false"><span>Wheeled Quads</span></button>
+              <button type="button" data-grp="quad_p" aria-pressed="false"><span>Point Quads</span></button>
+              <button type="button" data-grp="biped" aria-pressed="false"><span>Bipeds</span></button>
+              <button type="button" data-grp="humanoid" aria-pressed="false"><span>G1 Humanoid</span></button>
+            </div>
+          </div>
+          <div class="cx scrub" id="convChart" tabindex="0" role="slider" aria-label="Training checkpoint scrubber" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+        </figure>
+        <div class="ftile rv">
+          <div class="sc-head study-head">
+            <div class="sc-t"><p class="sc-h">Benchmark tables</p><p class="sc-sub" id="study-sub">Stage-1 trajectory optimization, closed-loop policy accuracy, and controlled ablations</p></div>
+            <div class="seg" id="studySeg" role="group" aria-label="Benchmark table view">
+              <button type="button" data-tab="overview" aria-pressed="true"><span>Overview</span></button>
+              <button type="button" data-tab="stage1" aria-pressed="false"><span>Stage-1 TO</span></button>
+              <button type="button" data-tab="stage2" aria-pressed="false"><span>Stage-2 Training</span></button>
+              <button type="button" data-tab="tracker" aria-pressed="false"><span>Tracking Accuracy</span></button>
+              <button type="button" data-tab="baselines" aria-pressed="false"><span>Baselines</span></button>
+              <button type="button" data-tab="ablations" aria-pressed="false"><span>Ablations</span></button>
+            </div>
+          </div>
+          <div class="table-scroll" id="studyWrap"><table class="data" id="study"></table></div>
+          <div class="abl-grid" id="ablWrap" hidden></div>
+          <p class="fnote" id="study-note"></p>
+        </div>
+        <p class="env-note rv" id="flipEnv"></p>
+      </div>
+    </section>
+
+    <!-- PILLAR 3: ANYTASK (3D TERRAIN, APPARATUS & MULTI-BODY) -->
+    <section class="sec band pillar-sec" id="anytask" hidden>
+      <div class="wrap" id="extensions">
+        <div class="story-head">
+          <p class="eyebrow rv">03 · AnyTask</p>
+          <h2 class="hx rv"><span data-k="taskCount">15</span> tasks beyond flat ground</h2>
+          <p class="lede rv">3D parkour, gymnastics apparatus with grasps and tethers, and coupled multi-body systems up to a 58-DoF dual-humanoid trapeze, written in the same spec language. <b><span data-k="taskPass">13</span> of <span data-k="taskCount">15</span></b> tracking policies pass the strict closed-loop CPU ONNX test; those run live below, and the full results, failures included, are in the table.</p>
+        </div>
+        <div class="fseg domain-seg rv" id="extDomainSeg" role="group" aria-label="AnyTask domain filter">
+          <button type="button" data-dom="all" aria-pressed="true">All</button>
+          <button type="button" data-dom="parkour" aria-pressed="false">Parkour &amp; 3D Terrain</button>
+          <button type="button" data-dom="apparatus" aria-pressed="false">Apparatus &amp; Physics</button>
+          <button type="button" data-dom="multibody" aria-pressed="false">Multi-Body</button>
+        </div>
+        <div class="ext-tabs rv" id="extTabs" role="tablist" aria-label="AnyTask tasks"></div>
+        <div class="stage-card rv" id="extCard">
+          <div class="stage-shell">
+            <div class="stage-3d ext-stage" id="extStage">
+              <canvas id="ext-canvas" aria-label="Interactive 3D view of the selected AnyTask task"></canvas>
+              <div class="stage-top">
+                <div class="ext-badges">
+                  <span class="status" id="extRobotBadge" hidden></span>
+                  <span class="ext-phase" id="extPhase" hidden></span>
+                  <div class="legend" id="extLegend" hidden><span><i class="ldot solid"></i>Policy</span><span class="lg-ghost"><i class="ldot ghost"></i>Reference</span></div>
+                </div>
+                <div class="ext-top-r">
+                  <span class="status" id="extStatus" hidden><span id="extStatusText"></span></span>
+                  <button type="button" class="tbtn" id="extTnBtn" aria-pressed="true" aria-label="Toggle Stage-1 Ref T–N telemetry"><span>T–N</span></button>
+                  <button type="button" class="tbtn" id="extTrail" aria-pressed="true" aria-label="Toggle trajectory trail"><span>Trail</span></button>
+                  <button type="button" class="tbtn" id="extReset" aria-label="Reset camera view"><span>Reset</span></button>
+                </div>
+              </div>
+              <div class="stage-hint" id="extHint" aria-hidden="true">Drag: orbit · Right-drag: pan · Scroll/Pinch: zoom · Click robot: push (live policy)</div>
+              <div class="loader" id="extLoader" hidden><div class="loader-row"><span class="spin" aria-hidden="true"></span><p id="extLoaderText">Loading 3D scene…</p></div></div>
+            </div>
+            <div class="tn-hud" id="extTn" hidden aria-label="Stage-1 Reference PMSM torque–speed telemetry">
+              <div class="tn-side tn-left">
+                <div class="tn-shead"><p class="tn-ttl"><b>A</b> Stage-1 Ref T–N</p><label class="tn-sel"><span class="vh">Joint</span><select id="extTnJoint" aria-label="Joint shown in the torque–speed panels"></select></label></div>
+                <div class="tn-cv" id="extTnA"></div>
+                <div class="tn-foot" id="extTnSub"></div>
+              </div>
+              <div class="tn-side tn-right">
+                <div class="tn-shead"><p class="tn-ttl"><b>B</b> Ref Peak Ratios</p><div class="tn-pills" id="extTnPills"></div></div>
+                <div class="tn-cv" id="extTnB" role="slider" tabindex="0" aria-label="Stage-1 Reference telemetry timeline" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+                <div class="tn-leg" id="extTnLeg"></div>
+              </div>
+            </div>
+          </div>
+          <div class="playbar">
+            <button type="button" class="round" id="extPlay" aria-label="Pause" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><use class="i-pause" href="#ic-tpause"/><use class="i-play" href="#ic-tplay"/></svg></button>
+            <button type="button" class="round" id="extRestart" aria-label="Restart" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-restart"/></svg></button>
+            <input type="range" id="extScrub" min="0" max="1" step="0.001" value="0" aria-label="Task timeline" disabled>
+            <span class="clock" id="extClock">0.00 s</span>
+            <button type="button" class="tbtn" id="extSpeed" aria-label="Playback speed"><span>1×</span></button>
+            <div class="seg small" id="extMode" role="group" aria-label="AnyTask view" hidden>
+              <button type="button" data-mode="mimic" aria-pressed="true">Live BlinkMimic 2</button>
+              <button type="button" data-mode="reference" aria-pressed="false">Reference</button>
+            </div>
+            <button type="button" class="tbtn" id="extGhost" aria-pressed="true" aria-label="Show reference ghost" hidden><span>Ghost</span></button>
+            <a class="ext-link" id="extCode" href="#" target="_blank" rel="noopener">Code ↗</a>
+          </div>
+          <dl class="metrics" id="extMetrics"></dl>
+          <p class="note" id="extDesc" role="status"></p>
+        </div>
+        <div class="ftile rv" id="extTrack" hidden>
+          <div class="sc-head study-head">
+            <div class="sc-t"><p class="sc-h">Closed-loop control (Stage-2 BlinkMimic 2)</p><p class="sc-sub" id="extTrackSub"></p></div>
+            <span class="status" id="extTrackBadge"></span>
+          </div>
+          <div class="table-scroll"><table class="data" id="extTrackTable"></table></div>
+          <p class="fnote" id="extTrackNote"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- UNIFIED ANYMOTION CITATION -->
+    <section class="sec band paper" id="citation">
+      <div class="wrap">
+        <h2 class="rv">Cite AnyMotion</h2>
+        <p class="authors rv"><a href="https://github.com/fan-ziqi" target="_blank" rel="noopener">Ziqi Fan</a> · <a href="https://github.com/fan-ziqi/anymotion/releases/latest/download/paper.pdf" target="_blank" rel="noopener">Paper (PDF)</a> · arXiv (cs.RO, submitted — public ID pending)</p>
+        <div class="bib rv">
+          <div class="bib-head"><span id="bibTitle">BibTeX · AnyMotion</span><button class="copybtn" id="copy" type="button"><span>Copy</span></button></div>
+          <pre id="bib"></pre>
+        </div>
+        <p class="ack rv">Built on and inspired by <a href="https://github.com/HybridRobotics/supermimic" target="_blank" rel="noopener">SuperMimic</a>, <a href="https://github.com/jyl681/blinkmimic2" target="_blank" rel="noopener">BlinkMimic 2</a>, <a href="https://github.com/qiayuanl/roto" target="_blank" rel="noopener">roto</a>, <a href="https://github.com/mujocolab/mjlab" target="_blank" rel="noopener">mjlab</a>, <a href="https://github.com/google-deepmind/mujoco" target="_blank" rel="noopener">MuJoCo</a> / <a href="https://github.com/google-deepmind/mujoco_warp" target="_blank" rel="noopener">MuJoCo Warp</a>, <a href="https://github.com/casadi/casadi" target="_blank" rel="noopener">CasADi</a>, <a href="https://github.com/coin-or/Ipopt" target="_blank" rel="noopener">IPOPT</a>, <a href="https://github.com/stack-of-tasks/pinocchio" target="_blank" rel="noopener">Pinocchio</a>, and <a href="https://github.com/leggedrobotics/rsl_rl" target="_blank" rel="noopener">rsl_rl</a>.</p>
+        <p class="ack rv">Acknowledgments: we thank all members of <a href="https://github.com/miao-org" target="_blank" rel="noopener">miao-org</a>, an independent community of leading robotics researchers and engineers, for their help.</p>
+      </div>
+    </section>
+  </main>
+  <script src="data/site.js?v=__BUILD_HASH__"></script><script src="liquid-glass.js?v=__BUILD_HASH__"></script><script src="shared/stage.js?v=__BUILD_HASH__"></script><script src="tn.js?v=__BUILD_HASH__"></script><script src="site.js?v=__BUILD_HASH__"></script>
+</body>
+</html>

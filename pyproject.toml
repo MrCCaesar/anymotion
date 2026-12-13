@@ -1,0 +1,25 @@
+[project]
+name = "anymotion"
+version = "0.1.0"
+description = "AnyMotion: one declarative trajectory optimizer and world-model tracking framework for cross-morphology acrobatics and multi-body tasks."
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "casadi>=3.7.2",
+    "hypothesis>=6.100.0",
+    "imageio-ffmpeg",
+    "matplotlib>=3.10.0",
+    "mjlab>=1.6.1",
+    "numpy",
+    "onnx>=1.20.0",
+    "onnxruntime>=1.20.0",
+    "pillow>=11.0.0",
+    "scipy>=1.15.0",
+    "sympy>=1.13.0",
+    "torch>=2.7.0",
+    "trimesh>=4.8.3",
+]
+
+[tool.uv]
+package = false
+required-environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]

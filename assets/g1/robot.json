@@ -1,0 +1,421 @@
+{
+ "name": "g1",
+ "mjcf": "assets/g1/mjcf/g1.xml",
+ "base_link": "pelvis",
+ "joints": [
+  "left_hip_pitch_joint",
+  "left_hip_roll_joint",
+  "left_hip_yaw_joint",
+  "left_knee_joint",
+  "left_ankle_pitch_joint",
+  "left_ankle_roll_joint",
+  "right_hip_pitch_joint",
+  "right_hip_roll_joint",
+  "right_hip_yaw_joint",
+  "right_knee_joint",
+  "right_ankle_pitch_joint",
+  "right_ankle_roll_joint",
+  "waist_yaw_joint",
+  "waist_roll_joint",
+  "waist_pitch_joint",
+  "left_shoulder_pitch_joint",
+  "left_shoulder_roll_joint",
+  "left_shoulder_yaw_joint",
+  "left_elbow_joint",
+  "left_wrist_roll_joint",
+  "left_wrist_pitch_joint",
+  "left_wrist_yaw_joint",
+  "right_shoulder_pitch_joint",
+  "right_shoulder_roll_joint",
+  "right_shoulder_yaw_joint",
+  "right_elbow_joint",
+  "right_wrist_roll_joint",
+  "right_wrist_pitch_joint",
+  "right_wrist_yaw_joint"
+ ],
+ "continuous": [],
+ "friction": 0.6,
+ "end_effectors": [
+  {
+   "name": "L",
+   "kind": "foot",
+   "frame": "left_ankle_roll_link",
+   "points": [
+    "left_foot_upper_left",
+    "left_foot_upper_right",
+    "left_foot_lower_left",
+    "left_foot_lower_right"
+   ]
+  },
+  {
+   "name": "R",
+   "kind": "foot",
+   "frame": "right_ankle_roll_link",
+   "points": [
+    "right_foot_upper_left",
+    "right_foot_upper_right",
+    "right_foot_lower_left",
+    "right_foot_lower_right"
+   ]
+  },
+  {
+   "name": "LH",
+   "kind": "wheel",
+   "frame": "left_hand_point_contact",
+   "radius": 0.04
+  },
+  {
+   "name": "RH",
+   "kind": "wheel",
+   "frame": "right_hand_point_contact",
+   "radius": 0.04
+  }
+ ],
+ "stances": {
+  "stand": {
+   "contact": [
+    "L",
+    "R"
+   ],
+   "pitch": 0.0,
+   "joints": {
+    "left_hip_pitch_joint": -0.1,
+    "left_hip_roll_joint": 0.0,
+    "left_hip_yaw_joint": 0.0,
+    "left_knee_joint": 0.3,
+    "left_ankle_pitch_joint": -0.2,
+    "left_ankle_roll_joint": 0.0,
+    "right_hip_pitch_joint": -0.1,
+    "right_hip_roll_joint": 0.0,
+    "right_hip_yaw_joint": 0.0,
+    "right_knee_joint": 0.3,
+    "right_ankle_pitch_joint": -0.2,
+    "right_ankle_roll_joint": 0.0,
+    "waist_yaw_joint": 0.0,
+    "waist_roll_joint": 0.0,
+    "waist_pitch_joint": 0.0,
+    "left_shoulder_pitch_joint": 0.2,
+    "left_shoulder_roll_joint": 0.2,
+    "left_shoulder_yaw_joint": 0.0,
+    "left_elbow_joint": 1.28,
+    "left_wrist_roll_joint": 0.0,
+    "left_wrist_pitch_joint": 0.0,
+    "left_wrist_yaw_joint": 0.0,
+    "right_shoulder_pitch_joint": 0.2,
+    "right_shoulder_roll_joint": -0.2,
+    "right_shoulder_yaw_joint": 0.0,
+    "right_elbow_joint": 1.28,
+    "right_wrist_roll_joint": 0.0,
+    "right_wrist_pitch_joint": 0.0,
+    "right_wrist_yaw_joint": 0.0
+   }
+  },
+  "all4": {
+   "contact": [
+    "L",
+    "R",
+    "LH",
+    "RH"
+   ],
+   "pitch": 1.60207,
+   "joints": {
+    "left_hip_pitch_joint": -2.15842,
+    "left_hip_roll_joint": 0.0,
+    "left_hip_yaw_joint": 0.0,
+    "left_knee_joint": 1.25651,
+    "left_ankle_pitch_joint": -0.70015,
+    "left_ankle_roll_joint": 0.0,
+    "right_hip_pitch_joint": -2.15842,
+    "right_hip_roll_joint": 0.0,
+    "right_hip_yaw_joint": 0.0,
+    "right_knee_joint": 1.25651,
+    "right_ankle_pitch_joint": -0.70015,
+    "right_ankle_roll_joint": 0.0,
+    "waist_yaw_joint": 0.0,
+    "waist_roll_joint": 0.0,
+    "waist_pitch_joint": 0.28651,
+    "left_shoulder_pitch_joint": -1.84403,
+    "left_shoulder_roll_joint": 0.35787,
+    "left_shoulder_yaw_joint": 0.25365,
+    "left_elbow_joint": 1.43419,
+    "left_wrist_roll_joint": 0.0,
+    "left_wrist_pitch_joint": 0.0,
+    "left_wrist_yaw_joint": 0.0,
+    "right_shoulder_pitch_joint": -1.84403,
+    "right_shoulder_roll_joint": -0.35787,
+    "right_shoulder_yaw_joint": -0.25365,
+    "right_elbow_joint": 1.43419,
+    "right_wrist_roll_joint": 0.0,
+    "right_wrist_pitch_joint": 0.0,
+    "right_wrist_yaw_joint": 0.0
+   }
+  },
+  "handstand": {
+   "contact": [
+    "LH",
+    "RH"
+   ],
+   "pitch": 3.141592653589793,
+   "joints": {
+    "left_hip_pitch_joint": 0.03729,
+    "left_hip_roll_joint": 0.0,
+    "left_hip_yaw_joint": 0.0,
+    "left_knee_joint": 0.15,
+    "left_ankle_pitch_joint": -0.1,
+    "left_ankle_roll_joint": 0.0,
+    "right_hip_pitch_joint": 0.03729,
+    "right_hip_roll_joint": 0.0,
+    "right_hip_yaw_joint": 0.0,
+    "right_knee_joint": 0.15,
+    "right_ankle_pitch_joint": -0.1,
+    "right_ankle_roll_joint": 0.0,
+    "waist_yaw_joint": 0.0,
+    "waist_roll_joint": 0.0,
+    "waist_pitch_joint": -0.03342,
+    "left_shoulder_pitch_joint": -3.04,
+    "left_shoulder_roll_joint": 0.49673,
+    "left_shoulder_yaw_joint": 0.4322,
+    "left_elbow_joint": 1.47442,
+    "left_wrist_roll_joint": 0.0,
+    "left_wrist_pitch_joint": 0.0,
+    "left_wrist_yaw_joint": 0.0,
+    "right_shoulder_pitch_joint": -3.04,
+    "right_shoulder_roll_joint": -0.49673,
+    "right_shoulder_yaw_joint": -0.4322,
+    "right_elbow_joint": 1.47442,
+    "right_wrist_roll_joint": 0.0,
+    "right_wrist_pitch_joint": 0.0,
+    "right_wrist_yaw_joint": 0.0
+   }
+  }
+ },
+ "collision": {
+  "groups": {
+   "Lleg": [
+    "left_hip_yaw_link",
+    "left_hip_roll_link",
+    "left_knee_link"
+   ],
+   "Larm": [
+    "left_elbow_link",
+    "left_wrist_pitch_link",
+    "left_wrist_yaw_link"
+   ],
+   "Rleg": [
+    "right_hip_yaw_link",
+    "right_hip_roll_link",
+    "right_knee_link"
+   ],
+   "Rarm": [
+    "right_elbow_link",
+    "right_wrist_pitch_link",
+    "right_wrist_yaw_link"
+   ],
+   "trunk": [
+    "pelvis",
+    "torso_link"
+   ],
+   "Lupper": [
+    "left_shoulder_yaw_link"
+   ],
+   "Lthigh": [
+    "left_hip_yaw_link"
+   ],
+   "Lshin": [
+    "left_knee_link"
+   ],
+   "Rupper": [
+    "right_shoulder_yaw_link"
+   ],
+   "Rthigh": [
+    "right_hip_yaw_link"
+   ],
+   "Rshin": [
+    "right_knee_link"
+   ],
+   "torso": [
+    "torso_link"
+   ],
+   "Lfoot": [
+    "left_ankle_roll_link"
+   ],
+   "Rfoot": [
+    "right_ankle_roll_link"
+   ],
+   "Lhip": [
+    "left_hip_roll_link"
+   ],
+   "Rhip": [
+    "right_hip_roll_link"
+   ]
+  },
+  "group_pairs": [
+   [
+    "Lleg",
+    "Rleg"
+   ],
+   [
+    "Larm",
+    "Rarm"
+   ],
+   [
+    "Larm",
+    "trunk"
+   ],
+   [
+    "Rarm",
+    "trunk"
+   ],
+   [
+    "Larm",
+    "Lleg"
+   ],
+   [
+    "Rarm",
+    "Rleg"
+   ],
+   [
+    "Larm",
+    "Rleg"
+   ],
+   [
+    "Rarm",
+    "Lleg"
+   ],
+   [
+    "Lupper",
+    "Lleg"
+   ],
+   [
+    "Rupper",
+    "Rleg"
+   ],
+   [
+    "Lshin",
+    "trunk"
+   ],
+   [
+    "Rshin",
+    "trunk"
+   ],
+   [
+    "Lthigh",
+    "torso"
+   ],
+   [
+    "Rthigh",
+    "torso"
+   ],
+   [
+    "Lfoot",
+    "Larm"
+   ],
+   [
+    "Rfoot",
+    "Rarm"
+   ],
+   [
+    "Lfoot",
+    "Rarm"
+   ],
+   [
+    "Rfoot",
+    "Larm"
+   ],
+   [
+    "Lfoot",
+    "Rfoot"
+   ],
+   [
+    "Lfoot",
+    "Lhip"
+   ],
+   [
+    "Rfoot",
+    "Rhip"
+   ],
+   [
+    "Lfoot",
+    "Lthigh"
+   ],
+   [
+    "Rfoot",
+    "Rthigh"
+   ]
+  ],
+  "ground_margin": 0.01,
+  "self_margin": 0.01
+ },
+ "armature": {
+  ".*_(hip_yaw)_joint|waist_yaw_joint": 0.01017752,
+  ".*_(hip_pitch|hip_roll|knee)_joint": 0.025101925,
+  ".*_ankle_(pitch|roll)_joint|waist_(roll|pitch)_joint": 0.00721945,
+  ".*_(shoulder_pitch|shoulder_roll|shoulder_yaw|elbow|wrist_roll)_joint": 0.003609725,
+  ".*_wrist_(pitch|yaw)_joint": 0.00425
+ },
+ "velocity_limits": {
+  ".*_(hip_pitch|hip_roll|knee)_joint": 20.0,
+  ".*_wrist_(pitch|yaw)_joint": 27.0,
+  ".*_ankle_(pitch|roll)_joint|waist_(roll|pitch)_joint": 30.0,
+  ".*_hip_yaw_joint|waist_yaw_joint": 32.0,
+  ".*_(shoulder_pitch|shoulder_roll|shoulder_yaw|elbow|wrist_roll)_joint": 37.0
+ },
+ "hand_spheres": {
+  "LH": {
+   "link": "left_wrist_yaw_link",
+   "spheres": [
+    [
+     [
+      0.051,
+      0.003,
+      0.0
+     ],
+     0.04
+    ]
+   ]
+  },
+  "RH": {
+   "link": "right_wrist_yaw_link",
+   "spheres": [
+    [
+     [
+      0.051,
+      -0.003,
+      0.0
+     ],
+     0.04
+    ]
+   ]
+  }
+ },
+ "foot_frames": {
+  "LF_ul": "left_foot_upper_left",
+  "LF_ur": "left_foot_upper_right",
+  "LF_hl": "left_foot_line_contact_lower",
+  "RF_ul": "right_foot_upper_left",
+  "RF_ur": "right_foot_upper_right",
+  "RF_hl": "right_foot_line_contact_lower"
+ },
+ "grip_sites": {
+  "hand": [
+   "left_palm",
+   "right_palm"
+  ],
+  "foot": [
+   "left_ankle_roll_link",
+   "right_ankle_roll_link"
+  ]
+ },
+ "tracked_bodies": [
+  "pelvis",
+  "torso_link",
+  "left_wrist_yaw_link",
+  "right_wrist_yaw_link",
+  "left_ankle_roll_link",
+  "right_ankle_roll_link",
+  "left_elbow_link",
+  "right_elbow_link",
+  "left_knee_link",
+  "right_knee_link"
+ ]
+}

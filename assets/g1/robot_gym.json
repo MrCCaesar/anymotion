@@ -1,0 +1,105 @@
+{
+ "extends": "assets/g1/robot.json",
+ "limit_overrides": {
+  "left_hip_pitch_joint": {
+   "upper": 1.2,
+   "lower": -2.5
+  },
+  "left_hip_roll_joint": {
+   "lower": -0.2,
+   "upper": 0.12
+  },
+  "left_hip_yaw_joint": {
+   "lower": -0.25,
+   "upper": 0.25
+  },
+  "left_knee_joint": {
+   "lower": -0.05,
+   "upper": 2.75
+  },
+  "right_hip_pitch_joint": {
+   "upper": 1.2,
+   "lower": -2.5
+  },
+  "right_hip_roll_joint": {
+   "lower": -0.12,
+   "upper": 0.2
+  },
+  "right_hip_yaw_joint": {
+   "lower": -0.25,
+   "upper": 0.25
+  },
+  "right_knee_joint": {
+   "lower": -0.05,
+   "upper": 2.75
+  },
+  "waist_yaw_joint": {
+   "lower": -2.55,
+   "upper": 2.55
+  },
+  "waist_roll_joint": {
+   "lower": -0.5,
+   "upper": 0.5
+  },
+  "left_shoulder_pitch_joint": {
+   "upper": 2.6,
+   "lower": -3.08
+  },
+  "left_shoulder_roll_joint": {
+   "lower": -0.4,
+   "upper": 2.0
+  },
+  "left_shoulder_yaw_joint": {
+   "lower": -2.5,
+   "upper": 2.5
+  },
+  "left_elbow_joint": {
+   "lower": -1.0,
+   "upper": 2.05
+  },
+  "left_wrist_roll_joint": {
+   "lower": -1.92,
+   "upper": 1.92
+  },
+  "left_wrist_pitch_joint": {
+   "lower": -1.45,
+   "upper": 1.45
+  },
+  "left_wrist_yaw_joint": {
+   "lower": -1.45,
+   "upper": 1.45
+  },
+  "right_shoulder_pitch_joint": {
+   "upper": 2.6,
+   "lower": -3.08
+  },
+  "right_shoulder_roll_joint": {
+   "lower": -2.0,
+   "upper": 0.4
+  },
+  "right_shoulder_yaw_joint": {
+   "lower": -2.5,
+   "upper": 2.5
+  },
+  "right_elbow_joint": {
+   "lower": -1.0,
+   "upper": 2.05
+  },
+  "right_wrist_roll_joint": {
+   "lower": -1.92,
+   "upper": 1.92
+  },
+  "right_wrist_pitch_joint": {
+   "lower": -1.45,
+   "upper": 1.45
+  },
+  "right_wrist_yaw_joint": {
+   "lower": -1.45,
+   "upper": 1.45
+  },
+  "waist_pitch_joint": {
+   "lower": -0.5,
+   "upper": 0.5
+  }
+ }
+}

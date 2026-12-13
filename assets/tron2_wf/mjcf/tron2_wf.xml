@@ -1,0 +1,114 @@
+<mujoco model="tron2_wf">
+  <compiler angle="radian" meshdir="../meshes" autolimits="true" />
+  <option integrator="implicitfast" cone="elliptic" iterations="80" />
+  <asset>
+    <mesh name="base_Link" file="base_Link.STL" />
+    <mesh name="proximal_pitch_L_Link" file="proximal_pitch_L_Link.STL" />
+    <mesh name="proximal_roll_L_Link" file="proximal_roll_L_Link.STL" />
+    <mesh name="proximal_yaw_L_Link" file="proximal_yaw_L_Link.STL" />
+    <mesh name="knee_L_Link" file="knee_L_Link.STL" />
+    <mesh name="wheel_L_Link" file="wheel_L_Link.STL" />
+    <mesh name="proximal_pitch_R_Link" file="proximal_pitch_R_Link.STL" />
+    <mesh name="proximal_roll_R_Link" file="proximal_roll_R_Link.STL" />
+    <mesh name="proximal_yaw_R_Link" file="proximal_yaw_R_Link.STL" />
+    <mesh name="knee_R_Link" file="knee_R_Link.STL" />
+    <mesh name="wheel_R_Link" file="wheel_R_Link.STL" />
+  </asset>
+  <worldbody>
+    <body name="base_Link" pos="0.0 0.0 1.0">
+      <inertial pos="0.00241 -0.00022 0.11116" quat="0.688302 -0.161125 -0.160546 0.688843" mass="13.4" diaginertia="0.137791 0.118593 0.10257" />
+      <joint name="root" type="free" />
+      <site name="base_imu" pos="0 0 0" />
+      <body name="proximal_pitch_L_Link" pos="-0.00044 0.09497 0.05446">
+        <inertial pos="0.0033 0.06714 -0.00603" quat="0.756285 0.646116 -0.0968279 -0.0345196" mass="2.05" diaginertia="0.00392745 0.00358052 0.00316517" />
+        <joint name="proximal_pitch_L_Joint" pos="0 0 0" axis="0 0.996195 -0.0871554" range="-3.14159 2.60054" actuatorfrcrange="-200 200" armature="0.0754" />
+        <body name="proximal_roll_L_Link" pos="-0.0352 0.07261 -0.00635">
+          <inertial pos="0.03623 0.00056 -0.08095" quat="0.701515 0.00861671 0.0187709 0.712355" mass="1.75" diaginertia="0.00508489 0.0043889 0.00295465" />
+          <joint name="proximal_roll_L_Joint" pos="0 0 0" axis="1 0 0" range="-0.261799 3.19395" actuatorfrcrange="-200 200" armature="0.0754" />
+          <body name="proximal_yaw_L_Link" pos="0.0352 0 -0.1348">
+            <inertial pos="-0.00241 0.00149 -0.10876" quat="0.999881 0.00904319 -0.00940993 -0.00822261" mass="1.6" diaginertia="0.01538 0.0147105 0.00374077" />
+            <joint name="proximal_yaw_L_Joint" pos="0 0 0" axis="0 0 1" range="-3.66519 1.48353" actuatorfrcrange="-70 70" armature="0.0178" />
+            <body name="knee_L_Link" pos="0.004 0.0319 -0.2152">
+              <inertial pos="-0.00233 -0.02777 -0.12898" quat="0.711918 0.0126777 -0.00652346 0.702117" mass="4.72" diaginertia="0.113016 0.11051 0.00645316" />
+              <joint name="knee_L_Joint" pos="0 0 0" axis="0 1 0" range="-2.61799 0.261799" actuatorfrcrange="-200 200" armature="0.0754" />
+              <body name="wheel_L_Link" pos="-0.004 0.0131 -0.35">
+                <inertial pos="0.00104 0.00488 0.00083" quat="0.677399 -0.203617 -0.203924 0.676821" mass="0.95" diaginertia="0.00437309 0.00234676 0.00220963" />
+                <joint name="wheel_L_Joint" pos="0 0 0" axis="0 1 0" actuatorfrcrange="-22 22" armature="0.0110718" limited="false" />
+                <geom type="mesh" mesh="wheel_L_Link" contype="0" conaffinity="0" group="1" density="0" rgba="0.18 0.19 0.22 1" />
+                <geom name="wheel_L_collision" type="cylinder" size="0.1 0.0225" pos="0 0.003 0" quat="0.707107 0.707107 0 0" condim="6" group="3" friction="0.8 0.005 0.0001" solref="0.01 1" rgba="0.3 0.7 0.3 0.25" />
+              </body>
+              <geom type="mesh" mesh="knee_L_Link" contype="0" conaffinity="0" group="1" density="0" rgba="0.78 0.81 0.86 1" />
+              <geom name="knee_L_joint_col" type="sphere" size="0.068" pos="0 -0.032 0" condim="6" group="3" friction="0.8 0.005 0.0001" solref="0.01 1" rgba="0.3 0.7 0.3 0.25" />
+              <geom name="knee_L_col" type="capsule" size="0.044" fromto="0 -0.032 -0.05 0 -0.032 -0.30" condim="6" group="3" friction="0.8 0.005 0.0001" solref="0.01 1" rgba="0.3 0.7 0.3 0.25" />
+            </body>
+            <geom type="mesh" mesh="proximal_yaw_L_Link" contype="0" conaffinity="0" group="1" density="0" rgba="0.78 0.81 0.86 1" />
+            <geom name="prox_yaw_L_col" type="capsule" size="0.044" fromto="0 0 -0.03 0 0 -0.21" condim="6" group="3" friction="0.8 0.005 0.0001" solref="0.01 1" rgba="0.3 0.7 0.3 0.25" />
+          </body>
+          <geom type="mesh" mesh="proximal_roll_L_Link" contype="0" conaffinity="0" group="1" density="0" rgba="0.42 0.46 0.52 1" />
+          <geom name="prox_roll_L_col" type="capsule" size="0.050" fromto="0.035 0 0.01 0.035 0 -0.09" condim="6" group="3" friction="0.8 0.005 0.0001" solref="0.01 1" rgba="0.3 0.7 0.3 0.25" />
+        </body>
+        <geom type="mesh" mesh="proximal_pitch_L_Link" contype="0" conaffinity="0" group="1" density="0" rgba="0.42 0.46 0.52 1" />
+        <geom name="prox_pitch_L_col" type="sphere" size="0.055" pos="0.0 0.061 -0.006" condim="6" group="3" friction="0.8 0.005 0.0001" solref="0.01 1" rgba="0.3 0.7 0.3 0.25" />
+      </body>
+      <body name="proximal_pitch_R_Link" pos="-0.00044 -0.09497 0.05446">
+        <inertial pos="0.0033 -0.06714 -0.00603" quat="0.646116 0.756285 0.0345196 0.0968279" mass="2.05" diaginertia="0.00392745 0.00358052 0.00316517" />
+        <joint name="proximal_pitch_R_Joint" pos="0 0 0" axis="0 0.996195 0.0871554" range="-3.14159 2.60054" actuatorfrcrange="-200 200" armature="0.0754" />
+        <body name="proximal_roll_R_Link" pos="-0.0352 -0.07261 -0.00635">
+          <inertial pos="0.03623 -0.00056 -0.08095" quat="0.712355 0.0187709 0.00861671 0.701515" mass="1.75" diaginertia="0.00508489 0.0043889 0.00295465" />
+          <joint name="proximal_roll_R_Joint" pos="0 0 0" axis="1 0 0" range="-3.19395 0.261799" actuatorfrcrange="-200 200" armature="0.0754" />
+          <body name="proximal_yaw_R_Link" pos="0.0352 0 -0.1348">
+            <inertial pos="-0.00241 -0.00149 -0.10876" quat="0.999881 -0.00904319 -0.00940993 0.00822261" mass="1.6" diaginertia="0.01538 0.0147105 0.00374077" />
+            <joint name="proximal_yaw_R_Joint" pos="0 0 0" axis="0 0 1" range="-1.48353 3.66519" actuatorfrcrange="-70 70" armature="0.0178" />
+            <body name="knee_R_Link" pos="0.004 -0.0319 -0.2152">
+              <inertial pos="-0.00233 0.02777 -0.12898" quat="0.702117 -0.00652346 0.0126777 0.711918" mass="4.72" diaginertia="0.113016 0.11051 0.00645316" />
+              <joint name="knee_R_Joint" pos="0 0 0" axis="0 1 0" range="-2.61799 0.261799" actuatorfrcrange="-200 200" armature="0.0754" />
+              <body name="wheel_R_Link" pos="-0.004 -0.0131 -0.35">
+                <inertial pos="0.00104 -0.00488 0.00083" quat="0.676821 -0.203924 -0.203617 0.677399" mass="0.95" diaginertia="0.00437309 0.00234676 0.00220963" />
+                <joint name="wheel_R_Joint" pos="0 0 0" axis="0 1 0" actuatorfrcrange="-22 22" armature="0.0110718" limited="false" />
+                <geom type="mesh" mesh="wheel_R_Link" contype="0" conaffinity="0" group="1" density="0" rgba="0.18 0.19 0.22 1" />
+                <geom name="wheel_R_collision" type="cylinder" size="0.1 0.0225" pos="0 -0.003 0" quat="0.707107 0.707107 0 0" condim="6" group="3" friction="0.8 0.005 0.0001" solref="0.01 1" rgba="0.3 0.7 0.3 0.25" />
+              </body>
+              <geom type="mesh" mesh="knee_R_Link" contype="0" conaffinity="0" group="1" density="0" rgba="0.78 0.81 0.86 1" />
+              <geom name="knee_R_joint_col" type="sphere" size="0.068" pos="0 0.032 0" condim="6" group="3" friction="0.8 0.005 0.0001" solref="0.01 1" rgba="0.3 0.7 0.3 0.25" />
+              <geom name="knee_R_col" type="capsule" size="0.044" fromto="0 0.032 -0.05 0 0.032 -0.30" condim="6" group="3" friction="0.8 0.005 0.0001" solref="0.01 1" rgba="0.3 0.7 0.3 0.25" />
+            </body>
+            <geom type="mesh" mesh="proximal_yaw_R_Link" contype="0" conaffinity="0" group="1" density="0" rgba="0.78 0.81 0.86 1" />
+            <geom name="prox_yaw_R_col" type="capsule" size="0.044" fromto="0 0 -0.03 0 0 -0.21" condim="6" group="3" friction="0.8 0.005 0.0001" solref="0.01 1" rgba="0.3 0.7 0.3 0.25" />
+          </body>
+          <geom type="mesh" mesh="proximal_roll_R_Link" contype="0" conaffinity="0" group="1" density="0" rgba="0.42 0.46 0.52 1" />
+          <geom name="prox_roll_R_col" type="capsule" size="0.050" fromto="0.035 0 0.01 0.035 0 -0.09" condim="6" group="3" friction="0.8 0.005 0.0001" solref="0.01 1" rgba="0.3 0.7 0.3 0.25" />
+        </body>
+        <geom type="mesh" mesh="proximal_pitch_R_Link" contype="0" conaffinity="0" group="1" density="0" rgba="0.42 0.46 0.52 1" />
+        <geom name="prox_pitch_R_col" type="sphere" size="0.055" pos="0.0 -0.061 -0.006" condim="6" group="3" friction="0.8 0.005 0.0001" solref="0.01 1" rgba="0.3 0.7 0.3 0.25" />
+      </body>
+      <body name="d435_Link" pos="0.0968 0.01759 -0.00409" quat="0.207918 0 0.978146 0">
+        <inertial pos="0 0 0" mass="0.001" diaginertia="1e-07 1e-07 1e-07" />
+        <body name="d435_optical_frame" quat="0.5 -0.5 0.5 -0.5">
+          <inertial pos="0 0 0" mass="0.001" diaginertia="1e-07 1e-07 1e-07" />
+        </body>
+      </body>
+      <geom type="mesh" mesh="base_Link" contype="0" conaffinity="0" group="1" density="0" rgba="0.26 0.28 0.32 1" />
+      <geom name="base_collision" type="box" size="0.125 0.088 0.120" pos="0.008 0 0.125" condim="6" group="3" friction="0.8 0.005 0.0001" solref="0.01 1" rgba="0.3 0.7 0.3 0.25" />
+    </body>
+  </worldbody>
+  <contact>
+    <exclude body1="base_Link" body2="proximal_pitch_L_Link" />
+    <exclude body1="base_Link" body2="proximal_pitch_R_Link" />
+    <exclude body1="base_Link" body2="proximal_roll_L_Link" />
+    <exclude body1="base_Link" body2="proximal_roll_R_Link" />
+    <exclude body1="base_Link" body2="proximal_yaw_L_Link" />
+    <exclude body1="base_Link" body2="proximal_yaw_R_Link" />
+  </contact>
+  <actuator>
+    <general name="proximal_pitch_L_Joint_actuator" joint="proximal_pitch_L_Joint" ctrlrange="-3.14159 2.60054" ctrllimited="true" forcelimited="true" forcerange="-200 200" biastype="affine" gainprm="160" biasprm="0 -160 -10" />
+    <general name="proximal_roll_L_Joint_actuator" joint="proximal_roll_L_Joint" ctrlrange="-0.2618 3.19395" ctrllimited="true" forcelimited="true" forcerange="-200 200" biastype="affine" gainprm="160" biasprm="0 -160 -10" />
+    <general name="proximal_yaw_L_Joint_actuator" joint="proximal_yaw_L_Joint" ctrlrange="-3.66519 1.48353" ctrllimited="true" forcelimited="true" forcerange="-70 70" biastype="affine" gainprm="53" biasprm="0 -53 -3.4" />
+    <general name="knee_L_Joint_actuator" joint="knee_L_Joint" ctrlrange="-2.61799 0.2618" ctrllimited="true" forcelimited="true" forcerange="-200 200" biastype="affine" gainprm="160" biasprm="0 -160 -10" />
+    <general name="wheel_L_Joint_actuator" joint="wheel_L_Joint" ctrlrange="-41.89 41.89" ctrllimited="true" forcelimited="true" forcerange="-22 22" biastype="affine" gainprm="0.8" biasprm="0 0 -0.8" />
+    <general name="proximal_pitch_R_Joint_actuator" joint="proximal_pitch_R_Joint" ctrlrange="-3.14159 2.60054" ctrllimited="true" forcelimited="true" forcerange="-200 200" biastype="affine" gainprm="160" biasprm="0 -160 -10" />
+    <general name="proximal_roll_R_Joint_actuator" joint="proximal_roll_R_Joint" ctrlrange="-3.19395 0.2618" ctrllimited="true" forcelimited="true" forcerange="-200 200" biastype="affine" gainprm="160" biasprm="0 -160 -10" />
+    <general name="proximal_yaw_R_Joint_actuator" joint="proximal_yaw_R_Joint" ctrlrange="-1.48353 3.66519" ctrllimited="true" forcelimited="true" forcerange="-70 70" biastype="affine" gainprm="53" biasprm="0 -53 -3.4" />
+    <general name="knee_R_Joint_actuator" joint="knee_R_Joint" ctrlrange="-2.61799 0.2618" ctrllimited="true" forcelimited="true" forcerange="-200 200" biastype="affine" gainprm="160" biasprm="0 -160 -10" />
+    <general name="wheel_R_Joint_actuator" joint="wheel_R_Joint" ctrlrange="-41.89 41.89" ctrllimited="true" forcelimited="true" forcerange="-22 22" biastype="affine" gainprm="0.8" biasprm="0 0 -0.8" />
+  </actuator>
+</mujoco>

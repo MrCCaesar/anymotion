@@ -1,0 +1,1039 @@
+{
+  "extends": "assets/l2/robot.json",
+  "sim": {
+    "friction": [
+      0.8,
+      0.005,
+      0.0001
+    ],
+    "condim": 6,
+    "solref": [
+      0.01,
+      1
+    ]
+  },
+  "mimic": {
+    "iterations": 18000
+  },
+  "targets": [
+    {
+      "id": "F2F_back180_twist180_approx",
+      "start": "F",
+      "end": "F",
+      "middle": {
+        "action": "twist",
+        "direction": "back",
+        "winding": 0,
+        "yaw": 180.0
+      }
+    },
+    {
+      "id": "F2F_back360",
+      "start": "F",
+      "end": "F",
+      "middle": {
+        "action": "pitch",
+        "direction": "back",
+        "winding": 0
+      }
+    },
+    {
+      "id": "F2F_back720",
+      "start": "F",
+      "end": "F",
+      "middle": {
+        "action": "pitch",
+        "direction": "back",
+        "winding": 1
+      }
+    },
+    {
+      "id": "F2F_front180_twist180_approx",
+      "start": "F",
+      "end": "F",
+      "middle": {
+        "action": "twist",
+        "direction": "front",
+        "winding": 0,
+        "yaw": 180.0
+      }
+    },
+    {
+      "id": "F2F_front360",
+      "start": "F",
+      "end": "F",
+      "middle": {
+        "action": "pitch",
+        "direction": "front",
+        "winding": 0
+      }
+    },
+    {
+      "id": "F2F_front720",
+      "start": "F",
+      "end": "F",
+      "middle": {
+        "action": "pitch",
+        "direction": "front",
+        "winding": 1
+      }
+    },
+    {
+      "id": "F2F_jump",
+      "start": "F",
+      "end": "F",
+      "middle": {
+        "action": "jump",
+        "yaw": 0.0
+      }
+    },
+    {
+      "id": "F2F_jump_yaw180",
+      "start": "F",
+      "end": "F",
+      "middle": {
+        "action": "jump",
+        "yaw": 180.0
+      }
+    },
+    {
+      "id": "F2F_jump_yaw360",
+      "start": "F",
+      "end": "F",
+      "middle": {
+        "action": "jump",
+        "yaw": 360.0
+      }
+    },
+    {
+      "id": "F2F_left360",
+      "start": "F",
+      "end": "F",
+      "middle": {
+        "action": "roll",
+        "direction": "left",
+        "winding": 0
+      }
+    },
+    {
+      "id": "F2F_right360",
+      "start": "F",
+      "end": "F",
+      "middle": {
+        "action": "roll",
+        "direction": "right",
+        "winding": 0
+      }
+    },
+    {
+      "id": "F2H",
+      "start": "F",
+      "end": "H",
+      "middle": {
+        "action": "none"
+      }
+    },
+    {
+      "id": "F2H_back180",
+      "start": "F",
+      "end": "H",
+      "middle": {
+        "action": "pitch",
+        "direction": "back",
+        "winding": 0
+      }
+    },
+    {
+      "id": "F2H_back360_twist180_approx",
+      "start": "F",
+      "end": "H",
+      "middle": {
+        "action": "twist",
+        "direction": "back",
+        "winding": 0,
+        "yaw": 180.0
+      }
+    },
+    {
+      "id": "F2H_back540",
+      "start": "F",
+      "end": "H",
+      "middle": {
+        "action": "pitch",
+        "direction": "back",
+        "winding": 1
+      }
+    },
+    {
+      "id": "F2H_front180",
+      "start": "F",
+      "end": "H",
+      "middle": {
+        "action": "pitch",
+        "direction": "front",
+        "winding": 0
+      }
+    },
+    {
+      "id": "F2H_front360_twist180_approx",
+      "start": "F",
+      "end": "H",
+      "middle": {
+        "action": "twist",
+        "direction": "front",
+        "winding": 0,
+        "yaw": 180.0
+      }
+    },
+    {
+      "id": "F2H_front540",
+      "start": "F",
+      "end": "H",
+      "middle": {
+        "action": "pitch",
+        "direction": "front",
+        "winding": 1
+      }
+    },
+    {
+      "id": "F2H_jump",
+      "start": "F",
+      "end": "H",
+      "middle": {
+        "action": "jump",
+        "yaw": 0.0
+      }
+    },
+    {
+      "id": "F2H_jump_yaw180",
+      "start": "F",
+      "end": "H",
+      "middle": {
+        "action": "jump",
+        "yaw": 180.0
+      }
+    },
+    {
+      "id": "F2H_jump_yaw360",
+      "start": "F",
+      "end": "H",
+      "middle": {
+        "action": "jump",
+        "yaw": 360.0
+      }
+    },
+    {
+      "id": "F2H_left360",
+      "start": "F",
+      "end": "H",
+      "middle": {
+        "action": "roll",
+        "direction": "left",
+        "winding": 0
+      }
+    },
+    {
+      "id": "F2H_right360",
+      "start": "F",
+      "end": "H",
+      "middle": {
+        "action": "roll",
+        "direction": "right",
+        "winding": 0
+      }
+    },
+    {
+      "id": "F2Q",
+      "start": "F",
+      "end": "Q",
+      "middle": {
+        "action": "none"
+      }
+    },
+    {
+      "id": "F2Q_back450",
+      "start": "F",
+      "end": "Q",
+      "middle": {
+        "action": "pitch",
+        "direction": "back",
+        "winding": 0
+      }
+    },
+    {
+      "id": "F2Q_back450_twist180_approx",
+      "start": "F",
+      "end": "Q",
+      "middle": {
+        "action": "twist",
+        "direction": "back",
+        "winding": 0,
+        "yaw": 180.0
+      }
+    },
+    {
+      "id": "F2Q_back810",
+      "start": "F",
+      "end": "Q",
+      "middle": {
+        "action": "pitch",
+        "direction": "back",
+        "winding": 1
+      }
+    },
+    {
+      "id": "F2Q_front270",
+      "start": "F",
+      "end": "Q",
+      "middle": {
+        "action": "pitch",
+        "direction": "front",
+        "winding": 0
+      }
+    },
+    {
+      "id": "F2Q_front270_twist180_approx",
+      "start": "F",
+      "end": "Q",
+      "middle": {
+        "action": "twist",
+        "direction": "front",
+        "winding": 0,
+        "yaw": 180.0
+      }
+    },
+    {
+      "id": "F2Q_front630",
+      "start": "F",
+      "end": "Q",
+      "middle": {
+        "action": "pitch",
+        "direction": "front",
+        "winding": 1
+      }
+    },
+    {
+      "id": "F2Q_jump",
+      "start": "F",
+      "end": "Q",
+      "middle": {
+        "action": "jump",
+        "yaw": 0.0
+      }
+    },
+    {
+      "id": "F2Q_jump_yaw180",
+      "start": "F",
+      "end": "Q",
+      "middle": {
+        "action": "jump",
+        "yaw": 180.0
+      }
+    },
+    {
+      "id": "F2Q_jump_yaw360",
+      "start": "F",
+      "end": "Q",
+      "middle": {
+        "action": "jump",
+        "yaw": 360.0
+      }
+    },
+    {
+      "id": "F2Q_left360",
+      "start": "F",
+      "end": "Q",
+      "middle": {
+        "action": "roll",
+        "direction": "left",
+        "winding": 0
+      }
+    },
+    {
+      "id": "F2Q_right360",
+      "start": "F",
+      "end": "Q",
+      "middle": {
+        "action": "roll",
+        "direction": "right",
+        "winding": 0
+      }
+    },
+    {
+      "id": "H2F",
+      "start": "H",
+      "end": "F",
+      "middle": {
+        "action": "none"
+      }
+    },
+    {
+      "id": "H2F_back180",
+      "start": "H",
+      "end": "F",
+      "middle": {
+        "action": "pitch",
+        "direction": "back",
+        "winding": 0
+      }
+    },
+    {
+      "id": "H2F_back360_twist180_approx",
+      "start": "H",
+      "end": "F",
+      "middle": {
+        "action": "twist",
+        "direction": "back",
+        "winding": 0,
+        "yaw": 180.0
+      }
+    },
+    {
+      "id": "H2F_back540",
+      "start": "H",
+      "end": "F",
+      "middle": {
+        "action": "pitch",
+        "direction": "back",
+        "winding": 1
+      }
+    },
+    {
+      "id": "H2F_front180",
+      "start": "H",
+      "end": "F",
+      "middle": {
+        "action": "pitch",
+        "direction": "front",
+        "winding": 0
+      }
+    },
+    {
+      "id": "H2F_front360_twist180_approx",
+      "start": "H",
+      "end": "F",
+      "middle": {
+        "action": "twist",
+        "direction": "front",
+        "winding": 0,
+        "yaw": 180.0
+      }
+    },
+    {
+      "id": "H2F_front540",
+      "start": "H",
+      "end": "F",
+      "middle": {
+        "action": "pitch",
+        "direction": "front",
+        "winding": 1
+      }
+    },
+    {
+      "id": "H2F_jump",
+      "start": "H",
+      "end": "F",
+      "middle": {
+        "action": "jump",
+        "yaw": 0.0
+      }
+    },
+    {
+      "id": "H2F_jump_yaw180",
+      "start": "H",
+      "end": "F",
+      "middle": {
+        "action": "jump",
+        "yaw": 180.0
+      }
+    },
+    {
+      "id": "H2F_jump_yaw360",
+      "start": "H",
+      "end": "F",
+      "middle": {
+        "action": "jump",
+        "yaw": 360.0
+      }
+    },
+    {
+      "id": "H2F_left360",
+      "start": "H",
+      "end": "F",
+      "middle": {
+        "action": "roll",
+        "direction": "left",
+        "winding": 0
+      }
+    },
+    {
+      "id": "H2F_right360",
+      "start": "H",
+      "end": "F",
+      "middle": {
+        "action": "roll",
+        "direction": "right",
+        "winding": 0
+      }
+    },
+    {
+      "id": "H2H_back180_twist180_approx",
+      "start": "H",
+      "end": "H",
+      "middle": {
+        "action": "twist",
+        "direction": "back",
+        "winding": 0,
+        "yaw": 180.0
+      }
+    },
+    {
+      "id": "H2H_back360",
+      "start": "H",
+      "end": "H",
+      "middle": {
+        "action": "pitch",
+        "direction": "back",
+        "winding": 0
+      }
+    },
+    {
+      "id": "H2H_back720",
+      "start": "H",
+      "end": "H",
+      "middle": {
+        "action": "pitch",
+        "direction": "back",
+        "winding": 1
+      }
+    },
+    {
+      "id": "H2H_front180_twist180_approx",
+      "start": "H",
+      "end": "H",
+      "middle": {
+        "action": "twist",
+        "direction": "front",
+        "winding": 0,
+        "yaw": 180.0
+      }
+    },
+    {
+      "id": "H2H_front360",
+      "start": "H",
+      "end": "H",
+      "middle": {
+        "action": "pitch",
+        "direction": "front",
+        "winding": 0
+      }
+    },
+    {
+      "id": "H2H_front720",
+      "start": "H",
+      "end": "H",
+      "middle": {
+        "action": "pitch",
+        "direction": "front",
+        "winding": 1
+      }
+    },
+    {
+      "id": "H2H_jump",
+      "start": "H",
+      "end": "H",
+      "middle": {
+        "action": "jump",
+        "yaw": 0.0
+      }
+    },
+    {
+      "id": "H2H_jump_yaw180",
+      "start": "H",
+      "end": "H",
+      "middle": {
+        "action": "jump",
+        "yaw": 180.0
+      }
+    },
+    {
+      "id": "H2H_jump_yaw360",
+      "start": "H",
+      "end": "H",
+      "middle": {
+        "action": "jump",
+        "yaw": 360.0
+      }
+    },
+    {
+      "id": "H2H_left360",
+      "start": "H",
+      "end": "H",
+      "middle": {
+        "action": "roll",
+        "direction": "left",
+        "winding": 0
+      }
+    },
+    {
+      "id": "H2H_right360",
+      "start": "H",
+      "end": "H",
+      "middle": {
+        "action": "roll",
+        "direction": "right",
+        "winding": 0
+      }
+    },
+    {
+      "id": "H2Q",
+      "start": "H",
+      "end": "Q",
+      "middle": {
+        "action": "none"
+      }
+    },
+    {
+      "id": "H2Q_back270",
+      "start": "H",
+      "end": "Q",
+      "middle": {
+        "action": "pitch",
+        "direction": "back",
+        "winding": 0
+      }
+    },
+    {
+      "id": "H2Q_back270_twist180_approx",
+      "start": "H",
+      "end": "Q",
+      "middle": {
+        "action": "twist",
+        "direction": "back",
+        "winding": 0,
+        "yaw": 180.0
+      }
+    },
+    {
+      "id": "H2Q_back630",
+      "start": "H",
+      "end": "Q",
+      "middle": {
+        "action": "pitch",
+        "direction": "back",
+        "winding": 1
+      }
+    },
+    {
+      "id": "H2Q_front450",
+      "start": "H",
+      "end": "Q",
+      "middle": {
+        "action": "pitch",
+        "direction": "front",
+        "winding": 0
+      }
+    },
+    {
+      "id": "H2Q_front450_twist180_approx",
+      "start": "H",
+      "end": "Q",
+      "middle": {
+        "action": "twist",
+        "direction": "front",
+        "winding": 0,
+        "yaw": 180.0
+      }
+    },
+    {
+      "id": "H2Q_jump",
+      "start": "H",
+      "end": "Q",
+      "middle": {
+        "action": "jump",
+        "yaw": 0.0
+      }
+    },
+    {
+      "id": "H2Q_jump_yaw180",
+      "start": "H",
+      "end": "Q",
+      "middle": {
+        "action": "jump",
+        "yaw": 180.0
+      }
+    },
+    {
+      "id": "H2Q_jump_yaw360",
+      "start": "H",
+      "end": "Q",
+      "middle": {
+        "action": "jump",
+        "yaw": 360.0
+      }
+    },
+    {
+      "id": "H2Q_left360",
+      "start": "H",
+      "end": "Q",
+      "middle": {
+        "action": "roll",
+        "direction": "left",
+        "winding": 0
+      }
+    },
+    {
+      "id": "H2Q_right360",
+      "start": "H",
+      "end": "Q",
+      "middle": {
+        "action": "roll",
+        "direction": "right",
+        "winding": 0
+      }
+    },
+    {
+      "id": "Q2F",
+      "start": "Q",
+      "end": "F",
+      "middle": {
+        "action": "none"
+      }
+    },
+    {
+      "id": "Q2F_back270",
+      "start": "Q",
+      "end": "F",
+      "middle": {
+        "action": "pitch",
+        "direction": "back",
+        "winding": 0
+      }
+    },
+    {
+      "id": "Q2F_back450_twist180_approx",
+      "start": "Q",
+      "end": "F",
+      "middle": {
+        "action": "twist",
+        "direction": "back",
+        "winding": 0,
+        "yaw": 180.0
+      }
+    },
+    {
+      "id": "Q2F_back630",
+      "start": "Q",
+      "end": "F",
+      "middle": {
+        "action": "pitch",
+        "direction": "back",
+        "winding": 1
+      }
+    },
+    {
+      "id": "Q2F_front270_twist180_approx",
+      "start": "Q",
+      "end": "F",
+      "middle": {
+        "action": "twist",
+        "direction": "front",
+        "winding": 0,
+        "yaw": 180.0
+      }
+    },
+    {
+      "id": "Q2F_front450",
+      "start": "Q",
+      "end": "F",
+      "middle": {
+        "action": "pitch",
+        "direction": "front",
+        "winding": 0
+      }
+    },
+    {
+      "id": "Q2F_front810",
+      "start": "Q",
+      "end": "F",
+      "middle": {
+        "action": "pitch",
+        "direction": "front",
+        "winding": 1
+      }
+    },
+    {
+      "id": "Q2F_jump",
+      "start": "Q",
+      "end": "F",
+      "middle": {
+        "action": "jump",
+        "yaw": 0.0
+      }
+    },
+    {
+      "id": "Q2F_jump_yaw180",
+      "start": "Q",
+      "end": "F",
+      "middle": {
+        "action": "jump",
+        "yaw": 180.0
+      }
+    },
+    {
+      "id": "Q2F_jump_yaw360",
+      "start": "Q",
+      "end": "F",
+      "middle": {
+        "action": "jump",
+        "yaw": 360.0
+      }
+    },
+    {
+      "id": "Q2F_left360",
+      "start": "Q",
+      "end": "F",
+      "middle": {
+        "action": "roll",
+        "direction": "left",
+        "winding": 0
+      }
+    },
+    {
+      "id": "Q2F_right360",
+      "start": "Q",
+      "end": "F",
+      "middle": {
+        "action": "roll",
+        "direction": "right",
+        "winding": 0
+      }
+    },
+    {
+      "id": "Q2H",
+      "start": "Q",
+      "end": "H",
+      "middle": {
+        "action": "none"
+      }
+    },
+    {
+      "id": "Q2H_back270_twist180_approx",
+      "start": "Q",
+      "end": "H",
+      "middle": {
+        "action": "twist",
+        "direction": "back",
+        "winding": 0,
+        "yaw": 180.0
+      }
+    },
+    {
+      "id": "Q2H_back450",
+      "start": "Q",
+      "end": "H",
+      "middle": {
+        "action": "pitch",
+        "direction": "back",
+        "winding": 0
+      }
+    },
+    {
+      "id": "Q2H_back810",
+      "start": "Q",
+      "end": "H",
+      "middle": {
+        "action": "pitch",
+        "direction": "back",
+        "winding": 1
+      }
+    },
+    {
+      "id": "Q2H_front270",
+      "start": "Q",
+      "end": "H",
+      "middle": {
+        "action": "pitch",
+        "direction": "front",
+        "winding": 0
+      }
+    },
+    {
+      "id": "Q2H_front450_twist180_approx",
+      "start": "Q",
+      "end": "H",
+      "middle": {
+        "action": "twist",
+        "direction": "front",
+        "winding": 0,
+        "yaw": 180.0
+      }
+    },
+    {
+      "id": "Q2H_front630",
+      "start": "Q",
+      "end": "H",
+      "middle": {
+        "action": "pitch",
+        "direction": "front",
+        "winding": 1
+      }
+    },
+    {
+      "id": "Q2H_jump",
+      "start": "Q",
+      "end": "H",
+      "middle": {
+        "action": "jump",
+        "yaw": 0.0
+      }
+    },
+    {
+      "id": "Q2H_jump_yaw180",
+      "start": "Q",
+      "end": "H",
+      "middle": {
+        "action": "jump",
+        "yaw": 180.0
+      }
+    },
+    {
+      "id": "Q2H_jump_yaw360",
+      "start": "Q",
+      "end": "H",
+      "middle": {
+        "action": "jump",
+        "yaw": 360.0
+      }
+    },
+    {
+      "id": "Q2H_left360",
+      "start": "Q",
+      "end": "H",
+      "middle": {
+        "action": "roll",
+        "direction": "left",
+        "winding": 0
+      }
+    },
+    {
+      "id": "Q2H_right360",
+      "start": "Q",
+      "end": "H",
+      "middle": {
+        "action": "roll",
+        "direction": "right",
+        "winding": 0
+      }
+    },
+    {
+      "id": "Q2Q_back360",
+      "start": "Q",
+      "end": "Q",
+      "middle": {
+        "action": "pitch",
+        "direction": "back",
+        "winding": 0
+      }
+    },
+    {
+      "id": "Q2Q_back360_twist180_approx",
+      "start": "Q",
+      "end": "Q",
+      "middle": {
+        "action": "twist",
+        "direction": "back",
+        "winding": 0,
+        "yaw": 180.0
+      }
+    },
+    {
+      "id": "Q2Q_back720",
+      "start": "Q",
+      "end": "Q",
+      "middle": {
+        "action": "pitch",
+        "direction": "back",
+        "winding": 1
+      }
+    },
+    {
+      "id": "Q2Q_front360",
+      "start": "Q",
+      "end": "Q",
+      "middle": {
+        "action": "pitch",
+        "direction": "front",
+        "winding": 0
+      }
+    },
+    {
+      "id": "Q2Q_front360_twist180_approx",
+      "start": "Q",
+      "end": "Q",
+      "middle": {
+        "action": "twist",
+        "direction": "front",
+        "winding": 0,
+        "yaw": 180.0
+      }
+    },
+    {
+      "id": "Q2Q_front720",
+      "start": "Q",
+      "end": "Q",
+      "middle": {
+        "action": "pitch",
+        "direction": "front",
+        "winding": 1
+      }
+    },
+    {
+      "id": "Q2Q_jump",
+      "start": "Q",
+      "end": "Q",
+      "middle": {
+        "action": "jump",
+        "yaw": 0.0
+      }
+    },
+    {
+      "id": "Q2Q_jump_yaw180",
+      "start": "Q",
+      "end": "Q",
+      "middle": {
+        "action": "jump",
+        "yaw": 180.0
+      }
+    },
+    {
+      "id": "Q2Q_jump_yaw360",
+      "start": "Q",
+      "end": "Q",
+      "middle": {
+        "action": "jump",
+        "yaw": 360.0
+      }
+    },
+    {
+      "id": "Q2Q_left360",
+      "start": "Q",
+      "end": "Q",
+      "middle": {
+        "action": "roll",
+        "direction": "left",
+        "winding": 0
+      }
+    },
+    {
+      "id": "Q2Q_right360",
+      "start": "Q",
+      "end": "Q",
+      "middle": {
+        "action": "roll",
+        "direction": "right",
+        "winding": 0
+      }
+    }
+  ]
+}

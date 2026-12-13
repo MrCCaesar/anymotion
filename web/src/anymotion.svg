@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="AnyMotion">
+  <defs>
+    <linearGradient id="amBg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#071124"/>
+      <stop offset="52%" stop-color="#0D3B82"/>
+      <stop offset="100%" stop-color="#00A6FB"/>
+    </linearGradient>
+    <linearGradient id="amArc1" x1="10" y1="48" x2="54" y2="16" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5CE1E6" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <linearGradient id="amArc2" x1="16" y1="16" x2="50" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7CC4FF" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#amBg)"/>
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="14.25" fill="none" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1.5"/>
+  <!-- Three orbital motion arcs representing AnyTO, AnyFlip, AnyTask -->
+  <ellipse cx="32" cy="32" rx="22" ry="12" transform="rotate(-28 32 32)" fill="none" stroke="url(#amArc1)" stroke-width="2.6" stroke-linecap="round"/>
+  <ellipse cx="32" cy="32" rx="22" ry="12" transform="rotate(32 32 32)" fill="none" stroke="url(#amArc2)" stroke-width="2.1" stroke-linecap="round" stroke-dasharray="38 14"/>
+  <!-- Crisp geometric A-M apex mark -->
+  <path d="M 19.5 43.5 L 26.5 21.5 L 32.0 34.5 L 37.5 21.5 L 44.5 43.5" fill="none" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="14" r="2.6" fill="#64D2FF"/>
+</svg>

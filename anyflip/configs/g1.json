@@ -1,0 +1,532 @@
+{
+  "extends": "assets/g1/robot.json",
+  "mimic": {
+    "iterations": 20000
+  },
+  "targets": [
+    {
+      "id": "stand2all4",
+      "start": "stand",
+      "end": "all4",
+      "middle": {
+        "action": "none"
+      }
+    },
+    {
+      "id": "all42stand",
+      "start": "all4",
+      "end": "stand",
+      "middle": {
+        "action": "none"
+      }
+    },
+    {
+      "id": "all42handstand",
+      "start": "all4",
+      "end": "handstand",
+      "middle": {
+        "action": "none"
+      }
+    },
+    {
+      "id": "handstand2all4",
+      "start": "handstand",
+      "end": "all4",
+      "middle": {
+        "action": "none"
+      }
+    },
+    {
+      "id": "stand2handstand",
+      "start": "stand",
+      "end": "handstand",
+      "middle": {
+        "action": "none"
+      }
+    },
+    {
+      "id": "handstand2stand",
+      "start": "handstand",
+      "end": "stand",
+      "middle": {
+        "action": "none"
+      }
+    },
+    {
+      "id": "stand_jump",
+      "start": "stand",
+      "end": "stand",
+      "middle": {
+        "action": "jump",
+        "yaw": 0.0
+      }
+    },
+    {
+      "id": "stand_jump_yaw180",
+      "start": "stand",
+      "end": "stand",
+      "middle": {
+        "action": "jump",
+        "yaw": 180.0
+      }
+    },
+    {
+      "id": "stand_jump_yaw360",
+      "start": "stand",
+      "end": "stand",
+      "middle": {
+        "action": "jump",
+        "yaw": 360.0
+      }
+    },
+    {
+      "id": "stand_back360",
+      "start": "stand",
+      "end": "stand",
+      "middle": {
+        "action": "pitch",
+        "direction": "back",
+        "winding": 0
+      }
+    },
+    {
+      "id": "stand_front360",
+      "start": "stand",
+      "end": "stand",
+      "middle": {
+        "action": "pitch",
+        "direction": "front",
+        "winding": 0
+      }
+    },
+    {
+      "id": "stand_back360_twist180",
+      "start": "stand",
+      "end": "stand",
+      "middle": {
+        "action": "twist",
+        "direction": "back",
+        "winding": 0,
+        "yaw": 180.0
+      }
+    },
+    {
+      "id": "stand_front360_twist180",
+      "start": "stand",
+      "end": "stand",
+      "middle": {
+        "action": "twist",
+        "direction": "front",
+        "winding": 0,
+        "yaw": 180.0
+      }
+    },
+    {
+      "id": "stand_left360",
+      "start": "stand",
+      "end": "stand",
+      "middle": {
+        "action": "roll",
+        "direction": "left",
+        "winding": 0
+      }
+    },
+    {
+      "id": "stand_right360",
+      "start": "stand",
+      "end": "stand",
+      "middle": {
+        "action": "roll",
+        "direction": "right",
+        "winding": 0
+      }
+    },
+    {
+      "id": "all4_jump",
+      "start": "all4",
+      "end": "all4",
+      "middle": {
+        "action": "jump",
+        "yaw": 0.0
+      }
+    },
+    {
+      "id": "all4_jump_yaw180",
+      "start": "all4",
+      "end": "all4",
+      "middle": {
+        "action": "jump",
+        "yaw": 180.0
+      }
+    },
+    {
+      "id": "all4_jump_yaw360",
+      "start": "all4",
+      "end": "all4",
+      "middle": {
+        "action": "jump",
+        "yaw": 360.0
+      }
+    },
+    {
+      "id": "all4_back360",
+      "start": "all4",
+      "end": "all4",
+      "middle": {
+        "action": "pitch",
+        "direction": "back",
+        "winding": 0
+      }
+    },
+    {
+      "id": "all4_front360",
+      "start": "all4",
+      "end": "all4",
+      "middle": {
+        "action": "pitch",
+        "direction": "front",
+        "winding": 0
+      }
+    },
+    {
+      "id": "all4_back360_twist180",
+      "start": "all4",
+      "end": "all4",
+      "middle": {
+        "action": "twist",
+        "direction": "back",
+        "winding": 0,
+        "yaw": 180.0
+      }
+    },
+    {
+      "id": "all4_front360_twist180",
+      "start": "all4",
+      "end": "all4",
+      "middle": {
+        "action": "twist",
+        "direction": "front",
+        "winding": 0,
+        "yaw": 180.0
+      }
+    },
+    {
+      "id": "all4_left360",
+      "start": "all4",
+      "end": "all4",
+      "middle": {
+        "action": "roll",
+        "direction": "left",
+        "winding": 0
+      }
+    },
+    {
+      "id": "all4_right360",
+      "start": "all4",
+      "end": "all4",
+      "middle": {
+        "action": "roll",
+        "direction": "right",
+        "winding": 0
+      }
+    },
+    {
+      "id": "stand2all4_jump",
+      "start": "stand",
+      "end": "all4",
+      "middle": {
+        "action": "jump",
+        "yaw": 0.0
+      }
+    },
+    {
+      "id": "stand2all4_jump_yaw180",
+      "start": "stand",
+      "end": "all4",
+      "middle": {
+        "action": "jump",
+        "yaw": 180.0
+      }
+    },
+    {
+      "id": "all42stand_jump",
+      "start": "all4",
+      "end": "stand",
+      "middle": {
+        "action": "jump",
+        "yaw": 0.0
+      }
+    },
+    {
+      "id": "all42stand_jump_yaw180",
+      "start": "all4",
+      "end": "stand",
+      "middle": {
+        "action": "jump",
+        "yaw": 180.0
+      }
+    },
+    {
+      "id": "stand2all4_back270",
+      "start": "stand",
+      "end": "all4",
+      "middle": {
+        "action": "pitch",
+        "direction": "back",
+        "winding": 0
+      }
+    },
+    {
+      "id": "all42stand_front270",
+      "start": "all4",
+      "end": "stand",
+      "middle": {
+        "action": "pitch",
+        "direction": "front",
+        "winding": 0
+      }
+    },
+    {
+      "id": "stand2all4_back270_twist180",
+      "start": "stand",
+      "end": "all4",
+      "middle": {
+        "action": "twist",
+        "direction": "back",
+        "winding": 0,
+        "yaw": 180.0
+      }
+    },
+    {
+      "id": "all42stand_front270_twist180",
+      "start": "all4",
+      "end": "stand",
+      "middle": {
+        "action": "twist",
+        "direction": "front",
+        "winding": 0,
+        "yaw": 180.0
+      }
+    },
+    {
+      "id": "all42handstand_jump",
+      "start": "all4",
+      "end": "handstand",
+      "middle": {
+        "action": "jump",
+        "yaw": 0.0
+      }
+    },
+    {
+      "id": "handstand2all4_jump",
+      "start": "handstand",
+      "end": "all4",
+      "middle": {
+        "action": "jump",
+        "yaw": 0.0
+      }
+    },
+    {
+      "id": "all42handstand_back270",
+      "start": "all4",
+      "end": "handstand",
+      "middle": {
+        "action": "pitch",
+        "direction": "back",
+        "winding": 0
+      }
+    },
+    {
+      "id": "handstand2all4_front270",
+      "start": "handstand",
+      "end": "all4",
+      "middle": {
+        "action": "pitch",
+        "direction": "front",
+        "winding": 0
+      }
+    },
+    {
+      "id": "stand2handstand_front180",
+      "start": "stand",
+      "end": "handstand",
+      "middle": {
+        "action": "pitch",
+        "direction": "front",
+        "winding": 0
+      }
+    },
+    {
+      "id": "stand2handstand_back180",
+      "start": "stand",
+      "end": "handstand",
+      "middle": {
+        "action": "pitch",
+        "direction": "back",
+        "winding": 0
+      }
+    },
+    {
+      "id": "handstand2stand_front180",
+      "start": "handstand",
+      "end": "stand",
+      "middle": {
+        "action": "pitch",
+        "direction": "front",
+        "winding": 0
+      }
+    },
+    {
+      "id": "handstand2stand_back180",
+      "start": "handstand",
+      "end": "stand",
+      "middle": {
+        "action": "pitch",
+        "direction": "back",
+        "winding": 0
+      }
+    },
+    {
+      "id": "stand2handstand_front180_twist180",
+      "start": "stand",
+      "end": "handstand",
+      "middle": {
+        "action": "twist",
+        "direction": "front",
+        "winding": 0,
+        "yaw": 180.0
+      }
+    },
+    {
+      "id": "handstand2stand_front180_twist180",
+      "start": "handstand",
+      "end": "stand",
+      "middle": {
+        "action": "twist",
+        "direction": "front",
+        "winding": 0,
+        "yaw": 180.0
+      }
+    },
+    {
+      "id": "handstand_jump",
+      "start": "handstand",
+      "end": "handstand",
+      "middle": {
+        "action": "jump",
+        "yaw": 0.0
+      }
+    },
+    {
+      "id": "handstand_jump_yaw180",
+      "start": "handstand",
+      "end": "handstand",
+      "middle": {
+        "action": "jump",
+        "yaw": 180.0
+      }
+    }
+  ],
+  "limit_overrides": {
+    "left_hip_pitch_joint": {
+      "upper": 0.55,
+      "lower": -2.5
+    },
+    "left_hip_roll_joint": {
+      "lower": -0.2,
+      "upper": 0.12
+    },
+    "left_hip_yaw_joint": {
+      "lower": -0.25,
+      "upper": 0.25
+    },
+    "left_knee_joint": {
+      "lower": 0.1,
+      "upper": 2.55
+    },
+    "right_hip_pitch_joint": {
+      "upper": 0.55,
+      "lower": -2.5
+    },
+    "right_hip_roll_joint": {
+      "lower": -0.12,
+      "upper": 0.2
+    },
+    "right_hip_yaw_joint": {
+      "lower": -0.25,
+      "upper": 0.25
+    },
+    "right_knee_joint": {
+      "lower": 0.1,
+      "upper": 2.55
+    },
+    "waist_yaw_joint": {
+      "lower": -0.35,
+      "upper": 0.35
+    },
+    "waist_roll_joint": {
+      "lower": -0.3,
+      "upper": 0.3
+    },
+    "left_shoulder_pitch_joint": {
+      "upper": 0.65,
+      "lower": -3.08
+    },
+    "left_shoulder_roll_joint": {
+      "lower": -0.3,
+      "upper": 1.2
+    },
+    "left_shoulder_yaw_joint": {
+      "lower": -0.55,
+      "upper": 1.5
+    },
+    "left_elbow_joint": {
+      "lower": 0.0,
+      "upper": 1.62
+    },
+    "left_wrist_roll_joint": {
+      "lower": -0.2,
+      "upper": 0.2
+    },
+    "left_wrist_pitch_joint": {
+      "lower": -0.2,
+      "upper": 0.2
+    },
+    "left_wrist_yaw_joint": {
+      "lower": -0.2,
+      "upper": 0.2
+    },
+    "right_shoulder_pitch_joint": {
+      "upper": 0.65,
+      "lower": -3.08
+    },
+    "right_shoulder_roll_joint": {
+      "lower": -1.2,
+      "upper": 0.3
+    },
+    "right_shoulder_yaw_joint": {
+      "lower": -1.5,
+      "upper": 0.55
+    },
+    "right_elbow_joint": {
+      "lower": 0.0,
+      "upper": 1.62
+    },
+    "right_wrist_roll_joint": {
+      "lower": -0.2,
+      "upper": 0.2
+    },
+    "right_wrist_pitch_joint": {
+      "lower": -0.2,
+      "upper": 0.2
+    },
+    "right_wrist_yaw_joint": {
+      "lower": -0.2,
+      "upper": 0.2
+    },
+    "waist_pitch_joint": {
+      "lower": -0.5,
+      "upper": 0.5
+    }
+  }
+}

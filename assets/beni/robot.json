@@ -1,0 +1,141 @@
+{
+ "name": "beni",
+ "mjcf": "assets/beni/mjcf/beni.xml",
+ "base_link": "base_link",
+ "joints": [
+  "L1",
+  "L2",
+  "LW",
+  "R1",
+  "R2",
+  "RW"
+ ],
+ "continuous": [
+  "LW",
+  "RW"
+ ],
+ "limit_overrides": {
+  "L1": {
+   "lower": -0.35,
+   "upper": 1.55
+  },
+  "R1": {
+   "lower": -0.35,
+   "upper": 1.55
+  }
+ },
+ "pd": {
+  "L1": {
+   "kp": 0.5,
+   "kd": 0.02
+  },
+  "L2": {
+   "kp": 0.5,
+   "kd": 0.02
+  },
+  "LW": {
+   "kp": 0,
+   "kd": 0.004
+  },
+  "R1": {
+   "kp": 0.5,
+   "kd": 0.02
+  },
+  "R2": {
+   "kp": 0.5,
+   "kd": 0.02
+  },
+  "RW": {
+   "kp": 0,
+   "kd": 0.004
+  }
+ },
+ "friction": 0.6,
+ "end_effectors": [
+  {
+   "name": "L",
+   "kind": "wheel",
+   "frame": "LW_Link",
+   "radius": 0.038
+  },
+  {
+   "name": "R",
+   "kind": "wheel",
+   "frame": "RW_Link",
+   "radius": 0.038
+  }
+ ],
+ "stances": {
+  "stand": {
+   "contact": [
+    "L",
+    "R"
+   ],
+   "pitch": 0.0,
+   "joints": {
+    "L1": 0.2697,
+    "L2": 0.5,
+    "LW": 0.0,
+    "R1": 0.2697,
+    "R2": 0.5,
+    "RW": 0.0
+   }
+  }
+ },
+ "collision": {
+  "groups": {
+   "body": [
+    "base_link",
+    "head"
+   ],
+   "L_thigh": [
+    "L1_Link"
+   ],
+   "L_calf": [
+    "L2_Link"
+   ],
+   "L_wheel": [
+    "LW_Link"
+   ],
+   "R_thigh": [
+    "R1_Link"
+   ],
+   "R_calf": [
+    "R2_Link"
+   ],
+   "R_wheel": [
+    "RW_Link"
+   ]
+  },
+  "group_pairs": [
+   [
+    "L_wheel",
+    "body"
+   ],
+   [
+    "R_wheel",
+    "body"
+   ],
+   [
+    "L_wheel",
+    "L_thigh"
+   ],
+   [
+    "R_wheel",
+    "R_thigh"
+   ]
+  ],
+  "ground_margin": 0.005,
+  "self_margin": 0.003
+ },
+ "armature": {
+  "L1|R1": 0.00016253425,
+  "L2|R2": 0.00053748,
+  "LW|RW": 0.0
+ },
+ "velocity_limits": {
+  "[LR]1": 209.0,
+  "[LR]2": 149.0,
+  "[LR]W": 400.0
+ }
+}

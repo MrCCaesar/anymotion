@@ -1,0 +1,301 @@
+{
+ "name": "l2w",
+ "mjcf": "assets/l2w/mjcf/l2w.xml",
+ "base_link": "BASE_LINK",
+ "joints": [
+  "FAR_ABAD_JOINT",
+  "FAR_HIP_JOINT",
+  "FAR_KNEE_JOINT",
+  "FAR_FOOT_JOINT",
+  "FBL_ABAD_JOINT",
+  "FBL_HIP_JOINT",
+  "FBL_KNEE_JOINT",
+  "FBL_FOOT_JOINT",
+  "RAR_ABAD_JOINT",
+  "RAR_HIP_JOINT",
+  "RAR_KNEE_JOINT",
+  "RAR_FOOT_JOINT",
+  "RBL_ABAD_JOINT",
+  "RBL_HIP_JOINT",
+  "RBL_KNEE_JOINT",
+  "RBL_FOOT_JOINT"
+ ],
+ "continuous": [
+  "FAR_FOOT_JOINT",
+  "FBL_FOOT_JOINT",
+  "RAR_FOOT_JOINT",
+  "RBL_FOOT_JOINT"
+ ],
+ "pd": {
+  "FAR_ABAD_JOINT": {
+   "kp": 68.86989093734714,
+   "kd": 7.028380617010489
+  },
+  "FAR_HIP_JOINT": {
+   "kp": 41.01279025286561,
+   "kd": 4.952008004125585
+  },
+  "FAR_KNEE_JOINT": {
+   "kp": 48.16458562874878,
+   "kd": 3.632755820298223
+  },
+  "FAR_FOOT_JOINT": {
+   "kp": 0,
+   "kd": 0.5
+  },
+  "FBL_ABAD_JOINT": {
+   "kp": 68.86989093734714,
+   "kd": 7.023175197016294
+  },
+  "FBL_HIP_JOINT": {
+   "kp": 41.01279025286561,
+   "kd": 4.947586238211895
+  },
+  "FBL_KNEE_JOINT": {
+   "kp": 48.16458562874878,
+   "kd": 3.6319035892660976
+  },
+  "FBL_FOOT_JOINT": {
+   "kp": 0,
+   "kd": 0.5
+  },
+  "RAR_ABAD_JOINT": {
+   "kp": 68.86989093734714,
+   "kd": 7.0264540351655755
+  },
+  "RAR_HIP_JOINT": {
+   "kp": 41.01279025286561,
+   "kd": 4.950941614024409
+  },
+  "RAR_KNEE_JOINT": {
+   "kp": 48.16458562874878,
+   "kd": 3.632755820298223
+  },
+  "RAR_FOOT_JOINT": {
+   "kp": 0,
+   "kd": 0.5
+  },
+  "RBL_ABAD_JOINT": {
+   "kp": 68.86989093734714,
+   "kd": 7.021247186840151
+  },
+  "RBL_HIP_JOINT": {
+   "kp": 41.01279025286561,
+   "kd": 4.946518894849033
+  },
+  "RBL_KNEE_JOINT": {
+   "kp": 48.16458562874878,
+   "kd": 3.631903589266097
+  },
+  "RBL_FOOT_JOINT": {
+   "kp": 0,
+   "kd": 0.5
+  }
+ },
+ "friction": 0.6,
+ "end_effectors": [
+  {
+   "name": "FBL",
+   "kind": "wheel",
+   "frame": "FBL_FOOT_LINK",
+   "radius": 0.0799
+  },
+  {
+   "name": "FAR",
+   "kind": "wheel",
+   "frame": "FAR_FOOT_LINK",
+   "radius": 0.0799
+  },
+  {
+   "name": "RBL",
+   "kind": "wheel",
+   "frame": "RBL_FOOT_LINK",
+   "radius": 0.0799
+  },
+  {
+   "name": "RAR",
+   "kind": "wheel",
+   "frame": "RAR_FOOT_LINK",
+   "radius": 0.0799
+  }
+ ],
+ "stances": {
+  "Q": {
+   "contact": [
+    "FBL",
+    "FAR",
+    "RBL",
+    "RAR"
+   ],
+   "pitch": 0.0,
+   "joints": {
+    "FAR_ABAD_JOINT": 0.0,
+    "FAR_HIP_JOINT": 0.9,
+    "FAR_KNEE_JOINT": -1.8,
+    "FAR_FOOT_JOINT": 0.0,
+    "FBL_ABAD_JOINT": 0.0,
+    "FBL_HIP_JOINT": 0.9,
+    "FBL_KNEE_JOINT": -1.8,
+    "FBL_FOOT_JOINT": 0.0,
+    "RAR_ABAD_JOINT": 0.0,
+    "RAR_HIP_JOINT": 0.9,
+    "RAR_KNEE_JOINT": -1.8,
+    "RAR_FOOT_JOINT": 0.0,
+    "RBL_ABAD_JOINT": 0.0,
+    "RBL_HIP_JOINT": 0.9,
+    "RBL_KNEE_JOINT": -1.8,
+    "RBL_FOOT_JOINT": 0.0
+   }
+  },
+  "H": {
+   "contact": [
+    "RBL",
+    "RAR"
+   ],
+   "pitch": -1.5707963267948966,
+   "joints": {
+    "FAR_ABAD_JOINT": 0.0,
+    "FAR_HIP_JOINT": 0.8004755414800336,
+    "FAR_KNEE_JOINT": -1.5013866231877122,
+    "FAR_FOOT_JOINT": 0.0,
+    "FBL_ABAD_JOINT": 0.0,
+    "FBL_HIP_JOINT": 0.8004755414800336,
+    "FBL_KNEE_JOINT": -1.5013866231877122,
+    "FBL_FOOT_JOINT": 0.0,
+    "RAR_ABAD_JOINT": 0.0,
+    "RAR_HIP_JOINT": 2.2742628996988823,
+    "RAR_KNEE_JOINT": -1.5130409724289247,
+    "RAR_FOOT_JOINT": 0.0,
+    "RBL_ABAD_JOINT": 0.0,
+    "RBL_HIP_JOINT": 2.2742628996988823,
+    "RBL_KNEE_JOINT": -1.5130409724289247,
+    "RBL_FOOT_JOINT": 0.0
+   }
+  },
+  "F": {
+   "contact": [
+    "FBL",
+    "FAR"
+   ],
+   "pitch": 1.5707963267948966,
+   "joints": {
+    "FAR_ABAD_JOINT": 0.0,
+    "FAR_HIP_JOINT": -0.302045177572519,
+    "FAR_KNEE_JOINT": -2.2479685478398572,
+    "FAR_FOOT_JOINT": 0.0,
+    "FBL_ABAD_JOINT": 0.0,
+    "FBL_HIP_JOINT": -0.302045177572519,
+    "FBL_KNEE_JOINT": -2.2479685478398572,
+    "FBL_FOOT_JOINT": 0.0,
+    "RAR_ABAD_JOINT": 0.0,
+    "RAR_HIP_JOINT": 2.0732040783926844,
+    "RAR_KNEE_JOINT": -1.56993593995078,
+    "RAR_FOOT_JOINT": 0.0,
+    "RBL_ABAD_JOINT": 0.0,
+    "RBL_HIP_JOINT": 2.0732040783926844,
+    "RBL_KNEE_JOINT": -1.56993593995078,
+    "RBL_FOOT_JOINT": 0.0
+   }
+  }
+ },
+ "collision": {
+  "groups": {
+   "FBL_wheel": [
+    "FBL_FOOT_LINK"
+   ],
+   "FBL_thigh": [
+    "FBL_HIP_LINK"
+   ],
+   "FBL_leg": [
+    "FBL_HIP_LINK",
+    "FBL_KNEE_LINK",
+    "FBL_FOOT_LINK"
+   ],
+   "FAR_wheel": [
+    "FAR_FOOT_LINK"
+   ],
+   "FAR_thigh": [
+    "FAR_HIP_LINK"
+   ],
+   "FAR_leg": [
+    "FAR_HIP_LINK",
+    "FAR_KNEE_LINK",
+    "FAR_FOOT_LINK"
+   ],
+   "RBL_wheel": [
+    "RBL_FOOT_LINK"
+   ],
+   "RBL_thigh": [
+    "RBL_HIP_LINK"
+   ],
+   "RBL_leg": [
+    "RBL_HIP_LINK",
+    "RBL_KNEE_LINK",
+    "RBL_FOOT_LINK"
+   ],
+   "RAR_wheel": [
+    "RAR_FOOT_LINK"
+   ],
+   "RAR_thigh": [
+    "RAR_HIP_LINK"
+   ],
+   "RAR_leg": [
+    "RAR_HIP_LINK",
+    "RAR_KNEE_LINK",
+    "RAR_FOOT_LINK"
+   ]
+  },
+  "group_pairs": [
+   [
+    "FBL_wheel",
+    "FBL_thigh"
+   ],
+   [
+    "FAR_wheel",
+    "FAR_thigh"
+   ],
+   [
+    "RBL_wheel",
+    "RBL_thigh"
+   ],
+   [
+    "RAR_wheel",
+    "RAR_thigh"
+   ],
+   [
+    "FBL_leg",
+    "FAR_leg"
+   ],
+   [
+    "RBL_leg",
+    "RAR_leg"
+   ],
+   [
+    "FBL_leg",
+    "RBL_leg"
+   ],
+   [
+    "FAR_leg",
+    "RAR_leg"
+   ],
+   [
+    "FBL_leg",
+    "RAR_leg"
+   ],
+   [
+    "FAR_leg",
+    "RBL_leg"
+   ]
+  ],
+  "ground_margin": 0.01,
+  "self_margin": 0.01
+ },
+ "armature": {
+  ".*_FOOT_JOINT": 0.00178298,
+  ".*_(ABAD|HIP|KNEE)_JOINT": 0.015690063
+ },
+ "velocity_limits": {
+  ".*": 23.0,
+  ".*_FOOT_JOINT": 178.0
+ }
+}

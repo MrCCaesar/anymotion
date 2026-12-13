@@ -1,0 +1,214 @@
+{
+ "name": "tron2_wf",
+ "mjcf": "assets/tron2_wf/mjcf/tron2_wf.xml",
+ "base_link": "base_Link",
+ "joints": [
+  "proximal_pitch_L_Joint",
+  "proximal_roll_L_Joint",
+  "proximal_yaw_L_Joint",
+  "knee_L_Joint",
+  "wheel_L_Joint",
+  "proximal_pitch_R_Joint",
+  "proximal_roll_R_Joint",
+  "proximal_yaw_R_Joint",
+  "knee_R_Joint",
+  "wheel_R_Joint"
+ ],
+ "continuous": [
+  "wheel_L_Joint",
+  "wheel_R_Joint"
+ ],
+ "limit_overrides": {
+  "proximal_pitch_L_Joint": {
+   "lower": -0.55,
+   "upper": 2.35
+  },
+  "proximal_pitch_R_Joint": {
+   "lower": -0.55,
+   "upper": 2.35
+  },
+  "proximal_roll_L_Joint": {
+   "lower": -0.2,
+   "upper": 0.14
+  },
+  "proximal_roll_R_Joint": {
+   "lower": -0.14,
+   "upper": 0.2
+  },
+  "proximal_yaw_L_Joint": {
+   "lower": -0.22,
+   "upper": 0.22
+  },
+  "proximal_yaw_R_Joint": {
+   "lower": -0.22,
+   "upper": 0.22
+  },
+  "knee_L_Joint": {
+   "lower": -2.45,
+   "upper": -0.05
+  },
+  "knee_R_Joint": {
+   "lower": -2.45,
+   "upper": -0.05
+  }
+ },
+ "pd": {
+  "proximal_pitch_L_Joint": {
+   "kp": 160.0,
+   "kd": 10.0
+  },
+  "proximal_roll_L_Joint": {
+   "kp": 160.0,
+   "kd": 10.0
+  },
+  "proximal_yaw_L_Joint": {
+   "kp": 53.0,
+   "kd": 3.4
+  },
+  "knee_L_Joint": {
+   "kp": 160.0,
+   "kd": 10.0
+  },
+  "wheel_L_Joint": {
+   "kp": 0.0,
+   "kd": 0.8
+  },
+  "proximal_pitch_R_Joint": {
+   "kp": 160.0,
+   "kd": 10.0
+  },
+  "proximal_roll_R_Joint": {
+   "kp": 160.0,
+   "kd": 10.0
+  },
+  "proximal_yaw_R_Joint": {
+   "kp": 53.0,
+   "kd": 3.4
+  },
+  "knee_R_Joint": {
+   "kp": 160.0,
+   "kd": 10.0
+  },
+  "wheel_R_Joint": {
+   "kp": 0.0,
+   "kd": 0.8
+  }
+ },
+ "friction": 0.6,
+ "end_effectors": [
+  {
+   "name": "L",
+   "kind": "wheel",
+   "frame": "wheel_L_Link",
+   "radius": 0.1
+  },
+  {
+   "name": "R",
+   "kind": "wheel",
+   "frame": "wheel_R_Link",
+   "radius": 0.1
+  }
+ ],
+ "stances": {
+  "stand": {
+   "contact": [
+    "L",
+    "R"
+   ],
+   "pitch": 0.0,
+   "joints": {
+    "proximal_pitch_L_Joint": 0.44527,
+    "proximal_roll_L_Joint": 0.00937,
+    "proximal_yaw_L_Joint": 0.0,
+    "knee_L_Joint": -0.75,
+    "wheel_L_Joint": 0.0,
+    "proximal_pitch_R_Joint": 0.44527,
+    "proximal_roll_R_Joint": -0.00937,
+    "proximal_yaw_R_Joint": 0.0,
+    "knee_R_Joint": -0.75,
+    "wheel_R_Joint": 0.0
+   }
+  }
+ },
+ "collision": {
+  "groups": {
+   "body": [
+    "base_Link"
+   ],
+   "L_thigh": [
+    "proximal_yaw_L_Link"
+   ],
+   "L_calf": [
+    "knee_L_Link"
+   ],
+   "L_wheel": [
+    "wheel_L_Link"
+   ],
+   "L_leg": [
+    "proximal_roll_L_Link",
+    "proximal_yaw_L_Link",
+    "knee_L_Link",
+    "wheel_L_Link"
+   ],
+   "R_thigh": [
+    "proximal_yaw_R_Link"
+   ],
+   "R_calf": [
+    "knee_R_Link"
+   ],
+   "R_wheel": [
+    "wheel_R_Link"
+   ],
+   "R_leg": [
+    "proximal_roll_R_Link",
+    "proximal_yaw_R_Link",
+    "knee_R_Link",
+    "wheel_R_Link"
+   ]
+  },
+  "group_pairs": [
+   [
+    "L_wheel",
+    "body"
+   ],
+   [
+    "R_wheel",
+    "body"
+   ],
+   [
+    "L_wheel",
+    "L_thigh"
+   ],
+   [
+    "R_wheel",
+    "R_thigh"
+   ],
+   [
+    "L_calf",
+    "body"
+   ],
+   [
+    "R_calf",
+    "body"
+   ],
+   [
+    "L_leg",
+    "R_leg"
+   ]
+  ],
+  "ground_margin": 0.02,
+  "self_margin": 0.01
+ },
+ "armature": {
+  "proximal_pitch_.*": 0.0754,
+  "proximal_roll_.*": 0.0754,
+  "proximal_yaw_.*": 0.0178,
+  "knee_.*": 0.0754,
+  "wheel_.*": 0.0110718
+ },
+ "velocity_limits": {
+  "(proximal_pitch|proximal_roll|knee)_[LR]_Joint": 17.0693,
+  "proximal_yaw_[LR]_Joint": 16.3363,
+  "wheel_[LR]_Joint": 41.89
+ }
+}

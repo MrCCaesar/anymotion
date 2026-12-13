@@ -1,0 +1,264 @@
+{
+ "name": "as2",
+ "mjcf": "assets/as2/mjcf/as2.xml",
+ "base_link": "base_link",
+ "joints": [
+  "FL_hip_joint",
+  "FL_thigh_joint",
+  "FL_calf_joint",
+  "FR_hip_joint",
+  "FR_thigh_joint",
+  "FR_calf_joint",
+  "RL_hip_joint",
+  "RL_thigh_joint",
+  "RL_calf_joint",
+  "RR_hip_joint",
+  "RR_thigh_joint",
+  "RR_calf_joint"
+ ],
+ "continuous": [],
+ "pd": {
+  "FL_hip_joint": {
+   "kp": 40.0,
+   "kd": 2.0
+  },
+  "FL_thigh_joint": {
+   "kp": 40.0,
+   "kd": 2.0
+  },
+  "FL_calf_joint": {
+   "kp": 60.0,
+   "kd": 3.0
+  },
+  "FR_hip_joint": {
+   "kp": 40.0,
+   "kd": 2.0
+  },
+  "FR_thigh_joint": {
+   "kp": 40.0,
+   "kd": 2.0
+  },
+  "FR_calf_joint": {
+   "kp": 60.0,
+   "kd": 3.0
+  },
+  "RL_hip_joint": {
+   "kp": 40.0,
+   "kd": 2.0
+  },
+  "RL_thigh_joint": {
+   "kp": 40.0,
+   "kd": 2.0
+  },
+  "RL_calf_joint": {
+   "kp": 60.0,
+   "kd": 3.0
+  },
+  "RR_hip_joint": {
+   "kp": 40.0,
+   "kd": 2.0
+  },
+  "RR_thigh_joint": {
+   "kp": 40.0,
+   "kd": 2.0
+  },
+  "RR_calf_joint": {
+   "kp": 60.0,
+   "kd": 3.0
+  }
+ },
+ "friction": 0.6,
+ "end_effectors": [
+  {
+   "name": "FL",
+   "kind": "wheel",
+   "frame": "FL_foot",
+   "radius": 0.028
+  },
+  {
+   "name": "FR",
+   "kind": "wheel",
+   "frame": "FR_foot",
+   "radius": 0.028
+  },
+  {
+   "name": "RL",
+   "kind": "wheel",
+   "frame": "RL_foot",
+   "radius": 0.028
+  },
+  {
+   "name": "RR",
+   "kind": "wheel",
+   "frame": "RR_foot",
+   "radius": 0.028
+  }
+ ],
+ "stances": {
+  "Q": {
+   "contact": [
+    "FL",
+    "FR",
+    "RL",
+    "RR"
+   ],
+   "pitch": 0.0,
+   "joints": {
+    "FL_hip_joint": 0.0,
+    "FL_thigh_joint": 0.9,
+    "FL_calf_joint": -1.8,
+    "FR_hip_joint": 0.0,
+    "FR_thigh_joint": 0.9,
+    "FR_calf_joint": -1.8,
+    "RL_hip_joint": 0.0,
+    "RL_thigh_joint": 0.9,
+    "RL_calf_joint": -1.8,
+    "RR_hip_joint": 0.0,
+    "RR_thigh_joint": 0.9,
+    "RR_calf_joint": -1.8
+   }
+  },
+  "H": {
+   "contact": [
+    "RL",
+    "RR"
+   ],
+   "pitch": -1.5707963267948966,
+   "joints": {
+    "FL_hip_joint": 0.0,
+    "FL_thigh_joint": 0.9,
+    "FL_calf_joint": -1.8,
+    "FR_hip_joint": 0.0,
+    "FR_thigh_joint": 0.9,
+    "FR_calf_joint": -1.8,
+    "RL_hip_joint": 0.0,
+    "RL_thigh_joint": 2.5104,
+    "RL_calf_joint": -1.8,
+    "RR_hip_joint": 0.0,
+    "RR_thigh_joint": 2.5104,
+    "RR_calf_joint": -1.8
+   }
+  },
+  "F": {
+   "contact": [
+    "FL",
+    "FR"
+   ],
+   "pitch": 1.5707963267948966,
+   "joints": {
+    "FL_hip_joint": 0.0,
+    "FL_thigh_joint": -0.6455,
+    "FL_calf_joint": -1.8,
+    "FR_hip_joint": 0.0,
+    "FR_thigh_joint": -0.6455,
+    "FR_calf_joint": -1.8,
+    "RL_hip_joint": 0.0,
+    "RL_thigh_joint": 0.9,
+    "RL_calf_joint": -1.8,
+    "RR_hip_joint": 0.0,
+    "RR_thigh_joint": 0.9,
+    "RR_calf_joint": -1.8
+   }
+  }
+ },
+ "collision": {
+  "groups": {
+   "FL_foot": [
+    "FL_foot"
+   ],
+   "FL_thigh": [
+    "FL_thigh"
+   ],
+   "FL_leg": [
+    "FL_thigh",
+    "FL_calf",
+    "FL_foot"
+   ],
+   "FR_foot": [
+    "FR_foot"
+   ],
+   "FR_thigh": [
+    "FR_thigh"
+   ],
+   "FR_leg": [
+    "FR_thigh",
+    "FR_calf",
+    "FR_foot"
+   ],
+   "RL_foot": [
+    "RL_foot"
+   ],
+   "RL_thigh": [
+    "RL_thigh"
+   ],
+   "RL_leg": [
+    "RL_thigh",
+    "RL_calf",
+    "RL_foot"
+   ],
+   "RR_foot": [
+    "RR_foot"
+   ],
+   "RR_thigh": [
+    "RR_thigh"
+   ],
+   "RR_leg": [
+    "RR_thigh",
+    "RR_calf",
+    "RR_foot"
+   ]
+  },
+  "group_pairs": [
+   [
+    "FL_foot",
+    "FL_thigh"
+   ],
+   [
+    "FR_foot",
+    "FR_thigh"
+   ],
+   [
+    "RL_foot",
+    "RL_thigh"
+   ],
+   [
+    "RR_foot",
+    "RR_thigh"
+   ],
+   [
+    "FL_leg",
+    "FR_leg"
+   ],
+   [
+    "RL_leg",
+    "RR_leg"
+   ],
+   [
+    "FL_leg",
+    "RL_leg"
+   ],
+   [
+    "FR_leg",
+    "RR_leg"
+   ],
+   [
+    "FL_leg",
+    "RR_leg"
+   ],
+   [
+    "FR_leg",
+    "RL_leg"
+   ]
+  ],
+  "ground_margin": 0.01,
+  "self_margin": 0.015
+ },
+ "armature": {
+  ".*_(hip|thigh)_joint": 0.026,
+  ".*_calf_joint": 0.038
+ },
+ "velocity_limits": {
+  ".*_(hip|thigh)_joint": 24.0,
+  ".*_calf_joint": 16.0
+ }
+}
