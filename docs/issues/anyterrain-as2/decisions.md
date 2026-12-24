@@ -1,0 +1,6 @@
+# Decisions
+- AS2 stairs use the original -0.40 m and 2.08 m base endpoints and a 2 m wide course. Use prior Free and Walk meshes as optional numeric seeds only. Crawl starts with uniform load and a geometric posture seed. All feet are always candidates. No imported phase labels.
+- Count a supporting foot only over a real tread, with >5 N normal force and 0 to 1 mm gap. Verify full cells separately from dense samples. For K>0 require lower loads on subsets of N-K+1 feet with a positive numerical reserve. No flight requirement for K=0.
+- Keep the previously approved solver and scene conventions. Port relevant AS2 parts from local prototypes into an AnyTO-only package. No changes to AnyTask experiments.
+- Keep the existing Free and Walk reference meshes as warm starts only. The Crawl trial with a 12 s cap and 96 intervals did not pass the audits. Remesh the relaxed solution by total foot travel, initialize at 17 s and allow up to 21 s. The final decision on timings and forces remains in the full-body NLP. Use a 2% check on normalized force and moment residuals for this experiment, reported separately from the user's minimum support requirement.
+- Render MuJoCo video once per audited result and inline the media and synchronized 250 Hz traces in a self-contained page. Offer both normalized time and true elapsed time. No closed-loop simulator claim.

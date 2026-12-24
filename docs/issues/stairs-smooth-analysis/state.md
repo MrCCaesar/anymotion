@@ -1,0 +1,1 @@
+2026-12-23 — Theory-only analysis completed. Verified existing force, duration, attitude and support statistics (experiments.md). Candidate modeling and numerical choices are recommendations only. No source edits, new solve, implementation tests, commit or push. Future implementation and tuning are outside this approved scope.

@@ -1,0 +1,302 @@
+{
+  "as2/stairs/crawl": {
+    "exit": 0,
+    "sha256": "30591f084ddeead74bf91abfc6b19416b8cdea42f5e23d0e22ac322a6c58422e",
+    "failures": [],
+    "changed": []
+  },
+  "as2/stairs/free": {
+    "exit": 0,
+    "sha256": "4fc05dcd16292f55f906d17b98e17bb2686b5b72f423a4979d9bd38e6cbeeb24",
+    "failures": [],
+    "changed": []
+  },
+  "as2/stairs/walk": {
+    "exit": 0,
+    "sha256": "39ad99da4da4270a4cbd4058a0419746397b69943dc53e1c63f8651226167607",
+    "failures": [],
+    "changed": []
+  },
+  "as2w/stairs/crawl": {
+    "exit": 0,
+    "sha256": "10a08e16d0d6ac497242b12595a7ffcc52754903dba4770f2ab653b5e6baa506",
+    "failures": [],
+    "changed": []
+  },
+  "as2w/stairs/free": {
+    "exit": 0,
+    "sha256": "08310969b4f7dfdde7248858802359a61b2d3d6580404d72ae7a354b3e1e7f4b",
+    "failures": [],
+    "changed": []
+  },
+  "as2w/stairs/hybrid": {
+    "exit": 0,
+    "sha256": "f3dfac05e6d9fbb4e64ee8fb00500ce9bb326d031eaa4441c135b672db61d58a",
+    "failures": [],
+    "changed": []
+  },
+  "phase3/as2/ramp/crawl": {
+    "exit": 0,
+    "sha256": "c7cedd04ba400206cd0c64af457cc4025214b1e4c280153df8d530ad4600d89b",
+    "failures": [],
+    "changed": []
+  },
+  "phase3/as2/ramp/free": {
+    "exit": 0,
+    "sha256": "9fdc08573020dcc065a5389816863e61a1dab918bdf0b62881443bc224651fdb",
+    "failures": [],
+    "changed": []
+  },
+  "phase3/as2/ramp/walk": {
+    "exit": 0,
+    "sha256": "3342d0a5b46abb2a1ac9f1975edb6dbc797794d0cd1da5ca248469e9cb2880e5",
+    "failures": [],
+    "changed": []
+  },
+  "phase3/as2/rough/crawl": {
+    "exit": 0,
+    "sha256": "1ceca57a04b6e0438b00614a1ef83afed8bda2cd84339804ee7d08e1990dd9a7",
+    "failures": [],
+    "changed": []
+  },
+  "phase3/as2/rough/free": {
+    "exit": 0,
+    "sha256": "14ede411d42181fde272a489a7b2653f44a4a1982150c3708dd7bd89d2495831",
+    "failures": [],
+    "changed": []
+  },
+  "phase3/as2/rough/walk": {
+    "exit": 0,
+    "sha256": "8179300b77059924d69a339f856ae4b4ed4b1a203e29b7e562c3a8e72ce741f5",
+    "failures": [],
+    "changed": []
+  },
+  "phase3/as2/step_stone/crawl": {
+    "exit": 0,
+    "sha256": "56b11d349bf30adc323f7d2bbbedfa1ce174c30fd73f9b38a80b1fa239e27318",
+    "failures": [],
+    "changed": []
+  },
+  "phase3/as2/step_stone/free": {
+    "exit": 0,
+    "sha256": "ebda775507915bae5b7eb0a19c3988a7733e5289568b79d1e1201ee1dad34ded",
+    "failures": [],
+    "changed": []
+  },
+  "phase3/as2/step_stone/walk": {
+    "exit": 0,
+    "sha256": "f0333f73fefd58fd6c3f922e8206796ebb622d6d6c0dfbeaf525220eb2787829",
+    "failures": [],
+    "changed": []
+  },
+  "phase3/as2w/ramp/crawl": {
+    "exit": 0,
+    "sha256": "c35eeceb914ede08f61a0e46e3a14d8539cd895ac5e40d33a7d589b34c115584",
+    "failures": [],
+    "changed": []
+  },
+  "phase3/as2w/ramp/free": {
+    "exit": 0,
+    "sha256": "60e22890417b4788c29d33fdfb9168344b3ffe051a6d3b5078ed6eb8a73a8b73",
+    "failures": [],
+    "changed": []
+  },
+  "phase3/as2w/ramp/hybrid": {
+    "exit": 0,
+    "sha256": "a3c97f05760a40a47d2b87a763d52e57081c36f70d12b5e2aaf5dd2e23f6a7df",
+    "failures": [],
+    "changed": []
+  },
+  "phase3/as2w/rough/crawl": {
+    "exit": 0,
+    "sha256": "78a42077c80ac71bae56ef3a641ba2aa3628bb9ec5f7d34cf390375930106a08",
+    "failures": [],
+    "changed": []
+  },
+  "phase3/as2w/rough/free": {
+    "exit": 0,
+    "sha256": "adfa85e03be5a31eaed673bc7b1e9cc164d2eb739c9341240312ae03e20be5ca",
+    "failures": [],
+    "changed": []
+  },
+  "phase3/as2w/rough/hybrid": {
+    "exit": 0,
+    "sha256": "a82e6515a81c555f9a3234fe7ee3fc73732a08922689a1667f3c7692d390ea31",
+    "failures": [],
+    "changed": []
+  },
+  "phase3/as2w/step_stone/crawl": {
+    "exit": 0,
+    "sha256": "0022422a7f3cca28f4a725c294c2cda31ab570eb0f9662724d875ecea61314d9",
+    "failures": [],
+    "changed": []
+  },
+  "phase3/as2w/step_stone/free": {
+    "exit": 0,
+    "sha256": "28e9c4c06559b68741ddacadb0f49a108d2adedb1ca5c0bb4ffd8d3c8ee4e069",
+    "failures": [],
+    "changed": []
+  },
+  "phase3/as2w/step_stone/hybrid": {
+    "exit": 0,
+    "sha256": "b2893d08c2d30f3284a0e297cc4106449d192520d8312bb44be7676bde35dc1b",
+    "failures": [],
+    "changed": []
+  },
+  "phase4/poles/free": {
+    "exit": 0,
+    "sha256": "7fdee045e40aa786705c9f8639fa314d66b222c13b194f44aed67304a1f133fc",
+    "failures": [],
+    "changed": []
+  },
+  "phase4/poles/ordered": {
+    "exit": 0,
+    "sha256": "7752b07e6e747fe3fe6e15fd38d37c796070bdba6c57dfc3941990dbf5ebd293",
+    "failures": [],
+    "changed": []
+  },
+  "phase4/ramp/free": {
+    "exit": 0,
+    "sha256": "845e8978b30f915c4de6b2db5f720d3d9e91dc6c9c47ddad3cdb00f36c5c411a",
+    "failures": [],
+    "changed": []
+  },
+  "phase4/ramp/stable": {
+    "exit": 0,
+    "sha256": "6ae8e5fec4b0152b0bb3915482213140ceb9de112a9c54439ee08c3ddcd98364",
+    "failures": [],
+    "changed": []
+  },
+  "phase4/ramp/walk": {
+    "exit": 0,
+    "sha256": "f873c491e2296cbc216770d567d2c29a2a718e766e8e289a84dc978cb0b9e0b6",
+    "failures": [],
+    "changed": []
+  },
+  "phase4/rough/free": {
+    "exit": 0,
+    "sha256": "e6396ad6ba90a59cf7f85061064bf108f0ecf668a2902d443c32fb5a8b46719c",
+    "failures": [],
+    "changed": []
+  },
+  "phase4/rough/stable": {
+    "exit": 0,
+    "sha256": "b72ceed1daeda49e17a0691add9a9e1bd61a294f41029b4239c8ac90045532a6",
+    "failures": [],
+    "changed": []
+  },
+  "phase4/rough/walk": {
+    "exit": 0,
+    "sha256": "8bcbc8fa077788c5df98ecd5fe725fbe6b3ba66ee4f68410585297f26e05c71d",
+    "failures": [],
+    "changed": []
+  },
+  "phase4/stairs/free": {
+    "exit": 0,
+    "sha256": "c7a55ff731d2ed6a7731320945331af055d5b0c326f1056a6febf45729090797",
+    "failures": [],
+    "changed": []
+  },
+  "phase4/stairs/stable": {
+    "exit": 0,
+    "sha256": "4e08cd8167c7947ebce68101df3334322d43a49609bca24630ba126f194479fa",
+    "failures": [],
+    "changed": []
+  },
+  "phase4/stairs/walk": {
+    "exit": 0,
+    "sha256": "7952ea021714e6de43eddebf9abd18ae468838f562b071a47d64026ba7bcfdcf",
+    "failures": [],
+    "changed": []
+  },
+  "phase5/beni/stairs_03/free": {
+    "exit": 0,
+    "sha256": "23a4dd61ea2c3f7b1528d225d919f46fb46dc3adb42beb034fb68d3647a76453",
+    "failures": [],
+    "changed": []
+  },
+  "phase5/beni/stairs_03/hybrid": {
+    "exit": 0,
+    "sha256": "d01a7cc137bb9d0be79c54fb0e435c28119c799bac344732d7c7f7bb721de84d",
+    "failures": [],
+    "changed": []
+  },
+  "phase5/beni/stairs_03/stable": {
+    "exit": 0,
+    "sha256": "bdd3edf23c6a0db37e6fe6695af74a18dc6ad75edc715689e5b1eac8249ed48f",
+    "failures": [],
+    "changed": []
+  },
+  "phase5/l2/stairs/crawl": {
+    "exit": 0,
+    "sha256": "e8f5514398a4d166db5441e18ce94cbb85cf6f0cdfcae2252bddfca70b7c66c6",
+    "failures": [],
+    "changed": []
+  },
+  "phase5/l2/stairs/free": {
+    "exit": 0,
+    "sha256": "fb02d5411247b3611d44de743887dbe1d97c76cac8449720f7bd9f61cebddf7c",
+    "failures": [],
+    "changed": []
+  },
+  "phase5/l2/stairs/walk": {
+    "exit": 0,
+    "sha256": "751b7eee73ef9b031c4ee066231e0f1ea5dfd7bd0a457076a71e930428a65f70",
+    "failures": [],
+    "changed": []
+  },
+  "phase5/l2w/stairs/crawl": {
+    "exit": 0,
+    "sha256": "b24f16a9b7039ccef0e656469cf463eade815918666d1157f29f16d4f5a79217",
+    "failures": [],
+    "changed": []
+  },
+  "phase5/l2w/stairs/free": {
+    "exit": 0,
+    "sha256": "ab0cdec0ec06afb60e1eeb8881611067d0b7ee5f3486b3eb646663ca46baba46",
+    "failures": [],
+    "changed": []
+  },
+  "phase5/l2w/stairs/hybrid": {
+    "exit": 0,
+    "sha256": "2b43a325a4d0d5c749a9b5662219f8508209161dfd583834cada88fe32dd0233",
+    "failures": [],
+    "changed": []
+  },
+  "phase5/tron2_sf/stairs/free": {
+    "exit": 0,
+    "sha256": "93702cfe4b5b321033348338be5e0985e4d5664d6cdff6a31ff60d21ef38a08e",
+    "failures": [],
+    "changed": []
+  },
+  "phase5/tron2_sf/stairs/stable": {
+    "exit": 0,
+    "sha256": "398a2d6c0d35d4aaebf6ea7289679060bcb32adae1802dba847cb7cfc3312e72",
+    "failures": [],
+    "changed": []
+  },
+  "phase5/tron2_sf/stairs/walk": {
+    "exit": 0,
+    "sha256": "24b494c1aa6c89002b249ba6b915424585a09d624da4b28c8c930f95ba438203",
+    "failures": [],
+    "changed": []
+  },
+  "phase5/tron2_wf/stairs/free": {
+    "exit": 0,
+    "sha256": "cf32b4293c3057e2858fe0ecb308e53b65c0e21649407bc5a8ea5e0861966897",
+    "failures": [],
+    "changed": []
+  },
+  "phase5/tron2_wf/stairs/hybrid": {
+    "exit": 0,
+    "sha256": "6aa1fca7abd5a147f6e5306942c15f98135d405c82fe8dbbf5cb77e29b8c7e50",
+    "failures": [],
+    "changed": []
+  },
+  "phase5/tron2_wf/stairs/stable": {
+    "exit": 0,
+    "sha256": "47af8c55cf3f904351bdf216820cdd1a2732bbc3294c9d6c30ea0e6419ff0372",
+    "failures": [],
+    "changed": []
+  }
+}

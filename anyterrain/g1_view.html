@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AnyTerrain · G1 traversal lab</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f8;font:14px/1.45 system-ui,sans-serif;color:#172f44;font-variant-numeric:tabular-nums}
+main{max-width:1510px;margin:auto;padding:24px 3vw}
+header,.line,nav,.legend,.head,.track,.stats{display:flex;align-items:center;gap:10px}
+header,.head,.line{justify-content:space-between}h1,h2,h3,p{margin:0}h1{letter-spacing:-1px;font-size:26px}h2{font-size:19px}small,.muted{color:#566e83;font-size:12px}
+#tabs{display:flex;flex-wrap:wrap;gap:6px}button,select{color:inherit;font:600 13px system-ui;background:white;border:1px solid #d2deea;padding:9px 13px;border-radius:8px;cursor:pointer}button:hover{background:#e3eff6}
+button[aria-selected=true],#play{background:#143953;color:white;border-color:#143953}
+#play{min-width:78px}
+nav,.panel,article{background:white;border:1px solid #dbe5ee;border-radius:14px;box-shadow:0 3px 7px #173e5810}
+nav{margin-top:18px;padding:11px 14px;position:sticky;top:6px;z-index:4}
+#seek{accent-color:#187b81;flex:1;min-width:65px}#time{min-width:58px;text-align:right}
+.legend{margin:13px 0;font-size:12px;flex-wrap:wrap}.dot{width:9px;height:9px;border-radius:3px;display:inline-block;margin-right:4px}
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:15px}
+article{min-width:0;overflow:hidden}.head{padding:13px 16px}.badge{font-weight:650;color:#126e63;background:#e4f5f0;padding:4px 9px;border-radius:6px;font-size:12px}
+video{display:block;width:100%;aspect-ratio:640/416;background:#e4ebf4;cursor:pointer}.stage{position:relative}.stamp{position:absolute;left:10px;top:10px;background:#ffffffed;padding:5px 8px;border-radius:6px;pointer-events:none;font:600 12px monospace}
+.stats{padding:10px 12px;text-align:center}.stats div{flex:1}.stats div+div{border-left:1px solid #dce5ec}.stats b{display:block;font-size:18px}
+.traces{padding:0 15px 14px}.track{font-weight:600;font-size:12px;gap:6px;margin:5px 0}.track span{width:50px;text-align:right}
+canvas{display:block;cursor:crosshair;width:100%;height:105px;touch-action:none}.track canvas{flex:1;height:13px;min-width:0;border-radius:3px}.line{margin:12px 0 8px;font-size:12px;font-weight:600}
+.panel{padding:17px 20px;margin-top:16px;overflow:auto}.panel p{margin:8px 0 0}
+table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}td,th{padding:9px 10px;text-align:right;border-bottom:1px solid #e4ebf2}th{color:#547086;font-size:12px}td:first-child,th:first-child{text-align:left;padding-left:0}
+tr.on{background:#ebf7f4}td button{font-size:12px;padding:4px 10px}
+
+@media(max-width:890px){header{align-items:start;flex-direction:column}nav{flex-wrap:wrap}nav select{flex:1;padding:8px}main{padding:14px 3vw}}
+</style>
+<main>
+<header><div><h1><span style="color:#0b8479">▰</span> AnyTerrain <span style="font-weight:400">/</span> G1</h1><div class="muted" id="desc"></div></div><div id="tabs"></div></header>
+<nav><button id="play">▶ Play</button><button id="reset" aria-label="Reset">↺</button><input type="range" id="seek" aria-label="Seek" min="0" max="1" step=".0001"><b id="time"></b>
+<select id="mode" aria-label="Time base"><option>Match progress</option><option>Real time</option></select>
+<select id="speed" aria-label="Rate"><option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option></select>
+<select id="plot" aria-label="Chart"></select></nav>
+<div class="legend"><b>Ground contact</b><span><i class="dot" style="background:#008478"></i>Left</span><span><i class="dot" style="background:#d66623"></i>Right</span><span class="muted">Bars show support · arrows show ground reaction · select any trace to seek</span></div>
+<section id="cards"></section>
+<div class="panel" id="flight" hidden><h2>Ballistic check</h2><table><thead><tr><th>Run</th><th>Flight</th><th>Interval</th><th>Duration</th><th>Peak CoM error</th><th>Peak residual load</th></tr></thead><tbody id="air"></tbody></table>
+<p class="muted">Ordered requires visits to all four caps. Free has no intermediate visit constraints. Both start from the same earlier G1 solution. Flight intervals are measured after optimization.</p></div>
+<div class="panel"><h2>Traversal audit</h2><table><thead><tr><th>Course</th><th>Run</th><th>Time</th><th>Min. feet</th><th>Double support</th><th>Flights</th><th>Peak load</th><th>Peak |pitch|</th><th>Point gap</th><th>Base residual</th></tr></thead><tbody id="summary"></tbody></table>
+<p class="muted">Full-body trajectory replay · AnyTO + MuJoCo · 250 Hz physical checks. A foot counts above 5 N normal load and within 1 mm of a real surface. Double support is a time fraction. BW = body weight. Stable favors shared loads and a quieter trunk. The continuous-ground and stair horizons are fixed. Stair reactions between nodes are reconstructed from acceleration and load shares before checking force and moment balance.</p></div>
+</main>
+<script>
+const groups=/*DATA*/,get=id=>document.getElementById(id),fmt=(x,n=2)=>x.toFixed(n)
+const colors=['#008478','#d66623'],plots=[['Normal force','N',[1,2]],['Sole gap','mm',[7,8]],['Pelvis pitch','°',[9]],['CoM height','m',[10]],['Base residual','% BW',[11]],['Vertical load','BW',[12]]]
+let key,active=[],pos=.33,playing=false,frame,last,total
+for(const p of plots)get('plot').add(new Option(p[0]))
+for(const [k,g] of Object.entries(groups)){
+ const tab=document.createElement('button');tab.textContent=g.label;tab.onclick=()=>mount(k);tab.dataset.id=k;get('tabs').append(tab)
+ for(const r of g.runs){
+  const s=r.stats,row=get('summary').insertRow()
+  row.dataset.id=k
+  const button=tab.cloneNode(true);button.onclick=()=>{mount(k);window.scrollTo(0,0)};row.insertCell().append(button)
+  for(const value of [r.name,fmt(s.duration_s)+' s',s.min_support,fmt(s.double_fraction*100,1)+'%',s.flights.length,fmt(s.peak_force_bw)+' BW',fmt(s.peak_pitch_deg,1)+'°',fmt(s.max_loaded_point_gap_mm,3)+' mm',fmt(s.max_force_residual_bw*100,2)+'%'])row.insertCell().textContent=value
+ }
+}
+function mount(k){
+ playing=false;cancelAnimationFrame(frame)
+ for(const a of active){a.video.pause();a.video.removeAttribute('src');a.video.load()}
+ key=k;const g=groups[k]
+ get('desc').textContent=g.details;get('cards').replaceChildren();get('air').replaceChildren()
+ for(const t of get('tabs').children)t.setAttribute('aria-selected',t.dataset.id===key)
+ for(const row of get('summary').rows)row.classList.toggle('on',row.dataset.id===key)
+ total=Math.max(...g.runs.map(r=>r.stats.duration_s))
+ active=g.runs.map(r=>{
+  const el=document.createElement('article'),T=r.stats.duration_s
+  el.innerHTML='<div class="head"><h2>'+r.name+'</h2><span class="badge">'+(r.name==='Ordered'?'0 → 1 → 2 → 3':r.minimum?'Min. 1 foot':'Flight allowed')+'</span></div><div class="stage"><video muted playsinline preload="auto"></video><span class="stamp"></span></div><div class="stats">'+['Support','Vertical load','Pitch'].map(x=>'<div><small>'+x+'</small><b></b></div>').join('')+'</div><div class="traces">'+['L','R'].map((l,i)=>'<div class="track" style="color:'+colors[i]+'">'+l+'<canvas></canvas><span></span></div>').join('')+'<div class="line"><b></b><small></small></div><canvas></canvas><div class="muted location"></div></div>'
+  get('cards').append(el)
+  const video=el.querySelector('video');video.muted=true;video.src='data:video/mp4;base64,'+r.video
+  video.onclick=toggle;video.onloadedmetadata=()=>{if(el.isConnected)update(true)}
+  const cvs=[...el.querySelectorAll('canvas')]
+  for(const c of cvs){
+    function drag(e){jump((e.clientX-c.getBoundingClientRect().left)/c.clientWidth*(real()?T/total:1))}
+    c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);drag(e)}
+    c.onpointermove=e=>{if(c.hasPointerCapture(e.pointerId))drag(e)}
+  }
+  r.stats.flights.forEach((f,j)=>{
+    let row=get('air').insertRow()
+    for(const value of [r.name,j+1,fmt(f.start_s,3)+' – '+fmt(f.end_s,3)+' s',fmt(f.end_s-f.start_s,3)+' s',fmt(f.peak_com_error_mm,3)+' mm',fmt(f.peak_total_normal_N,3)+' N'])row.insertCell().textContent=value
+  })
+  return {r,T,el,video,cvs}
+ })
+ get('flight').hidden=!get('air').rows.length;draw()
+}
+function draw(){
+ const [title,unit,fields]=plots[get('plot').selectedIndex]
+ let lo=0,hi=.01
+ for(const {r} of active)for(const d of r.data)for(const j of fields){lo=Math.min(lo,d[j]);hi=Math.max(hi,d[j])}
+ const factor=hi-lo<5?10:1;lo=Math.floor(lo*factor)/factor;hi=Math.ceil(hi*factor)/factor
+ for(const item of active){
+   const {r,T,el,cvs}=item
+   el.querySelector('.line b').textContent=title;el.querySelector('.line small').textContent=lo+' … '+hi+' '+unit
+   item.layers=cvs.map((cv,i)=>{
+    const layer=document.createElement('canvas'),w=layer.width=cv.width=cv.clientWidth*2,h=layer.height=cv.height=cv.clientHeight*2,c=layer.getContext('2d')
+    c.fillStyle=i===2?'#f7f9fb':'#e6edf3';c.fillRect(0,0,w,h)
+    if(i<2){
+      c.fillStyle=colors[i];for(const d of r.data)if(d[3+i])c.fillRect(w*d[0]/T,0,1+w/r.data.length,h)
+    }else{
+      c.fillStyle='#dce5ed';for(let j=1;j<4;j++)c.fillRect(0,j*h/4,w,1)
+      fields.forEach((j,k)=>{c.lineWidth=2.5;c.strokeStyle=fields.length===1?'#2667ac':colors[k];c.beginPath()
+       for(const d of r.data)c.lineTo(w*d[0]/T,h*(hi-d[j])/(hi-lo));c.stroke()})
+    }
+    return layer
+   })
+ }
+ update(true)
+}
+const real=()=>get('mode').selectedIndex===1
+function update(hard=false){
+ get('seek').value=pos;get('time').textContent=real()?fmt(pos*total)+' s':fmt(100*pos,1)+'%'
+ get('play').textContent=playing?'Ⅱ Pause':'▶ Play'
+ for(const {r,T,video,el,cvs,layers} of active){
+   const t=real()?Math.min(T,pos*total):pos*T,p=t/T
+   if(video.readyState>=1){
+    const v=Math.min(video.duration-.002,p*video.duration)
+    if(hard||Math.abs(v-video.currentTime)>.08)video.currentTime=Math.max(0,v)
+    video.playbackRate=Math.max(.063,+get('speed').value*(real()?1:T/total))
+    if(playing&&p<1){if(video.paused)video.play().catch(()=>{})}else video.pause()
+   }
+   const d=r.data[Math.round(p*(r.data.length-1))]
+   el.querySelector('.stamp').textContent=fmt(t)+' / '+fmt(T)+' s'
+   el.querySelectorAll('.stats b').forEach((b,j)=>b.textContent=[(d[3]+d[4])+' / 2',fmt(d[12])+' BW',fmt(d[9],1)+'°'][j])
+   el.querySelectorAll('.track span').forEach((b,j)=>b.textContent=fmt(Math.max(0,d[j+1]),0)+' N')
+   el.querySelector('.location').textContent=['Left','Right'].map((s,i)=>s+' · '+(d[3+i]?(key==='poles'?'Pole '+d[5+i]:key==='stairs'?'Level '+d[5+i]:'Ground'):'Swing')).join('     /     ')
+   cvs.forEach((c,i)=>{let ctx=c.getContext('2d');ctx.drawImage(layers[i],0,0);ctx.fillStyle='#102941';ctx.fillRect((c.width-3)*p,0,3,c.height)})
+ }
+}
+function jump(p){pos=Math.max(0,Math.min(1,p));last=performance.now();update(true)}
+function tick(now){pos=Math.min(1,pos+(now-last)*get('speed').value/1000/total);last=now;if(pos>=1)playing=false;update();if(playing)frame=requestAnimationFrame(tick)}
+function toggle(){cancelAnimationFrame(frame);playing=!playing;if(pos>=1)pos=0;last=performance.now();update(true);if(playing)frame=requestAnimationFrame(tick)}
+get('play').onclick=toggle;get('reset').onclick=()=>{playing=false;cancelAnimationFrame(frame);jump(0)}
+get('seek').oninput=e=>jump(+e.target.value);get('mode').onchange=()=>jump(pos);get('plot').onchange=draw
+window.onresize=draw;mount(Object.keys(groups)[0])
+</script>
+</html>

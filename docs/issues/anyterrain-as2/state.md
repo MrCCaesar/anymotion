@@ -1,0 +1,3 @@
+# AnyTerrain AS2 | 2026-12-24
+Revision 1 implemented. Phase 0 profiles and geometry tests and Phase 1 AS2 Free, Walk and Crawl solves complete. Continuous contact minima 0/2/3. All accepted solves reached the same goal and passed the mesh and dense audits. See experiments.md and outputs/anyterrain/as2/stairs/{comparison.html,comparison.mp4,comparison.json,anyterrain-as2.zip}. Checked UI and all videos, CLI, archive, lint, format and 25 tests. No closed-loop or hardware evaluation.
+Open repository checks: missing pre-commit configuration, old issue log language and prior assets/l2w/robot.json:200 whitespace. Rerun when those external blockers are resolved. No changes to unrelated files, no commit.

@@ -1,0 +1,4 @@
+# Inspection | 2026-12-24
+- Read anyflip/configs/*.json and matching assets/<name>/robot.json. Eight models. Q has four support groups and stand two. AS2/L2 pads and G1 hands also use kind wheel. Continuous joints distinguish actuated wheels in the current assets. Check actual geometry separately against MJCF.
+- Inspected anyto/unified/spec.py and compiler.py, tests/test_boundaries.py, anytask/tasks/parkour/{two_poles_implicit,four_poles_implicit,stairs_implicit,stairs_walk,stairs_roll_check}. Single-mesh prototypes add implicit constraints after compilation. solve_motion adaptive path recompiles the spec and would omit post-build additions in rebuilt stages. No solver experiment in design phase.
+- pre-commit run --all-files (4.7.0) exited with InvalidConfigError because the repository lacks .pre-commit-config.yaml. No hooks ran.

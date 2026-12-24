@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AnyTerrain | Traversal lab</title>
+<style>
+*{box-sizing:border-box}
+:root{font:14px/1.45 system-ui,sans-serif;color:#192f44;background:#f2f5f8;font-variant-numeric:tabular-nums}
+body{margin:0}main{max-width:1540px;margin:auto;padding:24px 3vw}header,nav,.row,.headline,.foot,.legend{display:flex;align-items:center;gap:12px}
+header{justify-content:space-between;margin:2px 0 20px}
+.brand{display:inline-flex;align-items:center;gap:9px;font-size:15px;font-weight:750;letter-spacing:-.4px}
+h1{font-size:clamp(22px,2vw,30px);letter-spacing:-.9px;line-height:1.2;margin:8px 0 0}
+.sub{color:#587085;font-size:13px}strong,b{font-weight:650}p{margin:6px 0}
+nav,article,.summary{border:1px solid #dce4ed;border-radius:15px;background:white;box-shadow:0 2px 4px #23375206}
+nav{padding:12px 15px;position:sticky;top:6px;z-index:4;box-shadow:0 4px 14px #172b3e0a}
+button,select{cursor:pointer;color:inherit;border:1px solid #d7e1ea;border-radius:8px;background:white;font:inherit;font-weight:580;padding:7px 11px}
+button:hover,select:hover{background:#edf4fb}#play{background:#193954;color:white;width:88px;border-color:#193954}
+input{flex:1;accent-color:#1767ad;min-width:55px;cursor:pointer}
+#clock{font-family:ui-monospace,monospace;font-size:13px;min-width:64px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px;margin:18px 0}
+article{min-width:0;overflow:hidden}
+.headline{padding:14px 16px;justify-content:space-between}
+h2{font-size:18px;letter-spacing:-.45px;margin:0;text-transform:capitalize}
+.tag{font-size:12px;color:var(--color);background:color-mix(in srgb,var(--color) 9%,white);border-radius:6px;padding:5px 9px;font-weight:650}
+video{width:100%;display:block;aspect-ratio:640/416;object-fit:cover;cursor:pointer;background:#e6edf5}
+.stage{position:relative}.stamp{position:absolute;left:12px;top:12px;background:#ffffffed;font:600 12px ui-monospace,monospace;padding:6px 9px;border-radius:6px;pointer-events:none}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);padding:14px 0 10px;text-align:center}
+.metrics>div+div{border-left:1px solid #dfe7ef}
+small{display:block;color:#587085;font-size:12px}
+.metrics b{font-size:20px;line-height:1.25}
+.traces{padding:4px 15px 14px}.foot{gap:5px;line-height:20px;font-size:11px}
+.foot b{width:26px}.foot output{text-align:right;width:44px}
+canvas{width:100%;min-width:0;display:block;cursor:crosshair;touch-action:none}
+.foot canvas{height:11px;flex:1;border-radius:3px}
+.chart{height:92px}.row{margin:10px 0 6px;justify-content:space-between;font-size:12px;font-weight:600}
+.row span:last-child{color:#597189;font-weight:400}
+.summary{padding:18px 22px;overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}
+th,td{text-align:right;padding:9px 10px;border-bottom:1px solid #e5eaf0}th{font-weight:600;color:#597189}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+td:last-child,th:last-child{padding-right:0}
+td:first-child{font-weight:700;text-transform:capitalize}
+.note{font-size:12px;color:#587085;margin:13px 0 4px}
+.legend{gap:5px;margin:14px 0 0;flex-wrap:wrap;font-size:12px}
+.dot{width:9px;height:9px;display:inline-block;border-radius:3px;margin-left:9px}
+select{font-size:13px}
+@media(max-width:790px){header,nav{flex-wrap:wrap;gap:7px}main{padding:12px}.sub{font-size:12px}nav{padding:9px}#seek{order:6;flex-basis:100%}.summary{padding:14px}button,select{padding:6px 7px}#play{width:72px}}
+.wheel{display:grid;grid-template-columns:26px repeat(5,1fr);gap:4px;text-align:right;font-size:12px;padding:3px 0}
+.wheel b{text-align:left}.wheel span:last-child{font-weight:650}
+.wheelHead{color:#637c92;border-bottom:1px solid #e7eff4;margin:8px 0 2px}
+.roll{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding-top:8px}
+.roll b{color:var(--color)}
+
+#filters{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+#filters select{font-size:20px;letter-spacing:-.5px;font-weight:700}
+#spec{text-align:right}#overview{margin-top:18px}#overview tr[data-current]{background:#eaf6f3}
+#overview td:nth-child(-n+3),#overview th:nth-child(-n+3){text-align:left}
+#overview button{padding:3px 8px;font-size:12px}
+@media(max-width:760px){header{align-items:start;flex-direction:column}#spec{text-align:left}}
+[hidden]{display:none!important}
+#unsolved{margin-top:18px}
+#notice{padding:14px 16px;margin:14px 0;color:#804110;background:#fff5df;border-radius:9px;font-size:14px}
+#filters #style{font-size:15px}
+#grid.single{max-width:740px;margin-inline:auto}
+</style>
+<main>
+<header><div><div class="brand"><svg width="26" height="21" viewBox="0 0 26 21"><path d="M1 18H9V11H17V4H25" fill="none" stroke="#16877e" stroke-width="5"/></svg>AnyTerrain</div>
+<div id="filters"><select id="robot" aria-label="Robot"></select><select id="terrain" aria-label="Terrain"></select><select id="style" aria-label="Motion style"></select></div></div>
+<div class="sub" id="spec"><b id="dimensions"></b><br>Full-body contact-implicit optimization &nbsp;·&nbsp; AnyTO</div></header>
+<nav>
+<button id="play">▶ Play</button><button id="reset" title="Return to start" aria-label="Return to start">↺</button>
+<input id="seek" aria-label="Playback position" type="range" min="0" max="1" value="0" step="0.0001"><output id="clock"></output>
+<select id="mode" aria-label="Synchronization"><option value="progress">Match progress</option><option value="time">Real time</option></select>
+<select id="speed" aria-label="Speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+</nav>
+<p id="notice" hidden></p><div class="legend" id="legend"></div>
+<p hidden id="warning" style="color:#92430c"></p>
+<section class="grid" id="grid"></section>
+<section class="summary" id="current"><h2>Trajectory audit</h2>
+<table><thead><tr><th>Style</th><th>Time</th><th>Min. support</th><th>Flight</th><th>Peak load</th><th>Peak |pitch|</th><th>Loaded gap</th><th>Max. slip</th><th>Force residual</th><th>Moment residual</th><th>Speed</th><th>Torque</th><th id="wheelHeading" hidden>Rolling</th></tr></thead><tbody id="audit"></tbody></table>
+<p class="note">Contact is counted only above <span id="threshold"></span> N local normal load and within 0–<span id="gap"></span> mm of a support surface. Minimum support is checked on continuous subintervals. Flight and peak values use 1 kHz samples. Speed and torque are peak fractions of joint limits. BW = body weight.</p>
+<p id="rollingNote" class="note" hidden>Rolling fraction counts forward wheel travel under load and with patch speed ≤ 0.05 m/s, capped by rotational advance, divided by all forward hub travel. Hold denotes loaded hub speed below 0.01 m/s in magnitude. Swing denotes an unloaded wheel. Spin is joint angular velocity. Wheel torque is shown as a percentage of the corresponding drive limit.</p>
+<p class="note">The motion is a replay of optimized joint states. In real time, shorter runs hold their final pose. Matched progress scales each run to the same duration. Select a trace to seek. Space to play or pause, arrow keys to step.</p>
+</section>
+<section class="summary" id="overview"><h2>All traversals <span class="sub" id="count"></span></h2>
+<p class="note">Support limits are lower bounds. Durations are fixed per run. Select a terrain to replay accepted styles.</p>
+<table><thead><tr><th>Robot</th><th>Terrain</th><th>Style</th><th>Required</th><th>Observed min.</th><th>Time</th><th>Time by support count</th><th>Peak load</th><th>Peak |pitch|</th><th>Rolling</th><th>Max. slip</th></tr></thead><tbody id="all"></tbody></table>
+</section>
+<section class="summary" id="unsolved" hidden><h2>Unsuccessful solves</h2>
+<p class="note">Only accepted trajectories are replayed. Reaching the iteration limit does not establish physical infeasibility.</p>
+<table><thead><tr><th>Robot</th><th>Course</th><th>Style</th><th>Solver status</th><th>Iterations</th></tr></thead><tbody id="attempts"></tbody></table>
+</section></main>
+<script>
+const groups=/*GROUPS*/,colors=/*COLORS*/;
+const get=id=>document.getElementById(id), seek=get('seek'), mode=get('mode'),speed=get('speed');
+const fmt=(x,k=2)=>Number(x).toFixed(k),robot=get('robot'),terrain=get('terrain')
+for(const values of /*UNSOLVED*/){
+ get('unsolved').hidden=false
+ const row=get('attempts').insertRow()
+ for(const value of values)row.insertCell().textContent=value
+}
+for(const name of new Set(groups.map(g=>g.robot)))robot.add(new Option(name,name))
+const accepted=groups.reduce((n,g)=>n+g.runs.length,0)
+get('count').textContent=accepted+' accepted · '+get('attempts').rows.length+' unsuccessful'
+get('overview').hidden=groups.length===1
+for(const [i,g] of groups.entries()){
+ for(const r of g.runs){
+   const s=r.stats,row=get('all').insertRow()
+   row.dataset.group=i
+   const button=document.createElement('button')
+   button.textContent=g.label
+   button.onclick=()=>{robot.value=g.robot;populate(g.label);window.scrollTo(0,0)}
+   row.insertCell().textContent=g.robot
+   row.insertCell().append(button)
+   for(const value of [r.name,r.minimum,s.min_support,fmt(s.duration_s,2)+' s',s.support_seconds.map((x,i)=>i+' → '+fmt(x,2)).join(' / ')+' s',fmt(s.peak_force_bw)+' BW',fmt(s.peak_pitch_deg,1)+'°',s.rolling_fraction==null?'—':fmt(100*s.rolling_fraction,1)+'%',fmt(s.peak_loaded_slip_mps,4)+' m/s'])row.insertCell().textContent=value
+ }
+}
+let dispose=()=>{}
+function populate(preferred){
+ terrain.replaceChildren()
+ for(const g of groups)if(g.robot===robot.value)terrain.add(new Option(g.label,g.label))
+ if([...terrain.options].some(o=>o.value===preferred))terrain.value=preferred
+ mount()
+}
+robot.onchange=()=>populate(terrain.value)
+const styleFilter=get('style')
+terrain.onchange=()=>mount()
+styleFilter.onchange=()=>mount(true)
+function mount(keep=false){
+ dispose()
+ const i=groups.findIndex(g=>g.robot===robot.value&&g.label===terrain.value),g=groups[i],legs=g.legs
+ for(const row of get('all').rows)row.toggleAttribute('data-current',+row.dataset.group===i)
+ get('grid').replaceChildren();get('audit').replaceChildren()
+ get('dimensions').textContent=g.dimensions
+ get('gap').textContent=g.gap;get('threshold').textContent=+g.force.toFixed(4)
+ if(!keep){
+   styleFilter.replaceChildren(new Option('Compare styles','all'))
+   for(const r of g.runs)styleFilter.add(new Option(r.name[0].toUpperCase()+r.name.slice(1),r.name))
+ }
+ const runs=g.runs.filter(r=>styleFilter.value==='all'||r.name===styleFilter.value).map(r=>({...r}))
+ styleFilter.disabled=runs.length===0
+ get('notice').hidden=!g.rejected.length
+ get('notice').textContent='No accepted trajectory for '+g.rejected.join('  /  ')+'.'
+ get('current').hidden=get('legend').hidden=document.querySelector('nav').hidden=!runs.length
+ get('warning').hidden=true
+ get('grid').classList.toggle('single',runs.length===1)
+ if(!runs.length){window.onresize=window.onkeydown=null;dispose=()=>{};return}
+ const total=Math.max(...runs.map(r=>r.stats.duration_s))
+
+let playing=false,pos=0,now=0,frame=0;
+get('legend').innerHTML='Ground contact'+legs.map((l,i)=>'<i class="dot" style="background:'+colors[i]+'"></i>'+l).join('')+'<span style="margin-left:12px;color:#607488">Arrows show ground reaction forces</span>'
+const wheeled='rolling_fraction' in runs[0].stats
+const highSlip=runs.filter(r=>wheeled && r.stats.peak_loaded_slip_mps>0.05)
+get('warning').hidden=!highSlip.length
+get('warning').textContent='Peak loaded slip exceeds the 0.05 m/s soft target for '+highSlip.map(r=>r.name+' ('+fmt(r.stats.peak_loaded_slip_mps,3)+' m/s)').join(' and ')+'.'
+const N=legs.length, mask=2+N, pitch=2+2*N, spin=pitch+4+N, distance=spin+N, slipIndex=distance+N, hub=slipIndex+N, torque=hub+N
+const series=i=>legs.map((_,j)=>i+j)
+const maxForce=Math.ceil(Math.max(...runs.map(r=>r.data.reduce((v,d)=>Math.max(v,...d.slice(2,mask)),0)))/50)*50;
+const pitchLimit=5*Math.ceil(Math.max(45,...runs.map(r=>r.stats.peak_pitch_deg))/5)
+const charts=[['Normal force',0,maxForce,series(2),'N'],['Trunk pitch',-pitchLimit,pitchLimit,[pitch],'°'],['CoM height',0,2,[pitch+1],'m'],['CoM vertical acceleration',-12,30,[pitch+2],'m/s²'],['Base force residual',0,2,[pitch+3],'% BW']];
+get('rollingNote').hidden=get('wheelHeading').hidden=!wheeled
+if(wheeled){
+ get('legend').insertAdjacentHTML('beforeend','<i class="dot" style="background:#f58e0b"></i>Wheel rotation')
+
+ const peak=(i,min)=>Math.max(min,...runs.map(r=>r.data.reduce((v,d)=>Math.max(v,...d.slice(i,i+N).map(Math.abs)),0)))
+ const rate=Math.ceil(peak(spin,1)),dist=Math.ceil(peak(distance,1))
+ charts.push(['Wheel spin',-rate,rate,series(spin),'rad/s'],['Rolling distance',0,dist,series(distance),'m'],['Loaded slip',0,Math.max(.08,Math.ceil(100*Math.max(...runs.map(r=>r.stats.peak_loaded_slip_mps)))/100),series(slipIndex),'m/s'],['Wheel torque utilization',0,100,series(torque),'%'])
+}
+function init(r,j){
+ const s=r.stats,el=document.createElement('article'),accent=['#ad582a','#205fad','#007a70'][j%3];
+ r.T=s.duration_s;r.el=el;el.style.setProperty('--color',accent)
+ el.innerHTML='<div class="headline"><h2>'+r.name+'</h2><span class="tag">Min. '+r.minimum+(wheeled?' wheels':' feet')+'</span></div>'+
+ '<div class="stage"><video muted playsinline preload="auto"></video><span class="stamp"></span></div>'+
+ '<div class="metrics">'+['Support','Vertical load','Pitch'].map(x=>'<div><small>'+x+'</small><b></b></div>').join('')+'</div>'+
+ '<div class="traces"><div class="row"><span>Stance timeline</span><span>Normal load</span></div>'+
+ legs.map((leg,i)=>'<div class="foot"><b style="color:'+colors[i]+'">'+leg+'</b><canvas></canvas><output></output></div>').join('')+
+ '<div class="row"><select aria-label="Plot series">'+charts.map((c,i)=>'<option value="'+i+'">'+c[0]+'</option>').join('')+'</select><span class="scale"></span></div><canvas class="chart"></canvas></div>';
+ if(wheeled){
+  el.querySelector('.traces').insertAdjacentHTML('beforeend',
+   '<div class="roll">Effective rolling fraction <b>'+fmt(100*s.rolling_fraction,1)+'%</b></div>'+
+   '<div class="wheel wheelHead"><span></span><span>rad/s</span><span>Roll · m</span><span>Slip · m/s</span><span>Torque</span><span>State</span></div>'+
+   legs.map((leg,i)=>'<div class="wheel live"><b style="color:'+colors[i]+'">'+leg+'</b><span></span><span></span><span></span><span></span><span></span></div>').join(''))
+  r.wheels=el.querySelectorAll('.live')
+ }
+ get('grid').append(el);
+ r.vid=el.querySelector('video');r.vid.muted=true;r.vid.src='data:video/mp4;base64,'+r.video;delete r.video;
+ // Seek only after the decoded first frame is submitted to the compositor.
+ const ready=()=>requestAnimationFrame(()=>{
+  if(r.el.isConnected){r.ready=true;sync(r,true)}
+ })
+ if(r.vid.requestVideoFrameCallback)r.vid.requestVideoFrameCallback(ready)
+ else r.vid.addEventListener('canplay',ready,{once:true})
+ r.vid.onclick=toggle;
+ r.metrics=el.querySelectorAll('.metrics b');r.forces=el.querySelectorAll('output');r.stamp=el.querySelector('.stamp')
+ r.canvases=[...el.querySelectorAll('canvas')];
+ el.querySelector('select').onchange=e=>{document.querySelectorAll('.traces select').forEach(x=>x.value=e.target.value);redraw()}
+ for(const cv of r.canvases){
+  function jump(e){let x=(e.clientX-cv.getBoundingClientRect().left)/cv.clientWidth;move(x*(mode.value==='time'?r.T/total:1))}
+  cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);jump(e)}
+  cv.onpointermove=e=>{if(cv.hasPointerCapture(e.pointerId))jump(e)}
+ }
+ get('audit').insertAdjacentHTML('beforeend','<tr>'+[r.name,fmt(r.T)+' s',s.min_support+' / '+N,fmt(s.support_seconds[0],3)+' s',fmt(s.peak_force_bw)+' BW',fmt(s.peak_pitch_deg,1)+'°',fmt(s.max_loaded_gap_mm,3)+' mm',fmt(s.peak_loaded_slip_mps,3)+' m/s',fmt(100*s.max_force_residual_bw)+'%',fmt(100*s.max_moment_residual_bw_height)+'%',fmt(100*s.max_speed_ratio,1)+'%',fmt(100*s.max_torque_ratio,1)+'%',...(wheeled?[fmt(100*s.rolling_fraction,1)+'%']:[])].map(x=>'<td>'+x+'</td>').join('')+'</tr>')
+}
+function redraw(){
+ for(const r of runs){
+  const [name,lo,hi,fields,unit]=charts[+r.el.querySelector('select').value]
+  r.el.querySelector('.scale').textContent=lo+' … '+hi+' '+unit
+  r.layers=r.canvases.map((cv,j)=>{
+   const layer=document.createElement('canvas'),w=layer.width=cv.width=cv.clientWidth*2,h=layer.height=cv.height=cv.clientHeight*2,c=layer.getContext('2d');
+   c.fillStyle=j===N?'#fafbfc':'#e9eef4';c.fillRect(0,0,w,h)
+   if(j<N){
+    c.fillStyle=colors[j]
+    let start=null
+    r.data.forEach((d,i)=>{
+     if(d[j+mask]&&start===null)start=d[0]
+     if(start!==null&&(!d[j+mask]||i===r.data.length-1)){
+      c.fillRect(start/r.T*w,0,(d[0]-start)/r.T*w,h);start=null
+     }
+    })
+   }else{
+    c.strokeStyle='#dde5ee';c.lineWidth=1
+    for(let k=0;k<=4;k++){c.beginPath();c.moveTo(0,k*h/4);c.lineTo(w,k*h/4);c.stroke()}
+    fields.forEach((key,k)=>{
+     c.strokeStyle=fields.length===1?'#256697':colors[k];c.lineWidth=2.6;c.beginPath()
+     let gap=true
+     for(const d of r.data){
+      if(key>=slipIndex&&key<hub&&!d[mask+key-slipIndex]){gap=true;continue}
+      const x=d[0]/r.T*w,y=(hi-d[key])/(hi-lo)*h
+      if(gap)c.moveTo(x,y);else c.lineTo(x,y)
+      gap=false
+     }
+     c.stroke()
+    })
+   }
+   return layer
+  })
+ }
+ update(true)
+}
+function sync(r,hard){
+ const v=r.vid,t=mode.value==='time'?Math.min(pos*total,r.T):pos*r.T;
+ const f=t/r.T,rate=+speed.value*(mode.value==='time'?1:r.T/total);
+ if(r.ready && v.readyState>=1){
+  const vt=Math.min(v.duration-.002,f*v.duration)
+  if(hard||Math.abs(vt-v.currentTime)>.075)v.currentTime=Math.max(0,vt);
+  if(playing&&f<1){
+   if(Math.abs(v.playbackRate-rate)>1e-5)v.playbackRate=Math.max(.063,rate);if(v.paused)v.play().catch(()=>{})
+  }else if(!v.paused)v.pause()
+ }
+ const d=f===1?r.data.at(-1):r.data[Math.min(r.data.length-1,Math.round(t*250))];
+ r.stamp.textContent=fmt(t)+' / '+fmt(r.T)+' s'
+ r.metrics[0].textContent=d[1]+' / '+N;r.metrics[1].textContent=fmt(d.at(-1)/r.weight)+' BW';r.metrics[2].textContent=fmt(d[pitch],1)+'°'
+ r.forces.forEach((x,i)=>x.textContent=fmt(Math.max(d[2+i],0),0)+' N')
+ if(wheeled)r.wheels.forEach((row,i)=>{
+  const cell=row.children,active=d[mask+i],slip=d[slipIndex+i]
+  cell[1].textContent=fmt(d[spin+i])
+  cell[2].textContent=fmt(d[distance+i],3)
+  cell[3].textContent=active?fmt(slip,3):'—'
+  cell[4].textContent=fmt(d[torque+i],1)+'%'
+  cell[5].textContent=!active?'Swing':slip>.05?'Slip':Math.abs(d[hub+i])<.01?'Hold':'Roll'
+  cell[5].style.color=!active?'#748699':slip>.05?'#b43e15':'#007668'
+ })
+ if(r.layers)r.canvases.forEach((cv,i)=>{
+  const c=cv.getContext('2d');c.drawImage(r.layers[i],0,0);c.fillStyle='#132d43';c.fillRect(f*(cv.width-3),0,3,cv.height)
+ })
+}
+function update(hard=false){
+ seek.value=pos;get('clock').textContent=mode.value==='time'?fmt(pos*total)+' s':fmt(100*pos,1)+'%'
+ get('play').textContent=playing?'Ⅱ Pause':'▶ Play';runs.forEach(r=>sync(r,hard))
+}
+function move(p){pos=Math.max(0,Math.min(1,p));now=performance.now();update(true)}
+function toggle(){if(pos>=1)pos=0;playing=!playing;now=performance.now();update(true);cancelAnimationFrame(frame);if(playing)frame=requestAnimationFrame(tick)}
+function tick(t){
+ if(!playing)return
+ pos=Math.min(1,pos+Math.max(0,t-now)*speed.value/(total*1000));now=t
+ if(pos>=1)playing=false
+ update();cancelAnimationFrame(frame);if(playing)frame=requestAnimationFrame(tick)
+}
+get('play').onclick=toggle;get('reset').onclick=()=>{playing=false;move(0)}
+seek.oninput=()=>move(+seek.value);speed.onchange=()=>update(true);mode.onchange=()=>move(pos)
+window.onkeydown=e=>{
+ if(['SELECT','INPUT','BUTTON'].includes(e.target.tagName))return
+ if(e.code==='Space'){e.preventDefault();toggle()}
+ if(e.key.startsWith('Arrow')){playing=false;move(pos+(e.key==='ArrowRight'?1:-1)/total/30)}
+}
+runs.forEach(init);window.onresize=redraw;pos=.37;redraw()
+dispose=()=>{playing=false;cancelAnimationFrame(frame);for(const r of runs){r.vid.pause();r.vid.removeAttribute('src');r.vid.load()}}
+}
+populate()
+</script>
+</html>

@@ -1,0 +1,4 @@
+# Phase 3 | 2026-12-24
+Revision 1 functional acceptance passed for 18/18. Added three terrain presets, crossing solver and verification, multi-group offline comparison, CLI/API integration and regression tests. No changes to prior output folders. See experiments.md for failed trials and checks. Deliverables under outputs/anyterrain/phase3 are index.html, summary.json and trajectories.zip. These generated outputs are ignored by Git. Keep the numerical seeds for reproducibility.
+
+Open for repository checks only. Ruff and 34 targeted tests passed. pre-commit run --all-files cannot start because the repo has no .pre-commit-config.yaml. Boundary test reports 20 pre-existing issue files with CJK characters. git diff --check identifies pre-existing whitespace in assets/l2w/robot.json:200. No unrelated work changed. Next action is to rerun those checks once the repository configuration and existing hygiene issues are resolved. No commit or push.

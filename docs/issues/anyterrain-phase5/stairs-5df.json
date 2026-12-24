@@ -1,0 +1,1346 @@
+{
+  "tron2_sf/stairs/free": {
+    "config": {
+      "robot": "tron2_sf",
+      "terrain": {
+        "type": "stairs",
+        "steps": 6,
+        "depth": 0.3,
+        "height": 0.15,
+        "width": 2.0,
+        "friction": 0.6
+      },
+      "style": {
+        "preset": "free",
+        "min_support": 0,
+        "min_normal_force_n": 5.2476633,
+        "contact_gap_tol_m": 0.001,
+        "max_pitch_deg": null,
+        "max_total_force_bw": null,
+        "min_normal_force_bw": null
+      },
+      "duration": [
+        1.5,
+        6.05
+      ],
+      "solver": {
+        "intervals": 288,
+        "warm_start": "./seed.npz",
+        "max_iter": 200,
+        "redistribute_s": null
+      }
+    },
+    "history": [
+      {
+        "ok": true,
+        "status": "Solve_Succeeded",
+        "iters": 57,
+        "wall_s": 38.38322596496437,
+        "setup_s": 0.976115491008386,
+        "objective": 75.13583815538404,
+        "nx": 9866,
+        "ng": 28037,
+        "mu_last": 1.1230263185179083e-11,
+        "inf_pr_last": 2.0271019546749044e-14,
+        "n": 288,
+        "epsilon": 5e-06,
+        "T": 6.05,
+        "subdivisions": 2
+      }
+    ],
+    "seed_sha256": "4df67373c61c90e67518031375186730e265894302cb70c447e7bbc8c1281200",
+    "status": "accepted",
+    "solution_sha256": "93702cfe4b5b321033348338be5e0985e4d5664d6cdff6a31ff60d21ef38a08e",
+    "verification": {
+      "cells": 27648,
+      "min_support": 1,
+      "uncertified_cells": 0,
+      "max_off_tread_N": 0.10217842199414232,
+      "max_pitch_bound_deg": 1.661403847186072,
+      "max_load_mg": 1.505815410607378,
+      "min_load_mg": 0.16972247066140764,
+      "duration_s": 6.05,
+      "samples": 6051,
+      "sampled_min": 1,
+      "support_seconds": [
+        0.0,
+        4.43,
+        1.6199999999999997
+      ],
+      "peak_pitch_deg": 1.661264974964666,
+      "peak_force_bw": 1.5057332332149516,
+      "max_loaded_gap_mm": 0.4420111779122049,
+      "max_off_surface_sum_n": 0.09877199047577997,
+      "peak_loaded_slip_mps": 0.004749759205520982,
+      "max_force_residual_bw": 0.0019788246585762123,
+      "max_moment_residual_bw_height": 0.0011368425749858932,
+      "max_speed_ratio": 0.43966778049077027,
+      "max_torque_ratio": 0.9518653135882517,
+      "motor_envelope": 0.4411829330004916,
+      "joint_violation_rad": 0.0,
+      "friction_violation_n": 3.729451071763575e-08,
+      "endpoint_speed": 0.0,
+      "endpoint_error": 2.2180593473031252e-10,
+      "environment_mm": 0.0,
+      "self_mm": 0.0,
+      "visited": {
+        "L": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "R": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "sampled_min_gap_mm": 0.31732681450957756,
+      "failures": [],
+      "flights": []
+    },
+    "support_crosscheck_48": {
+      "cells": 55296,
+      "min_support": 1,
+      "uncertified_cells": 0,
+      "max_off_tread_N": 0.10174051118247893,
+      "max_pitch_bound_deg": 1.661403847186072,
+      "max_load_mg": 1.505815410607378,
+      "min_load_mg": 0.16972247066140764
+    }
+  },
+  "tron2_sf/stairs/walk": {
+    "config": {
+      "robot": "tron2_sf",
+      "terrain": {
+        "type": "stairs",
+        "steps": 6,
+        "depth": 0.3,
+        "height": 0.15,
+        "width": 2.0,
+        "friction": 0.6
+      },
+      "style": {
+        "preset": "walk",
+        "min_support": 1,
+        "min_normal_force_n": 5.2476633,
+        "contact_gap_tol_m": 0.001,
+        "max_pitch_deg": 35.0,
+        "max_total_force_bw": 1.4,
+        "min_normal_force_bw": null
+      },
+      "duration": [
+        1.5,
+        6.3
+      ],
+      "solver": {
+        "intervals": 288,
+        "warm_start": "./seed.npz",
+        "max_iter": 200,
+        "redistribute_s": null
+      }
+    },
+    "history": [
+      {
+        "ok": true,
+        "status": "Solve_Succeeded",
+        "iters": 86,
+        "wall_s": 45.54896568192635,
+        "setup_s": 0.7597696399316192,
+        "objective": 72.42545178980151,
+        "nx": 9866,
+        "ng": 28037,
+        "mu_last": 5.699687209452792e-11,
+        "inf_pr_last": 2.9895078603516543e-12,
+        "n": 288,
+        "epsilon": 5e-06,
+        "T": 6.3,
+        "subdivisions": 2
+      }
+    ],
+    "seed_sha256": "2cdd36a13f3a9c7238febce50d901aa6fa65c3994dbbe11c7c5ad6f1568b6973",
+    "status": "accepted",
+    "solution_sha256": "24b494c1aa6c89002b249ba6b915424585a09d624da4b28c8c930f95ba438203",
+    "verification": {
+      "cells": 27648,
+      "min_support": 1,
+      "uncertified_cells": 0,
+      "max_off_tread_N": 0.10083013578683056,
+      "max_pitch_bound_deg": 1.3981451708851456,
+      "max_load_mg": 1.4000000000490747,
+      "min_load_mg": 0.5200000002353952,
+      "duration_s": 6.3,
+      "samples": 6301,
+      "sampled_min": 1,
+      "support_seconds": [
+        0.0,
+        4.653999999999999,
+        1.6460000000000008
+      ],
+      "peak_pitch_deg": 1.3980732300341192,
+      "peak_force_bw": 1.4000000000490256,
+      "max_loaded_gap_mm": 0.4471624308587663,
+      "max_off_surface_sum_n": 0.09884917725126985,
+      "peak_loaded_slip_mps": 0.004770344893141541,
+      "max_force_residual_bw": 0.0018491013929642496,
+      "max_moment_residual_bw_height": 0.0010508048528098737,
+      "max_speed_ratio": 0.4316203257574698,
+      "max_torque_ratio": 0.9517943489851484,
+      "motor_envelope": 0.4323259634565002,
+      "joint_violation_rad": 0.0,
+      "friction_violation_n": 3.3512762058511806e-08,
+      "endpoint_speed": 0.0,
+      "endpoint_error": 2.841801180226283e-10,
+      "environment_mm": 0.0,
+      "self_mm": 0.0,
+      "visited": {
+        "L": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "R": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "sampled_min_gap_mm": 0.31776117055709596,
+      "failures": [],
+      "flights": []
+    },
+    "support_crosscheck_48": {
+      "cells": 55296,
+      "min_support": 1,
+      "uncertified_cells": 0,
+      "max_off_tread_N": 0.1004002966768773,
+      "max_pitch_bound_deg": 1.3981451708851456,
+      "max_load_mg": 1.4000000000490747,
+      "min_load_mg": 0.5200000002353952
+    }
+  },
+  "tron2_sf/stairs/stable": {
+    "config": {
+      "robot": "tron2_sf",
+      "terrain": {
+        "type": "stairs",
+        "steps": 6,
+        "depth": 0.3,
+        "height": 0.15,
+        "width": 2.0,
+        "friction": 0.6
+      },
+      "style": {
+        "preset": "stable",
+        "min_support": 1,
+        "min_normal_force_n": 5.2476633,
+        "contact_gap_tol_m": 0.001,
+        "max_pitch_deg": 35.0,
+        "max_total_force_bw": 1.4,
+        "min_normal_force_bw": null
+      },
+      "duration": [
+        1.5,
+        6.48
+      ],
+      "solver": {
+        "intervals": 288,
+        "warm_start": "./seed.npz",
+        "max_iter": 200,
+        "redistribute_s": null
+      }
+    },
+    "history": [
+      {
+        "ok": true,
+        "status": "Solve_Succeeded",
+        "iters": 41,
+        "wall_s": 25.266336682951078,
+        "setup_s": 0.997119819978252,
+        "objective": 172.42783429461247,
+        "nx": 9866,
+        "ng": 28037,
+        "mu_last": 1.1391908609867013e-11,
+        "inf_pr_last": 8.896204433178818e-13,
+        "n": 288,
+        "epsilon": 5e-06,
+        "T": 6.48,
+        "subdivisions": 2
+      }
+    ],
+    "seed_sha256": "b5faeb68dadd3baba45573c851eb20dfd827a7798ab5d2e7f68e5c7932db0e82",
+    "status": "accepted",
+    "solution_sha256": "398a2d6c0d35d4aaebf6ea7289679060bcb32adae1802dba847cb7cfc3312e72",
+    "verification": {
+      "cells": 27648,
+      "min_support": 1,
+      "uncertified_cells": 0,
+      "max_off_tread_N": 0.09938105025912986,
+      "max_pitch_bound_deg": 1.6400118116091211,
+      "max_load_mg": 1.4000000001356094,
+      "min_load_mg": 0.5199999999544227,
+      "duration_s": 6.48,
+      "samples": 6481,
+      "sampled_min": 1,
+      "support_seconds": [
+        0.0,
+        4.962,
+        1.5180000000000007
+      ],
+      "peak_pitch_deg": 1.6398828929884557,
+      "peak_force_bw": 1.4000000001356097,
+      "max_loaded_gap_mm": 0.4385267869081999,
+      "max_off_surface_sum_n": 0.097245950815986,
+      "peak_loaded_slip_mps": 0.004851597906757536,
+      "max_force_residual_bw": 0.001821768237625969,
+      "max_moment_residual_bw_height": 0.0009207173990176217,
+      "max_speed_ratio": 0.4233604281442813,
+      "max_torque_ratio": 0.9516287608840469,
+      "motor_envelope": 0.42552377238128514,
+      "joint_violation_rad": 0.0,
+      "friction_violation_n": 3.7419853828521925e-08,
+      "endpoint_speed": 0.0,
+      "endpoint_error": 4.0347046645523854e-10,
+      "environment_mm": 0.0,
+      "self_mm": 0.0,
+      "visited": {
+        "L": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "R": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "sampled_min_gap_mm": 0.3153361676506705,
+      "failures": [],
+      "flights": []
+    },
+    "support_crosscheck_48": {
+      "cells": 55296,
+      "min_support": 1,
+      "uncertified_cells": 0,
+      "max_off_tread_N": 0.09857245173852258,
+      "max_pitch_bound_deg": 1.6400118116091211,
+      "max_load_mg": 1.4000000001356094,
+      "min_load_mg": 0.5199999999544227
+    }
+  },
+  "tron2_wf/stairs/free": {
+    "config": {
+      "robot": "tron2_wf",
+      "terrain": {
+        "type": "stairs",
+        "steps": 6,
+        "depth": 0.3,
+        "height": 0.15,
+        "width": 2.0,
+        "friction": 0.6
+      },
+      "style": {
+        "preset": "free",
+        "min_support": 0,
+        "min_normal_force_n": 5.2300053,
+        "contact_gap_tol_m": 0.001,
+        "max_pitch_deg": null,
+        "max_total_force_bw": null,
+        "min_normal_force_bw": null
+      },
+      "duration": [
+        1.5,
+        7.8
+      ],
+      "solver": {
+        "intervals": 180,
+        "warm_start": "./seed.npz",
+        "max_iter": 200,
+        "redistribute_s": null
+      }
+    },
+    "history": [
+      {
+        "ok": true,
+        "status": "Solve_Succeeded",
+        "iters": 80,
+        "wall_s": 36.63820138503797,
+        "setup_s": 0.6875419069547206,
+        "objective": 86.24241473239704,
+        "nx": 5108,
+        "ng": 14309,
+        "mu_last": 2.2658273189361696e-10,
+        "inf_pr_last": 3.12433390430856e-11,
+        "n": 180,
+        "epsilon": 3e-06,
+        "T": 7.8,
+        "subdivisions": 3
+      }
+    ],
+    "seed_sha256": "c5e166a9946ed5ec25b2138b5b20372de23753a714ba72e6a8719099c0c214ac",
+    "status": "accepted",
+    "solution_sha256": "cf32b4293c3057e2858fe0ecb308e53b65c0e21649407bc5a8ea5e0861966897",
+    "verification": {
+      "cells": 34560,
+      "min_support": 1,
+      "uncertified_cells": 0,
+      "max_off_tread_N": 0.016167276352477302,
+      "max_pitch_bound_deg": 4.273844176196986,
+      "max_load_mg": 1.5935559486868471,
+      "min_load_mg": 0.19380710413124638,
+      "duration_s": 7.8,
+      "samples": 7801,
+      "sampled_min": 1,
+      "support_seconds": [
+        0.0,
+        4.244999999999999,
+        3.555000000000001
+      ],
+      "peak_pitch_deg": 4.269793772867255,
+      "peak_force_bw": 1.5935559486868465,
+      "max_loaded_gap_mm": 0.43258080252015285,
+      "max_off_surface_sum_n": 0.01616727635247763,
+      "peak_loaded_slip_mps": 0.02202570519281197,
+      "max_force_residual_bw": 0.00852690926448265,
+      "max_moment_residual_bw_height": 0.006417675999440624,
+      "max_speed_ratio": 0.6262871546386857,
+      "max_torque_ratio": 0.9527686460422087,
+      "motor_envelope": 0.638995607492414,
+      "joint_violation_rad": 0.0,
+      "friction_violation_n": 2.7857144791279388e-08,
+      "endpoint_speed": 2.842170943040401e-14,
+      "endpoint_error": 2.424243916721025e-09,
+      "environment_mm": 0.0,
+      "self_mm": 0.0,
+      "visited": {
+        "L": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "R": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "rolling_fraction": 0.27749721344196965,
+      "wheel_distance_m": [
+        0.45615876910865394,
+        0.5428314285999751
+      ],
+      "wheel_peak_torque_nm": [
+        18.352389883997937,
+        12.794474022270919
+      ],
+      "wheel_peak_speed_rad_s": [
+        19.43310279253798,
+        17.515876604511107
+      ],
+      "sampled_min_gap_mm": 0.34014187173014854,
+      "failures": [],
+      "flights": []
+    },
+    "support_crosscheck_48": {
+      "cells": 69120,
+      "min_support": 1,
+      "uncertified_cells": 0,
+      "max_off_tread_N": 0.016167276352477302,
+      "max_pitch_bound_deg": 4.273844176196986,
+      "max_load_mg": 1.5935559486868471,
+      "min_load_mg": 0.19380710413124638
+    },
+    "loaded_slip_soft_target_met": true
+  },
+  "tron2_wf/stairs/hybrid": {
+    "config": {
+      "robot": "tron2_wf",
+      "terrain": {
+        "type": "stairs",
+        "steps": 6,
+        "depth": 0.3,
+        "height": 0.15,
+        "width": 2.0,
+        "friction": 0.6
+      },
+      "style": {
+        "preset": "hybrid",
+        "min_support": 1,
+        "min_normal_force_n": 5.2300053,
+        "contact_gap_tol_m": 0.001,
+        "max_pitch_deg": 35.0,
+        "max_total_force_bw": 1.4,
+        "min_normal_force_bw": null
+      },
+      "duration": [
+        1.5,
+        8.0
+      ],
+      "solver": {
+        "intervals": 180,
+        "warm_start": "./seed.npz",
+        "max_iter": 200,
+        "redistribute_s": null
+      }
+    },
+    "history": [
+      {
+        "ok": true,
+        "status": "Solve_Succeeded",
+        "iters": 42,
+        "wall_s": 20.31227721797768,
+        "setup_s": 0.6871845480054617,
+        "objective": 87.17594891365505,
+        "nx": 5108,
+        "ng": 14309,
+        "mu_last": 5.397040073910501e-11,
+        "inf_pr_last": 8.87060090909008e-12,
+        "n": 180,
+        "epsilon": 3e-06,
+        "T": 8.0,
+        "subdivisions": 3
+      }
+    ],
+    "seed_sha256": "b23bc2ac26207f6a2c1aa707a9ceee429fdb4268c01e8fdd2809a8dc13134fba",
+    "status": "accepted",
+    "solution_sha256": "6aa1fca7abd5a147f6e5306942c15f98135d405c82fe8dbbf5cb77e29b8c7e50",
+    "verification": {
+      "cells": 34560,
+      "min_support": 1,
+      "uncertified_cells": 0,
+      "max_off_tread_N": 0.01647907073476132,
+      "max_pitch_bound_deg": 4.589473853387566,
+      "max_load_mg": 1.4000000001048225,
+      "min_load_mg": 0.5200000000354195,
+      "duration_s": 8.0,
+      "samples": 8001,
+      "sampled_min": 1,
+      "support_seconds": [
+        0.0,
+        4.875,
+        3.125
+      ],
+      "peak_pitch_deg": 4.586257185207706,
+      "peak_force_bw": 1.4000000001048225,
+      "max_loaded_gap_mm": 0.4364627921500386,
+      "max_off_surface_sum_n": 0.01643787297960096,
+      "peak_loaded_slip_mps": 0.0348094453621142,
+      "max_force_residual_bw": 0.008626443336447492,
+      "max_moment_residual_bw_height": 0.006646155604330518,
+      "max_speed_ratio": 0.6147644571303872,
+      "max_torque_ratio": 0.9524923628774293,
+      "motor_envelope": 0.6275467435413272,
+      "joint_violation_rad": 0.0,
+      "friction_violation_n": 3.451802839039351e-08,
+      "endpoint_speed": 2.842170943040401e-14,
+      "endpoint_error": 2.321889347456363e-09,
+      "environment_mm": 0.0,
+      "self_mm": 0.0,
+      "visited": {
+        "L": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "R": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "rolling_fraction": 0.25734317094607034,
+      "wheel_distance_m": [
+        0.4062007376725106,
+        0.5202348869739002
+      ],
+      "wheel_peak_torque_nm": [
+        20.148422790700938,
+        11.582487882203578
+      ],
+      "wheel_peak_speed_rad_s": [
+        18.992604236774454,
+        16.969154167541774
+      ],
+      "sampled_min_gap_mm": 0.328493497196658,
+      "failures": [],
+      "flights": []
+    },
+    "support_crosscheck_48": {
+      "cells": 69120,
+      "min_support": 1,
+      "uncertified_cells": 0,
+      "max_off_tread_N": 0.01647907073476132,
+      "max_pitch_bound_deg": 4.589473853387566,
+      "max_load_mg": 1.4000000001048225,
+      "min_load_mg": 0.5200000000354195
+    },
+    "loaded_slip_soft_target_met": true
+  },
+  "tron2_wf/stairs/stable": {
+    "config": {
+      "robot": "tron2_wf",
+      "terrain": {
+        "type": "stairs",
+        "steps": 6,
+        "depth": 0.3,
+        "height": 0.15,
+        "width": 2.0,
+        "friction": 0.6
+      },
+      "style": {
+        "preset": "stable",
+        "min_support": 1,
+        "min_normal_force_n": 5.2300053,
+        "contact_gap_tol_m": 0.001,
+        "max_pitch_deg": 35.0,
+        "max_total_force_bw": 1.4,
+        "min_normal_force_bw": null
+      },
+      "duration": [
+        1.5,
+        8.25
+      ],
+      "solver": {
+        "intervals": 180,
+        "warm_start": "./seed.npz",
+        "max_iter": 200,
+        "redistribute_s": null
+      }
+    },
+    "history": [
+      {
+        "ok": true,
+        "status": "Solve_Succeeded",
+        "iters": 40,
+        "wall_s": 17.671125925029628,
+        "setup_s": 0.6974804579513147,
+        "objective": 223.91789301594883,
+        "nx": 5108,
+        "ng": 14309,
+        "mu_last": 7.313675917100866e-11,
+        "inf_pr_last": 8.870148488210051e-11,
+        "n": 180,
+        "epsilon": 3e-06,
+        "T": 8.25,
+        "subdivisions": 3
+      }
+    ],
+    "seed_sha256": "9771b83d6c2fa7c34d27d6b316e56733fe14ee342756823212471b05948d41dc",
+    "status": "accepted",
+    "solution_sha256": "47af8c55cf3f904351bdf216820cdd1a2732bbc3294c9d6c30ea0e6419ff0372",
+    "verification": {
+      "cells": 34560,
+      "min_support": 1,
+      "uncertified_cells": 0,
+      "max_off_tread_N": 0.017466739260809952,
+      "max_pitch_bound_deg": 3.782852864742909,
+      "max_load_mg": 1.4000000001276367,
+      "min_load_mg": 0.519999999981585,
+      "duration_s": 8.25,
+      "samples": 8251,
+      "sampled_min": 1,
+      "support_seconds": [
+        0.0,
+        4.860999999999996,
+        3.389000000000004
+      ],
+      "peak_pitch_deg": 3.775378410800669,
+      "peak_force_bw": 1.400000000127577,
+      "max_loaded_gap_mm": 0.43551372814853995,
+      "max_off_surface_sum_n": 0.0174303272236861,
+      "peak_loaded_slip_mps": 0.03211821617578069,
+      "max_force_residual_bw": 0.009515850989523867,
+      "max_moment_residual_bw_height": 0.006416187387379701,
+      "max_speed_ratio": 0.6424429528447911,
+      "max_torque_ratio": 0.9495867821666591,
+      "motor_envelope": 0.6580053765487133,
+      "joint_violation_rad": 0.0,
+      "friction_violation_n": 3.618577199435128e-08,
+      "endpoint_speed": 0.0,
+      "endpoint_error": 2.1959054574693937e-09,
+      "environment_mm": 0.0,
+      "self_mm": 0.0,
+      "visited": {
+        "L": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "R": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "rolling_fraction": 0.25823837451734116,
+      "wheel_distance_m": [
+        0.4145472591130757,
+        0.5151111669606582
+      ],
+      "wheel_peak_torque_nm": [
+        20.73325060867471,
+        11.859595257923724
+      ],
+      "wheel_peak_speed_rad_s": [
+        20.128254597524595,
+        18.89518947129133
+      ],
+      "sampled_min_gap_mm": 0.3287132603079779,
+      "failures": [],
+      "flights": []
+    },
+    "support_crosscheck_48": {
+      "cells": 69120,
+      "min_support": 1,
+      "uncertified_cells": 0,
+      "max_off_tread_N": 0.017466739260809952,
+      "max_pitch_bound_deg": 3.782852864742909,
+      "max_load_mg": 1.4000000001276367,
+      "min_load_mg": 0.519999999981585
+    },
+    "loaded_slip_soft_target_met": true
+  },
+  "beni/stairs/free": {
+    "config": {
+      "robot": "beni",
+      "terrain": {
+        "type": "stairs",
+        "steps": 6,
+        "depth": 0.3,
+        "height": 0.15,
+        "width": 2.0,
+        "friction": 0.6
+      },
+      "style": {
+        "preset": "free",
+        "min_support": 0,
+        "min_normal_force_n": 0.24680369391885,
+        "contact_gap_tol_m": 0.001,
+        "max_pitch_deg": null,
+        "max_total_force_bw": null,
+        "min_normal_force_bw": null
+      },
+      "duration": [
+        1.5,
+        4.0
+      ],
+      "solver": {
+        "intervals": 120,
+        "warm_start": "./seed.npz",
+        "max_iter": 200,
+        "redistribute_s": null
+      }
+    },
+    "history": [
+      {
+        "ok": false,
+        "status": "Maximum_Iterations_Exceeded",
+        "iters": 200,
+        "wall_s": 23.63613240001723,
+        "setup_s": 0.21966337994672358,
+        "objective": 77.75167216744194,
+        "nx": 2936,
+        "ng": 7867,
+        "mu_last": 2e-07,
+        "inf_pr_last": 0.04380086395417739,
+        "n": 120,
+        "epsilon": 5e-06,
+        "T": 4.0
+      }
+    ],
+    "seed_sha256": "32b1b7c762f620efe2f1b84c217ede17156408834beac61440de2923656eb418",
+    "status": "unsuccessful"
+  },
+  "beni/stairs/hybrid": {
+    "config": {
+      "robot": "beni",
+      "terrain": {
+        "type": "stairs",
+        "steps": 6,
+        "depth": 0.3,
+        "height": 0.15,
+        "width": 2.0,
+        "friction": 0.6
+      },
+      "style": {
+        "preset": "hybrid",
+        "min_support": 1,
+        "min_normal_force_n": 0.24680369391885,
+        "contact_gap_tol_m": 0.001,
+        "max_pitch_deg": 35.0,
+        "max_total_force_bw": 1.4,
+        "min_normal_force_bw": null
+      },
+      "duration": [
+        1.5,
+        3.5
+      ],
+      "solver": {
+        "intervals": 180,
+        "warm_start": "./seed.npz",
+        "max_iter": 200,
+        "redistribute_s": null
+      }
+    },
+    "history": [
+      {
+        "ok": false,
+        "status": "Maximum_Iterations_Exceeded",
+        "iters": 200,
+        "wall_s": 37.08994371001609,
+        "setup_s": 0.28327849693596363,
+        "objective": 24.126641996089255,
+        "nx": 4376,
+        "ng": 11767,
+        "mu_last": 2e-07,
+        "inf_pr_last": 0.2747073133615727,
+        "n": 180,
+        "epsilon": 5e-06,
+        "T": 3.5
+      }
+    ],
+    "seed_sha256": "18f24f9787fb581a456708eb8f09d7f2b110722c8e1771e1008cb55752643dc5",
+    "status": "unsuccessful"
+  },
+  "beni/stairs/stable": {
+    "config": {
+      "robot": "beni",
+      "terrain": {
+        "type": "stairs",
+        "steps": 6,
+        "depth": 0.3,
+        "height": 0.15,
+        "width": 2.0,
+        "friction": 0.6
+      },
+      "style": {
+        "preset": "stable",
+        "min_support": 1,
+        "min_normal_force_n": 0.24680369391885,
+        "contact_gap_tol_m": 0.001,
+        "max_pitch_deg": 35.0,
+        "max_total_force_bw": 1.4,
+        "min_normal_force_bw": null
+      },
+      "duration": [
+        1.5,
+        4.2
+      ],
+      "solver": {
+        "intervals": 180,
+        "warm_start": "./seed.npz",
+        "max_iter": 200,
+        "redistribute_s": null
+      }
+    },
+    "history": [
+      {
+        "ok": false,
+        "status": "Maximum_Iterations_Exceeded",
+        "iters": 200,
+        "wall_s": 39.89027567394078,
+        "setup_s": 0.2935676609631628,
+        "objective": 60.56300097663832,
+        "nx": 4376,
+        "ng": 11767,
+        "mu_last": 2e-07,
+        "inf_pr_last": 0.25003842503031165,
+        "n": 180,
+        "epsilon": 5e-06,
+        "T": 4.2
+      }
+    ],
+    "seed_sha256": "86185943cec0cdcb1e8b34da8e5af32cefec3e3ecee66629455a66a7a2751fcd",
+    "status": "unsuccessful"
+  },
+  "beni/stairs_03/free": {
+    "config": {
+      "robot": "beni",
+      "terrain": {
+        "type": "stairs",
+        "steps": 6,
+        "depth": 0.09,
+        "height": 0.045,
+        "width": 0.6,
+        "friction": 0.6
+      },
+      "style": {
+        "preset": "free",
+        "min_support": 0,
+        "min_normal_force_n": 0.24680369391885,
+        "contact_gap_tol_m": 0.001,
+        "max_pitch_deg": null,
+        "max_total_force_bw": null,
+        "min_normal_force_bw": null
+      },
+      "duration": [
+        1.5,
+        2.4
+      ],
+      "solver": {
+        "intervals": 120,
+        "warm_start": "./seed.npz",
+        "max_iter": 200,
+        "redistribute_s": null
+      }
+    },
+    "history": [
+      {
+        "ok": true,
+        "status": "Solve_Succeeded",
+        "iters": 45,
+        "wall_s": 6.911580118001439,
+        "setup_s": 0.1204900270095095,
+        "objective": 6.975793336912061,
+        "nx": 2936,
+        "ng": 7867,
+        "mu_last": 7.948042567918771e-11,
+        "inf_pr_last": 1.9019996966296304e-09,
+        "n": 120,
+        "epsilon": 5e-06,
+        "T": 2.4,
+        "subdivisions": 4
+      }
+    ],
+    "seed_sha256": "8b46d5703c0bc57319e12006bc4015cc6b5c9f99f4e5f6f6e1806be2b5360cc1",
+    "status": "accepted",
+    "solution_sha256": "23a4dd61ea2c3f7b1528d225d919f46fb46dc3adb42beb034fb68d3647a76453",
+    "verification": {
+      "cells": 46080,
+      "min_support": 0,
+      "uncertified_cells": 0,
+      "max_off_tread_N": 0.0013283659522266692,
+      "max_pitch_bound_deg": 5.463309914922986,
+      "max_load_mg": 2.7496057416642437,
+      "min_load_mg": 4.456051683220602e-09,
+      "duration_s": 2.4,
+      "samples": 2401,
+      "sampled_min": 0,
+      "support_seconds": [
+        0.6059999999999997,
+        0.0,
+        1.7940000000000005
+      ],
+      "peak_pitch_deg": 5.462780480126046,
+      "peak_force_bw": 2.749605741664244,
+      "max_loaded_gap_mm": 0.4398137948546932,
+      "max_off_surface_sum_n": 0.0025122363120654483,
+      "peak_loaded_slip_mps": 0.010902751539164864,
+      "max_force_residual_bw": 0.003751067731580403,
+      "max_moment_residual_bw_height": 0.00968019050458712,
+      "max_speed_ratio": 0.18399872552612892,
+      "max_torque_ratio": 0.895708458309167,
+      "motor_envelope": 0.31425702937992767,
+      "joint_violation_rad": 0.0,
+      "friction_violation_n": 0.0,
+      "endpoint_speed": 9.094947017729282e-13,
+      "endpoint_error": 6.11029200847657e-09,
+      "environment_mm": 0.0,
+      "self_mm": 0.0,
+      "visited": {
+        "L": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "R": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "rolling_fraction": 0.3989284329029794,
+      "wheel_distance_m": [
+        0.25126907746396604,
+        0.25138075003576377
+      ],
+      "wheel_peak_torque_nm": [
+        0.15043506470983228,
+        0.1500690879072803
+      ],
+      "wheel_peak_speed_rad_s": [
+        42.446029810861546,
+        42.43324148814372
+      ],
+      "sampled_min_gap_mm": 0.39138965265700376,
+      "failures": [],
+      "flights": [
+        {
+          "start_s": 0.2,
+          "end_s": 0.3,
+          "samples": 101,
+          "peak_com_error_mm": 0.0461819491193297,
+          "peak_total_normal_N": 0.00710886562740257
+        },
+        {
+          "start_s": 0.54,
+          "end_s": 0.64,
+          "samples": 101,
+          "peak_com_error_mm": 0.053758657970130366,
+          "peak_total_normal_N": 0.007149092500483082
+        },
+        {
+          "start_s": 0.88,
+          "end_s": 0.98,
+          "samples": 101,
+          "peak_com_error_mm": 0.053969208505376766,
+          "peak_total_normal_N": 0.007161993743744264
+        },
+        {
+          "start_s": 1.22,
+          "end_s": 1.32,
+          "samples": 101,
+          "peak_com_error_mm": 0.052901935639053,
+          "peak_total_normal_N": 0.007222081300656921
+        },
+        {
+          "start_s": 1.56,
+          "end_s": 1.6600000000000001,
+          "samples": 101,
+          "peak_com_error_mm": 0.04822350846499558,
+          "peak_total_normal_N": 0.006374075124467735
+        },
+        {
+          "start_s": 1.9000000000000001,
+          "end_s": 2.0,
+          "samples": 101,
+          "peak_com_error_mm": 0.04329000624046662,
+          "peak_total_normal_N": 0.006387734648251091
+        }
+      ]
+    },
+    "support_crosscheck_48": {
+      "cells": 92160,
+      "min_support": 0,
+      "uncertified_cells": 0,
+      "max_off_tread_N": 0.001327795703840254,
+      "max_pitch_bound_deg": 5.463309914922986,
+      "max_load_mg": 2.7496057416642437,
+      "min_load_mg": 4.456051683220602e-09
+    },
+    "loaded_slip_soft_target_met": true
+  },
+  "beni/stairs_03/hybrid": {
+    "config": {
+      "robot": "beni",
+      "terrain": {
+        "type": "stairs",
+        "steps": 6,
+        "depth": 0.09,
+        "height": 0.045,
+        "width": 0.6,
+        "friction": 0.6
+      },
+      "style": {
+        "preset": "hybrid",
+        "min_support": 1,
+        "min_normal_force_n": 0.24680369391885,
+        "contact_gap_tol_m": 0.001,
+        "max_pitch_deg": 35.0,
+        "max_total_force_bw": 1.4,
+        "min_normal_force_bw": null
+      },
+      "duration": [
+        1.5,
+        2.4
+      ],
+      "solver": {
+        "intervals": 240,
+        "warm_start": "./seed.npz",
+        "max_iter": 140,
+        "redistribute_s": null
+      }
+    },
+    "history": [
+      {
+        "ok": false,
+        "status": "Maximum_Iterations_Exceeded",
+        "iters": 140,
+        "wall_s": 34.127999859978445,
+        "setup_s": 0.33358395006507635,
+        "objective": 14.799821537902753,
+        "nx": 5816,
+        "ng": 15667,
+        "mu_last": 2e-07,
+        "inf_pr_last": 8.751007056415654e-05,
+        "n": 240,
+        "epsilon": 5e-06,
+        "T": 2.4,
+        "subdivisions": 3,
+        "physical_acceptance": true
+      }
+    ],
+    "seed_sha256": "628552cd5082e3b79bf50836c1d667d241bd04f144b5b383371644199a6a0ae5",
+    "status": "accepted",
+    "solution_sha256": "d01a7cc137bb9d0be79c54fb0e435c28119c799bac344732d7c7f7bb721de84d",
+    "verification": {
+      "cells": 46080,
+      "min_support": 1,
+      "uncertified_cells": 0,
+      "max_off_tread_N": 0.1597374300544851,
+      "max_pitch_bound_deg": 6.677557654598839,
+      "max_load_mg": 1.3961221461531925,
+      "min_load_mg": 0.03400388886481303,
+      "duration_s": 2.4,
+      "samples": 2401,
+      "sampled_min": 1,
+      "support_seconds": [
+        0.0,
+        1.0450000000000004,
+        1.3549999999999998
+      ],
+      "peak_pitch_deg": 6.672416671254049,
+      "peak_force_bw": 1.3961221461531927,
+      "max_loaded_gap_mm": 0.6337612321561381,
+      "max_off_surface_sum_n": 0.15137488060712911,
+      "peak_loaded_slip_mps": 0.3128196585789914,
+      "max_force_residual_bw": 0.007521400216050711,
+      "max_moment_residual_bw_height": 0.008928655491536633,
+      "max_speed_ratio": 0.14955311067468946,
+      "max_torque_ratio": 0.974731449459718,
+      "motor_envelope": 0.38988208600528074,
+      "joint_violation_rad": 0.0,
+      "friction_violation_n": 0.0,
+      "endpoint_speed": 2.842170943040401e-14,
+      "endpoint_error": 1.333135334175787e-07,
+      "environment_mm": 0.0,
+      "self_mm": 0.0,
+      "visited": {
+        "L": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "R": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "rolling_fraction": 0.4134000811015913,
+      "wheel_distance_m": [
+        0.299888909230765,
+        0.25330614829599335
+      ],
+      "wheel_peak_torque_nm": [
+        0.26202153109647675,
+        0.2872097651194906
+      ],
+      "wheel_peak_speed_rad_s": [
+        39.63227291721796,
+        58.02545778389094
+      ],
+      "sampled_min_gap_mm": 0.22442821332235852,
+      "failures": [],
+      "flights": []
+    },
+    "support_crosscheck_48": {
+      "cells": 92160,
+      "min_support": 1,
+      "uncertified_cells": 0,
+      "max_off_tread_N": 0.1597374300544851,
+      "max_pitch_bound_deg": 6.677557654598839,
+      "max_load_mg": 1.3961221461531925,
+      "min_load_mg": 0.03400388886481303
+    },
+    "loaded_slip_soft_target_met": false
+  },
+  "beni/stairs_03/stable": {
+    "config": {
+      "robot": "beni",
+      "terrain": {
+        "type": "stairs",
+        "steps": 6,
+        "depth": 0.09,
+        "height": 0.045,
+        "width": 0.6,
+        "friction": 0.6
+      },
+      "style": {
+        "preset": "stable",
+        "min_support": 1,
+        "min_normal_force_n": 0.24680369391885,
+        "contact_gap_tol_m": 0.001,
+        "max_pitch_deg": 35.0,
+        "max_total_force_bw": 1.4,
+        "min_normal_force_bw": null
+      },
+      "duration": [
+        1.5,
+        2.4
+      ],
+      "solver": {
+        "intervals": 240,
+        "warm_start": "./seed.npz",
+        "max_iter": 140,
+        "redistribute_s": null
+      }
+    },
+    "history": [
+      {
+        "ok": false,
+        "status": "Maximum_Iterations_Exceeded",
+        "iters": 140,
+        "wall_s": 34.35096255596727,
+        "setup_s": 0.33444646594580263,
+        "objective": 32.75363415973208,
+        "nx": 5816,
+        "ng": 15667,
+        "mu_last": 2e-07,
+        "inf_pr_last": 0.00016533696071056455,
+        "n": 240,
+        "epsilon": 5e-06,
+        "T": 2.4,
+        "subdivisions": 3,
+        "physical_acceptance": true
+      }
+    ],
+    "seed_sha256": "c405ecfa682ffc26d4d6cf2cc27cab6f410ac472949f68dcbe70273bba77b015",
+    "status": "accepted",
+    "solution_sha256": "bdd3edf23c6a0db37e6fe6695af74a18dc6ad75edc715689e5b1eac8249ed48f",
+    "verification": {
+      "cells": 46080,
+      "min_support": 1,
+      "uncertified_cells": 0,
+      "max_off_tread_N": 0.19961117269030484,
+      "max_pitch_bound_deg": 5.98332217240222,
+      "max_load_mg": 1.3979644773284052,
+      "min_load_mg": 0.03401306693974866,
+      "duration_s": 2.4,
+      "samples": 2401,
+      "sampled_min": 1,
+      "support_seconds": [
+        0.0,
+        1.0340000000000003,
+        1.3659999999999997
+      ],
+      "peak_pitch_deg": 5.975181359519966,
+      "peak_force_bw": 1.3979644773284052,
+      "max_loaded_gap_mm": 0.6922026518230151,
+      "max_off_surface_sum_n": 0.15078840550811815,
+      "peak_loaded_slip_mps": 0.36354317848310536,
+      "max_force_residual_bw": 0.008669726054515494,
+      "max_moment_residual_bw_height": 0.009058148393152587,
+      "max_speed_ratio": 0.21131856079923095,
+      "max_torque_ratio": 0.9836596038131108,
+      "motor_envelope": 0.3992569989471636,
+      "joint_violation_rad": 0.0,
+      "friction_violation_n": 0.0,
+      "endpoint_speed": 9.094947017729282e-13,
+      "endpoint_error": 1.4497724959428027e-07,
+      "environment_mm": 0.0,
+      "self_mm": 0.0,
+      "visited": {
+        "L": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "R": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "rolling_fraction": 0.4564756302311846,
+      "wheel_distance_m": [
+        0.3396698443817863,
+        0.3225731410405934
+      ],
+      "wheel_peak_torque_nm": [
+        0.19596418050623057,
+        0.15854729137060994
+      ],
+      "wheel_peak_speed_rad_s": [
+        41.393500125598166,
+        59.6281912751553
+      ],
+      "sampled_min_gap_mm": 0.18691971962614407,
+      "failures": [],
+      "flights": []
+    },
+    "support_crosscheck_48": {
+      "cells": 92160,
+      "min_support": 1,
+      "uncertified_cells": 0,
+      "max_off_tread_N": 0.18700596809854367,
+      "max_pitch_bound_deg": 5.98332217240222,
+      "max_load_mg": 1.3979644773284052,
+      "min_load_mg": 0.03401306693974866
+    },
+    "loaded_slip_soft_target_met": false
+  }
+}

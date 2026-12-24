@@ -1,0 +1,502 @@
+{
+  "free": {
+    "solution_sha256": "ab0cdec0ec06afb60e1eeb8881611067d0b7ee5f3486b3eb646663ca46baba46",
+    "config": {
+      "robot": "l2w",
+      "terrain": {
+        "type": "stairs",
+        "steps": 6,
+        "depth": 0.3,
+        "height": 0.15,
+        "width": 2.0,
+        "friction": 0.6
+      },
+      "style": {
+        "preset": "free",
+        "min_support": 0,
+        "min_normal_force_n": 4.1888741515920005,
+        "contact_gap_tol_m": 0.001,
+        "max_pitch_deg": null,
+        "max_total_force_bw": null,
+        "min_normal_force_bw": null
+      },
+      "duration": [
+        1.5,
+        12.0
+      ],
+      "solver": {
+        "intervals": 96,
+        "warm_start": "./seed.npz",
+        "max_iter": 200,
+        "redistribute_s": null
+      }
+    },
+    "history": [
+      {
+        "ok": true,
+        "status": "Solve_Succeeded",
+        "iters": 82,
+        "wall_s": 182.08937957894523,
+        "setup_s": 4.656296181026846,
+        "objective": 5.792511671321416,
+        "nx": 19488,
+        "ng": 60178,
+        "mu_last": 1.3208700479786028e-09,
+        "inf_pr_last": 9.346553036734817e-10,
+        "T": 6.420351481157504,
+        "n": 96,
+        "eps": 9e-06,
+        "penalty": 180,
+        "interior": true
+      }
+    ],
+    "verification": {
+      "cells": 12288,
+      "foot_clearance_lower_mm": 0.036497262739687564,
+      "max_off_tread_N": 0.5631223268334827,
+      "min_support": 0,
+      "uncertified_cells": 0,
+      "load_lower_N_by_rank": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_pitch_bound_deg": 51.15674499563902,
+      "min_load_mg": 1.6063550053662226e-07,
+      "max_load_mg": 2.1020924389396654,
+      "sampled_off_surface_sum_n": 0.7552575475753058,
+      "rolling_fraction": 0.37499782942477755,
+      "wheel_distance_m": [
+        0.8051019584528996,
+        0.6501985427584364,
+        1.066340446326969,
+        1.3024738935983435
+      ],
+      "wheel_order": [
+        "FBL",
+        "FAR",
+        "RBL",
+        "RAR"
+      ],
+      "wheel_peak_torque_nm": [
+        7.843809583615717,
+        8.602192998433475,
+        5.940382949092143,
+        4.602097156070121
+      ],
+      "wheel_peak_speed_rad_s": [
+        7.157121383433555,
+        7.410414967297381,
+        15.789698503827292,
+        15.272424375951843
+      ],
+      "wheel_peak_loaded_slip_mps": [
+        0.040541419274080996,
+        0.039269591813299635,
+        0.04087337808998417,
+        0.0422958762296137
+      ],
+      "wheel_forward_distance_m": [
+        2.497093677022282,
+        2.4913523944487315,
+        2.6621449805425303,
+        2.547107550675943
+      ],
+      "duration_s": 6.420351481157504,
+      "samples": 6422,
+      "environment_mm": 0.0,
+      "self_mm": 0.0,
+      "support_seconds": [
+        0.27,
+        0.42999999999999994,
+        3.2030000000000007,
+        0.12299999999999967,
+        2.394351481157504
+      ],
+      "sampled_min": 0,
+      "peak_pitch_deg": 51.139724967763975,
+      "peak_force_bw": 2.101705489199601,
+      "max_loaded_gap_mm": 0.7348411493478535,
+      "peak_loaded_slip_mps": 0.0422958762296137,
+      "max_force_residual_bw": 0.00997169525890965,
+      "max_moment_residual_bw_height": 0.013053917863971145,
+      "max_speed_ratio": 0.4008210784482867,
+      "max_torque_ratio": 0.957139979019351,
+      "motor_envelope": 0.5816251357251854,
+      "joint_violation_rad": 0.0,
+      "friction_violation_n": 0.0,
+      "endpoint_error": 5.484501741648273e-14,
+      "endpoint_speed": 1.0638989689226719e-12,
+      "visited": {
+        "FBL": [
+          0,
+          2,
+          3,
+          6
+        ],
+        "FAR": [
+          0,
+          2,
+          3,
+          6
+        ],
+        "RBL": [
+          0,
+          1,
+          3,
+          4,
+          6
+        ],
+        "RAR": [
+          0,
+          1,
+          3,
+          4,
+          6
+        ]
+      },
+      "failures": []
+    }
+  },
+  "hybrid": {
+    "solution_sha256": "2b43a325a4d0d5c749a9b5662219f8508209161dfd583834cada88fe32dd0233",
+    "config": {
+      "robot": "l2w",
+      "terrain": {
+        "type": "stairs",
+        "steps": 6,
+        "depth": 0.3,
+        "height": 0.15,
+        "width": 2.0,
+        "friction": 0.6
+      },
+      "style": {
+        "preset": "hybrid",
+        "min_support": 2,
+        "min_normal_force_n": 4.1888741515920005,
+        "contact_gap_tol_m": 0.001,
+        "max_pitch_deg": 35.0,
+        "max_total_force_bw": 1.4,
+        "min_normal_force_bw": null
+      },
+      "duration": [
+        1.5,
+        15.0
+      ],
+      "solver": {
+        "intervals": 240,
+        "warm_start": "./seed.npz",
+        "max_iter": 200,
+        "redistribute_s": null
+      }
+    },
+    "history": [
+      {
+        "ok": true,
+        "status": "Solve_Succeeded",
+        "iters": 144,
+        "wall_s": 668.6860039639287,
+        "setup_s": 7.458038093987852,
+        "objective": 4.379112640585996,
+        "nx": 45696,
+        "ng": 129212,
+        "mu_last": 1e-11,
+        "inf_pr_last": 9.441059045656175e-14,
+        "T": 13.141809279487097,
+        "n": 240,
+        "eps": 1.1e-05,
+        "penalty": 180,
+        "interior": false
+      }
+    ],
+    "verification": {
+      "cells": 30720,
+      "foot_clearance_lower_mm": 0.06307427590214465,
+      "max_off_tread_N": 1.194865849388346,
+      "min_support": 2,
+      "uncertified_cells": 0,
+      "load_lower_N_by_rank": [
+        70.80435170932824,
+        40.509954842336754,
+        0.0,
+        0.0
+      ],
+      "max_pitch_bound_deg": 24.6000760051062,
+      "min_load_mg": 0.8000000002087586,
+      "max_load_mg": 1.1635742916719585,
+      "sampled_off_surface_sum_n": 1.1700781127127695,
+      "rolling_fraction": 0.49057620736685215,
+      "wheel_distance_m": [
+        1.0840266794831641,
+        1.2220490029842312,
+        1.4942562405698512,
+        1.1336133421011225
+      ],
+      "wheel_order": [
+        "FBL",
+        "FAR",
+        "RBL",
+        "RAR"
+      ],
+      "wheel_peak_torque_nm": [
+        3.1425071227335732,
+        2.2624199583375955,
+        2.0861892473980594,
+        5.1813218780316985
+      ],
+      "wheel_peak_speed_rad_s": [
+        11.602555546011757,
+        11.453136027293649,
+        11.13013123479395,
+        14.057669979980957
+      ],
+      "wheel_peak_loaded_slip_mps": [
+        0.028735502593206827,
+        0.030060285117510854,
+        0.03068352182928784,
+        0.02602721736516156
+      ],
+      "wheel_forward_distance_m": [
+        2.554121900187072,
+        2.5252133455544445,
+        2.4929971974476093,
+        2.4851167177090723
+      ],
+      "duration_s": 13.141809279487097,
+      "samples": 13143,
+      "environment_mm": 0.0,
+      "self_mm": 0.0,
+      "support_seconds": [
+        0.0,
+        0.0,
+        4.303999999999997,
+        3.562000000000004,
+        5.275809279487096
+      ],
+      "sampled_min": 2,
+      "peak_pitch_deg": 24.594018155583214,
+      "peak_force_bw": 1.1635217237716982,
+      "max_loaded_gap_mm": 0.6497966220281315,
+      "peak_loaded_slip_mps": 0.03068352182928784,
+      "max_force_residual_bw": 0.003511645427984899,
+      "max_moment_residual_bw_height": 0.007472245697279981,
+      "max_speed_ratio": 0.35818836190246406,
+      "max_torque_ratio": 0.4710292616392453,
+      "motor_envelope": 0.37481158314267216,
+      "joint_violation_rad": 0.0,
+      "friction_violation_n": 0.0,
+      "endpoint_error": 1.1102230246251565e-16,
+      "endpoint_speed": 1.4224732503009818e-16,
+      "visited": {
+        "FBL": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "FAR": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "RBL": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "RAR": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "failures": []
+    }
+  },
+  "crawl": {
+    "solution_sha256": "b24f16a9b7039ccef0e656469cf463eade815918666d1157f29f16d4f5a79217",
+    "config": {
+      "robot": "l2w",
+      "terrain": {
+        "type": "stairs",
+        "steps": 6,
+        "depth": 0.3,
+        "height": 0.15,
+        "width": 2.0,
+        "friction": 0.6
+      },
+      "style": {
+        "preset": "crawl",
+        "min_support": 3,
+        "min_normal_force_n": 4.1888741515920005,
+        "contact_gap_tol_m": 0.001,
+        "max_pitch_deg": 35.0,
+        "max_total_force_bw": 1.4,
+        "min_normal_force_bw": null
+      },
+      "duration": [
+        1.5,
+        25.0
+      ],
+      "solver": {
+        "intervals": 180,
+        "warm_start": "./seed.npz",
+        "max_iter": 200,
+        "redistribute_s": null
+      }
+    },
+    "history": [
+      {
+        "ok": true,
+        "status": "Solve_Succeeded",
+        "iters": 53,
+        "wall_s": 186.42979004897643,
+        "setup_s": 7.782875927980058,
+        "objective": 4.557765744110335,
+        "nx": 34296,
+        "ng": 106298,
+        "mu_last": 1e-11,
+        "inf_pr_last": 1.1421835699465532e-12,
+        "T": 17.308607429673952,
+        "n": 180,
+        "eps": 8e-06,
+        "penalty": 180,
+        "interior": false
+      }
+    ],
+    "verification": {
+      "cells": 23040,
+      "foot_clearance_lower_mm": 0.018968855551609876,
+      "max_off_tread_N": 3.2193045137579164,
+      "min_support": 3,
+      "uncertified_cells": 0,
+      "load_lower_N_by_rank": [
+        64.72824754380802,
+        47.874826728216846,
+        5.627069121976355,
+        0.0
+      ],
+      "max_pitch_bound_deg": 28.52838048480264,
+      "min_load_mg": 0.9043216597307688,
+      "max_load_mg": 1.1981124660760554,
+      "sampled_off_surface_sum_n": 3.1041114102610696,
+      "rolling_fraction": 0.5899650881066949,
+      "wheel_distance_m": [
+        1.32364801566767,
+        1.5171964361228587,
+        1.581059164774129,
+        1.4813105097824981
+      ],
+      "wheel_order": [
+        "FBL",
+        "FAR",
+        "RBL",
+        "RAR"
+      ],
+      "wheel_peak_torque_nm": [
+        2.875075970124726,
+        2.121801796129594,
+        2.224779355965253,
+        2.4210528332144987
+      ],
+      "wheel_peak_speed_rad_s": [
+        6.03234681986022,
+        2.595075123355535,
+        4.472843405062817,
+        4.865310374898416
+      ],
+      "wheel_peak_loaded_slip_mps": [
+        0.04207830375463444,
+        0.030835124437285925,
+        0.03551086416847437,
+        0.032229294889252295
+      ],
+      "wheel_forward_distance_m": [
+        2.492299845352493,
+        2.508773304628108,
+        2.5194212198704378,
+        2.485545386317652
+      ],
+      "duration_s": 17.308607429673952,
+      "samples": 17310,
+      "environment_mm": 0.0,
+      "self_mm": 0.0,
+      "support_seconds": [
+        0.0,
+        0.0,
+        0.0,
+        13.826607429673954,
+        3.4819999999999975
+      ],
+      "sampled_min": 3,
+      "peak_pitch_deg": 28.516107386979737,
+      "peak_force_bw": 1.19810496755369,
+      "max_loaded_gap_mm": 0.8013659200830636,
+      "peak_loaded_slip_mps": 0.04207830375463444,
+      "max_force_residual_bw": 0.005578586512771465,
+      "max_moment_residual_bw_height": 0.01622625404591544,
+      "max_speed_ratio": 0.20514600186702267,
+      "max_torque_ratio": 0.45719139616164806,
+      "motor_envelope": 0.2225594098019185,
+      "joint_violation_rad": 0.0,
+      "friction_violation_n": 4.03638169874206e-09,
+      "endpoint_error": 2.220446049250313e-16,
+      "endpoint_speed": 5.440092820663267e-15,
+      "visited": {
+        "FBL": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "FAR": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "RBL": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "RAR": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "failures": []
+    }
+  }
+}
