@@ -88,11 +88,12 @@ def stones(t, sf, beni):
     p = ca.SX.sym('p', 4)
     x, z = p[:2], p[2:]
     margin = 0.101 if sf else 0.006 if beni else 0.012
+    # SF toe/heel half span 92.5 mm, sphere radius 5 mm, plus sampling reserve.
+    reach = 0.106 if sf else 0.027 if beni else 0.067
     lower = min(t.heights)
     distance = ca.inf
     for edge, h in zip(t.edges, t.heights):
         dx = ca.fabs(x - edge - t.depth / 2) - t.depth / 2
         distance = ca.fmin(distance, (z - h) ** 2 + ca.fmax(0, dx + margin) ** 2)
-        reach = 0.097 if sf else 0.027 if beni else 0.067
         lower = ca.fmax(lower, h - (620 if beni else 170) * ca.fmax(0, dx - reach) ** 2)
     return ca.Function('platforms', [p], [distance, lower])

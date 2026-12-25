@@ -1,0 +1,4 @@
+# Tron2 SF diagnostics | 2026-12-25
+[Revision 1](requirements.md) analyzed. [Evidence](experiments.md) distinguishes sampled diagnostics on rejected candidates from feasibility. Rough needs continuous sole checks and endpoint correction. Step Stone needs event-local collision refinement, local load/gap and velocity coupling, and between-knot dynamics checks. No physical infeasibility conclusion. Visualization tron2-sf-diagnostics-20261225.png is in the local visualization directory. No solver runs or business edits. Next action, if authorized, test improved geometry on rough Walk and then tackle stone contact modeling.
+
+2026-12-25 follow-up. [5H.1](../anyterrain-phase5h1/state.md) and [5H.2](../anyterrain-phase5h2/state.md) resolved the six cases. The [integration record](../anyterrain-phase5h-release/experiments.md) locates the preserved diagnostic evidence.

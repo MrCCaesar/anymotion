@@ -157,6 +157,7 @@ def build(task, n, T, eps, seed=None):
     fn = model(r, t)
     stone = t.kind == 'step_stone'
     flat_param = t.kind in ('rough', 'ramp')
+    rough_sole = sf and t.kind == 'rough'
     style = task.style
     stable = style.preset == 'stable'
     mg = r.mass * G
@@ -220,7 +221,7 @@ def build(task, n, T, eps, seed=None):
         shear = points[:2, :]
         cone = ca.vertcat(
             *[
-                (0.48 if sf and t.kind == 'rough' else 0.55) * normal
+                (0.48 if rough_sole else 0.55) * normal
                 - np.cos(angle) * shear[0, :]
                 - np.sin(angle) * shear[1, :]
                 for angle in np.arange(8) * np.pi / 4
@@ -256,7 +257,7 @@ def build(task, n, T, eps, seed=None):
             (effort, -0.95, 0.95),
             (rates + (1 - MOTOR_KNEE) * effort, -0.96, 0.96),
         ]
-        if sf and t.kind == 'rough':
+        if rough_sole:
             R, _, centers = r.tree.sx_frames_fk(q)
             for i, foot in enumerate(r.ee):
                 rot = R[r.tree.frames[foot.frame].parent_joint]
@@ -292,6 +293,11 @@ def build(task, n, T, eps, seed=None):
     args = [U[:, :-2], U[:, 1:-1], U[:, 2:], P[:, :-2], P[:, 1:-1], P[:, 2:], F, W]
     opt.subject_to(constraints, args)
 
+    if rough_sole and seed is not None and eps <= 1e-5:
+        from .sf_clearance import add_clearance
+
+        add_clearance(opt, r, t, fn, U, seed)
+
     if sf and t.kind != 'stairs' and eps <= 1.0e-5:
 
         def center(a, b, c, d, l, h):
@@ -308,6 +314,9 @@ def build(task, n, T, eps, seed=None):
     def support(p, *weights):
         x, z = p[:2], p[2:] - PAD
         if flat_param:
+            # Only three knot heights contain this cubic control point.
+            if rough_sole:
+                weights = weights[1:-1]
             return [(sum(weights) * z, -np.inf, eps)]
         if stone:
             dist = field(ca.vertcat(x, z))[0]
@@ -339,7 +348,9 @@ def build(task, n, T, eps, seed=None):
 
     def clear(a, b, c, d):
         rows = []
-        for s in (0, 0.25, 0.5, 0.75):
+        # A heel can cross the edge of a higher platform between quarter points.
+        samples = 8 if sf and stone else 4
+        for s in np.arange(samples) / samples:
             p = (
                 (1 - s) ** 3 * a
                 + (4 - 6 * s * s + 3 * s**3) * b
@@ -375,7 +386,13 @@ def build(task, n, T, eps, seed=None):
 
     opt.subject_to(move, [P[:2, 2:-3], P[:2, 3:-2], *[W[:, j : n - 2 + j] for j in range(4)]])
     if seed is not None and not beni:
-        opt.minimize(lambda u, ref: 70 * ca.sumsqr(u - ref), [U], params=[seed['U']])
+        # Keep the clearance samples local to the warm trajectory.
+        weight = 2070 if rough_sole and eps <= 1e-5 else 70
+        if sf and stone and eps <= 1e-5:
+            # Local full-body correction. No load or foothold is fixed to the seed.
+            weight += 1000
+            opt.minimize(lambda f, ref: 10 * ca.sumsqr(f - ref), [F], params=[seed['F']])
+        opt.minimize(lambda u, ref: weight * ca.sumsqr(u - ref), [U], params=[seed['U']])
 
     def cost(l, b, h, prior):
         u, v, a = spline(l, b, h, dt)
@@ -450,12 +467,15 @@ def optimize_pair(task, out):
         and task.style.min_support
         and task.style.max_total_force_bw is not None
     )
+    sf_stones = r.name == 'tron2_sf' and task.terrain.kind == 'step_stone'
     history = []
     for eps, mu in stages + [final[r.name]]:
         opt, x0, ids = build(task, n, T, eps, seed)
         opts = {'ipopt.mu_strategy': 'adaptive', 'ipopt.mu_max': mu, 'ipopt.bound_relax_factor': 1e-10}
         for k in ('bound_push', 'bound_frac', 'slack_bound_push', 'slack_bound_frac'):
             opts['ipopt.' + k] = min(mu, 0.0001)
+        if sf_stones and seed is not None and eps <= 1e-5:
+            opts['ipopt.slack_bound_push'] = opts['ipopt.slack_bound_frac'] = 2e-5
         x, info = run_ipopt_nlp(opt, x0, max_iter=config.max_iter, tol=1e-6, ipopt=opts)
         seed = {k: x[idx] for k, idx in ids.items()}
         history.append(dict(info, n=n, epsilon=eps, T=T))
@@ -471,6 +491,8 @@ def optimize_pair(task, out):
     levels = {'tron2_sf': 2, 'tron2_wf': 3, 'beni': 3 if polish else 4}[r.name]
     if task.terrain.kind in ('ramp', 'rough'):
         levels = 0 if r.name == 'tron2_sf' else 2
+    if sf_stones:
+        levels = 1
     if standard_jump:
         levels = 5
     history[-1]['subdivisions'] = levels

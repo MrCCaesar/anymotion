@@ -1,0 +1,6 @@
+# Phase 5H.1 | Tron2 SF rough terrain | Revision 1
+2026-12-25. User explicitly approved 1B and 2B and requested execution through completion and three-style comparison.
+
+- Resolve the three Tron2 SF rough runs on the original robot and seed-9 terrain (3 x 2 m, +/-0.10 m, 0.30 m feature length, 12.5 mm resolution). Use single-level full-body AnyTO contact-implicit optimization with no fixed phases, footholds or support order.
+- Improve full-sole geometry, between-knot collision checking, endpoints and numerical solution. Prefer two force points per foot. May expand to four if needed. Allow longer duration, adaptive refinement and staged solving. Start with Walk, then Stable and Free.
+- Primary target 3/3 physical passes under unchanged Phase 5 Section 12. Reach endpoints, valid contacts within 0 to 1 mm at 1.5 percent BW, minimum 1/1/0 feet with flight allowed only for Free, no terrain/self penetration, normalized floating-base force and moment residuals <=2 percent, speed and torque <=100 percent, joint limits, motor envelope and friction. Use 1 kHz dense checks and conservative support interval checks. Regress earlier Tron2 SF stairs and ramp. Visualize all three optimized styles together.

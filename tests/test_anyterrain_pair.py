@@ -2,18 +2,30 @@
 
 import json
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import numpy as np
 from scipy.spatial.transform import Rotation
 
-from anyterrain import Flat, MotionStyle, Stairs, TerrainTask, load_robot, profile
+from anyterrain import (
+    Flat,
+    MotionStyle,
+    RoughTerrain,
+    Stairs,
+    StepStone,
+    TerrainTask,
+    load_robot,
+    profile,
+)
 from anyterrain.crossing_check import interpolate
 from anyterrain.pair import build, model
 from anyterrain.pair_check import intervals
 from anyterrain.pair_refine import double
+from anyterrain.sf_clearance import add_clearance, cubic_weights, sole_samples
 from anyterrain.spec import PAIR
+from anyto.nlp import NLP
 
 
 class PairStairs(unittest.TestCase):
@@ -91,3 +103,71 @@ class PairStairs(unittest.TestCase):
         phase['F'][5] = 0.02 - phase['F'][2]
         self.assertTrue(np.all(phase['F'][2::3].max(axis=0) > 0.015))
         self.assertGreater(intervals(task, r, phase, 16)['uncertified_cells'], 0)
+
+
+class RoughSole(unittest.TestCase):
+    def test_spheres_and_capsules_match_both_feet(self):
+        root = ET.parse(load_robot('tron2_sf').mjcf_path)
+        for side, sign, order in [('L', 1, (1, 2, 3, 4, 1, 2)), ('R', -1, (2, 1, 4, 3, 2, 1))]:
+            for (local, radius), i in zip(sole_samples(), order, strict=True):
+                kind = 'c' if local.shape[1] == 1 else 'cap'
+                geom = root.find(f".//geom[@name='foot_{side}_{kind}{i}']")
+                self.assertEqual(float(geom.attrib['size']), radius)
+                key = 'pos' if kind == 'c' else 'fromto'
+                ends = np.fromstring(geom.attrib[key], sep=' ').reshape(-1, 3)
+                local[1] *= sign
+                np.testing.assert_allclose(local.T, np.linspace(ends[0], ends[-1], local.shape[1]))
+
+    def test_interior_samples_match_audit(self):
+        n = 6
+        U = np.random.default_rng(1).normal(size=(16, n + 3))
+        s = np.arange(8) / 8
+        sampled = np.lib.stride_tricks.sliding_window_view(U, 4, axis=1) @ cubic_weights(s)
+        expected = interpolate(U, np.zeros((12, n + 1)), n, np.arange(n * 8) / 8)[0]
+        np.testing.assert_allclose(sampled.reshape(16, -1), expected, atol=1e-13)
+
+    def test_clearance_uses_live_states_without_force_inputs(self):
+        r = load_robot('tron2_sf')
+        terrain = RoughTerrain()
+        opt = NLP()
+        U = opt.var(r.nv, 4)
+        seed = np.zeros(U.shape)
+        seed[0] = 0.5
+        add_clearance(opt, r, terrain, model(r, terrain), U, {'U': seed})
+        # All six primitives per foot lie below the terrain on this artificial seed.
+        self.assertEqual(len(opt.blocks), 12)
+        state = np.zeros(opt.nx)
+        state[U] = seed
+        raised = state.copy()
+        raised[U[2]] += 2
+        for fun, idx, lb, _, _, params in opt.blocks:
+            self.assertEqual(idx.shape, (4 * r.nv, 8))
+            self.assertTrue((np.asarray(fun(state[idx], params)) < lb).all())
+            self.assertTrue((np.asarray(fun(raised[idx], params)) > lb).all())
+
+
+class StoneSole(unittest.TestCase):
+    def test_heel_at_a_drop_between_quarter_samples(self):
+        task = TerrainTask('tron2_sf', StepStone(), MotionStyle('walk'))
+        opt, _, ids = build(task, 36, 10, 5e-6)
+        controls = np.vstack([ids['P'][:, i : i + 36] for i in range(4)])
+        (block,) = [b for b in opt.blocks if np.array_equal(b[1], controls)]
+        fun, _, lower, *_ = block
+        # Linear segment across the 90 mm drop. The left heel is still above
+        # platform 3 as the sole drops below its top at s = 1/8.
+        path = np.array([[2.339 + 0.11 * k, 2.05, 0.0105 - 0.020 * k, 0.01042] for k in (-1, 0, 1, 2)])
+        gap = (np.asarray(fun(path.ravel())).ravel() - lower[:, 0]).reshape(-1, 2)
+        self.assertTrue((gap[::2] >= 0).all())
+        self.assertLess(gap[1, 0], 0)
+        self.assertTrue((gap[:, 1] >= 0).all())
+
+    def test_warm_start_does_not_label_contacts(self):
+        task = TerrainTask('tron2_sf', StepStone(), MotionStyle('free'))
+        _, x, ids = build(task, 36, 10, 5e-6)
+        seed = {k: x[v] for k, v in ids.items()}
+        seed['W'][0] = 0
+        opt, _, ids = build(task, 36, 10, 5e-6, seed)
+        w = ids['W'][:, 1:-1]
+        self.assertTrue((np.concatenate(opt.lbx)[w] == 0).all())
+        self.assertTrue((np.concatenate(opt.ubx)[w] >= 1).all())
+        self.assertEqual(ids['F'].shape, (12, 37))

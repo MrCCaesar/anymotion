@@ -1,0 +1,6 @@
+# Phase 5H.2 decisions | 2026-12-25
+
+- Keep two independent 3D forces per foot. Retain distance to the union of all finite top surfaces with a 101 mm inset, full load coupling across the support window, original friction and motion constraints. Increase clearance reach to 106 mm (half span 92.5 mm plus 5 mm radius and a numerical reserve) and sample eight times per interval to catch lip crossings. Full-robot MJCF collision checks remain separate from the proxy.
+- Insert knots in the archived Walk iterate. Use a common numerical warm start for all styles to isolate style changes at equal duration. Apply finite quadratic state and load penalties (1070 and 10) in the final solve. All timing, interior loads and foothold variables remain free within the existing bounds. A common warm start can bias the local optimum.
+- Correct the 288-interval trajectory on 576 intervals. In the sparse fit scale the base equations by 0.003 and pose equations by 1e-5, with 1e-8 for endpoint pose. The original fit was aggressive enough to create torque spikes. No acceptance thresholds changed. Re-evaluate the resulting motion independently.
+- Keep Phase 5G rejected cases and Phase 5H.1 intact. Prefer the new local Step Stone seed for default SF cases when available. Explicit warm starts still take precedence.

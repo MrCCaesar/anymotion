@@ -1,0 +1,352 @@
+{
+  "l2/ramp/free": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "7605c43d02a77d60c0a144df3c4a159e378f736ae9f882ad195070281e83e694"
+  },
+  "l2/ramp/walk": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "8eb1ba1390560536cf2e4bed0e26660cf7e817bfae41974f181cf4e2d3df5f66"
+  },
+  "l2/ramp/crawl": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "e1e9e7cdb20e720c1e70cf3f2338eb5d8b737dc6cdb8037485a74de3acd14117"
+  },
+  "l2/rough/free": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "5109345f6205085a3add0093a5a1300b99c91eccbcdad6ff612d82e8e121243d"
+  },
+  "l2/rough/walk": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "0476eb91f2d2242eca054df104c2a7cc06d7eaa65a426b663c3baa4ed8bfb95a"
+  },
+  "l2/rough/crawl": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "79d563cd8054e061ba37eeb39e1c551cb02dffd1f801b3bc624e1b8fd2e66d90"
+  },
+  "l2/step_stone/free": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "9e59269140f0a249c05475c6675a9ca2123839237b6033fb75ed34b723c1d6d2"
+  },
+  "l2/step_stone/walk": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "0acabd36461951670ce230fa82d1e8fe8ac7e8c01551d0cbb17804b280785c95"
+  },
+  "l2/step_stone/crawl": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "1fb1255eb9ba07a5a72aab5f27b2db66c3dd8030a3dbd12e7a7291de2365d933"
+  },
+  "l2/stairs/free": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "fb02d5411247b3611d44de743887dbe1d97c76cac8449720f7bd9f61cebddf7c"
+  },
+  "l2/stairs/walk": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "751b7eee73ef9b031c4ee066231e0f1ea5dfd7bd0a457076a71e930428a65f70"
+  },
+  "l2/stairs/crawl": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "e8f5514398a4d166db5441e18ce94cbb85cf6f0cdfcae2252bddfca70b7c66c6"
+  },
+  "l2w/ramp/free": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "2b0ce477576e54acc49c8ab4491490ceced25cacd54c3e549ecd2340d467eb95"
+  },
+  "l2w/ramp/hybrid": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "350815cfd1442b9d48c0a3f69836291a766d0b299fab8a89943678dee27d9894"
+  },
+  "l2w/ramp/crawl": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "4ba27f82e0ebcf25837bcd57dcf45b31513fb56a0d265f6373b780c46f9dd001"
+  },
+  "l2w/rough/free": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "6d0e6249b1a23693dd93729a27603b315fb786e6936fc7e9f7fdf8fc834f4ddc"
+  },
+  "l2w/rough/hybrid": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "038c5c467d61514baa0d470b02124b737112684d066667a9daa38102b052c4c2"
+  },
+  "l2w/rough/crawl": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "f80ed111c3d0ac3f88566250a053bf17a8a27d6dc1b35c12d2f1c9d4fc744e0f"
+  },
+  "l2w/step_stone/free": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "915c649b2c28a1191faa63a4d27b6fcc669c54fbc3660000ecbc6088af570c70"
+  },
+  "l2w/step_stone/hybrid": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "044f28d3f29b85cd80e8ebc0371cc512707da98016e07aa2c019f903567bd36b"
+  },
+  "l2w/step_stone/crawl": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "4e02200727029d90a98aec47c854d5e2cc7dadbf26f0c08caddd004dd0295a7e"
+  },
+  "l2w/stairs/free": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "ab0cdec0ec06afb60e1eeb8881611067d0b7ee5f3486b3eb646663ca46baba46"
+  },
+  "l2w/stairs/hybrid": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "2b43a325a4d0d5c749a9b5662219f8508209161dfd583834cada88fe32dd0233"
+  },
+  "l2w/stairs/crawl": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "b24f16a9b7039ccef0e656469cf463eade815918666d1157f29f16d4f5a79217"
+  },
+  "tron2_sf/ramp/free": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "441ef6110a0944de061a52b27fb82da854ec690702f97d602d2785f6c68c5cec"
+  },
+  "tron2_sf/ramp/walk": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "48a8c4dec97743667a262c795681a89d0b3c2577b66197f2c9e462e2afc949e7"
+  },
+  "tron2_sf/ramp/stable": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "1d80d8a35901402a12e892edd720a3425e44b14ed55533ff6b87b487d9306603"
+  },
+  "tron2_sf/rough/free": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "7d721f6016b03323aa425e165b7bbb2227c667e6f61118bfd3a0799f1c2d06cc"
+  },
+  "tron2_sf/rough/walk": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "f12a157824945526da775ab58f5500432f647da53da692bce5949b88607f8384"
+  },
+  "tron2_sf/rough/stable": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "2c29fdaef10e06f62a21d0fd8dcddbb813d91d874435c99e8252ae9a89fca51a"
+  },
+  "tron2_sf/step_stone/free": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "b258885dbd856d9361db4f552477eb49211ce4c3e093231ad7f6bf473606bb9f"
+  },
+  "tron2_sf/step_stone/walk": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "bfe247539ff86f1b2274d9aa4c1cdd31d7a825ec21a547aee42cfe378de508ed"
+  },
+  "tron2_sf/step_stone/stable": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "035a83e00eb98edb26e51910c248d39022199b300ae6d1b2da2e4f84b8221525"
+  },
+  "tron2_sf/stairs/free": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "93702cfe4b5b321033348338be5e0985e4d5664d6cdff6a31ff60d21ef38a08e"
+  },
+  "tron2_sf/stairs/walk": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "24b494c1aa6c89002b249ba6b915424585a09d624da4b28c8c930f95ba438203"
+  },
+  "tron2_sf/stairs/stable": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "398a2d6c0d35d4aaebf6ea7289679060bcb32adae1802dba847cb7cfc3312e72"
+  },
+  "tron2_wf/ramp/free": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "32226867d0123dbf004051f29c1759d38e30235a531de619f997711f06b85844"
+  },
+  "tron2_wf/ramp/hybrid": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "c83fb5542a9c28c0042f2bc893485729d418c6fd3e9cd9e118dbc3e236b60951"
+  },
+  "tron2_wf/ramp/stable": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "a112c6f0d6ac213e70e7009451e8e69124e46ddd0e5383baf313a2081306dd67"
+  },
+  "tron2_wf/rough/free": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "7e7a8d4122a6a74de84e21ac573957955cf487dc0ef9f2587485f1787616034a"
+  },
+  "tron2_wf/rough/hybrid": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "aa6ef511ee9757a0e455df0e0a13ee5438188ce4bc639d3f59682e430a28723a"
+  },
+  "tron2_wf/rough/stable": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "201d6d73cbe8df9ec24e87a3fb41aa579c1f93251ab988950d6cf51dc217afa0"
+  },
+  "tron2_wf/step_stone/free": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "93493484039b51c474a6195c155678bfeaff967aab068b14e2f9f235a3ad1291"
+  },
+  "tron2_wf/step_stone/hybrid": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "a3501b460d7549f65e9d2d3433c489e4337ff7f22811cfa856e57c4d789d3bc3"
+  },
+  "tron2_wf/step_stone/stable": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "bf4d10ca69d676691a31549e77285cfad77ff45ade2c12de12007dfaaa65eb66"
+  },
+  "tron2_wf/stairs/free": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "cf32b4293c3057e2858fe0ecb308e53b65c0e21649407bc5a8ea5e0861966897"
+  },
+  "tron2_wf/stairs/hybrid": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "6aa1fca7abd5a147f6e5306942c15f98135d405c82fe8dbbf5cb77e29b8c7e50"
+  },
+  "tron2_wf/stairs/stable": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "47af8c55cf3f904351bdf216820cdd1a2732bbc3294c9d6c30ea0e6419ff0372"
+  },
+  "beni/ramp/free": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "9373693623eef5ca51339cf1ab0f3ad23bb762d62d7d0629ff159017b63f10cf"
+  },
+  "beni/ramp/hybrid": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "f4165a117520ade8676affa7745bfd305e4c42a899e4313795ccb25c0ae980f6"
+  },
+  "beni/ramp/stable": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "9e1348bd4b50592a50559641007415fa08f2340affb138759055874bb69b2ca8"
+  },
+  "beni/rough/free": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "1f6a52c07ccfd34efefd1cb8f083f3aea621d87a0af61ec886b7579f5620930b"
+  },
+  "beni/rough/hybrid": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "5e9710570a4ba6c352d137378d91b333530dac0aab98ddd8096f9599a238e2b7"
+  },
+  "beni/rough/stable": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "3a687a724e25cda8d34acc53baf6d68a26377c486c95aabab1433b8d4956f0e1"
+  },
+  "beni/step_stone/free": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "1517d2cba1e42da2df96661fede960aaa7a193f8bc104a62be337db3dd2a597c"
+  },
+  "beni/step_stone/hybrid": {
+    "status": "unsuccessful"
+  },
+  "beni/step_stone/stable": {
+    "status": "unsuccessful"
+  },
+  "beni/stairs/free": {
+    "status": "unsuccessful"
+  },
+  "beni/stairs/hybrid": {
+    "status": "unsuccessful"
+  },
+  "beni/stairs/stable": {
+    "status": "unsuccessful"
+  },
+  "beni/ramp_03/free": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "17ee09fb84aa6439ca033eafbf535614705f8fbc34dbece56f4ea9a22f74f843"
+  },
+  "beni/ramp_03/hybrid": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "00f957bdec3833df138899299b517a42c62cfb311cfe804de9529f8c1edfaf22"
+  },
+  "beni/ramp_03/stable": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "49b7acd3c0a6e0da63200567992e8fb40aedd136cd8718779a58233737ec0b2d"
+  },
+  "beni/rough_03/free": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "89716f7a11cf6d1570bf803316b24b9519f5f9dc2bd2378aa91f9b99dfe8be5e"
+  },
+  "beni/rough_03/hybrid": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "cee244d0938de5b1de2b0008cd44f78dd30389d2fc48e986a1ad481f03202a61"
+  },
+  "beni/rough_03/stable": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "3616155c6276cf19de232e1a28aa430596f74975e95aa0775e7b2d427ef89251"
+  },
+  "beni/step_stone_03/free": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "7060f1c629adeff9c4dec55147dbe6dbfe8db4d64d38cf026f273871fa793321"
+  },
+  "beni/step_stone_03/hybrid": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "1d75c2b7cd57a47cda5ffc69de803462a7e972ae5481e91db6f7123aa418289f"
+  },
+  "beni/step_stone_03/stable": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "01e573cb08127bafcad52c33eba10d22431915f09cf540b891e5dc134b860e93"
+  },
+  "beni/stairs_03/free": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "23a4dd61ea2c3f7b1528d225d919f46fb46dc3adb42beb034fb68d3647a76453"
+  },
+  "beni/stairs_03/hybrid": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "d01a7cc137bb9d0be79c54fb0e435c28119c799bac344732d7c7f7bb721de84d"
+  },
+  "beni/stairs_03/stable": {
+    "status": "passed",
+    "changed": [],
+    "sha256": "bdd3edf23c6a0db37e6fe6695af74a18dc6ad75edc715689e5b1eac8249ed48f"
+  }
+}

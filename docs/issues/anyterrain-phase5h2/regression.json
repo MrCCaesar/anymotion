@@ -1,0 +1,56 @@
+{
+  "stairs/walk": {
+    "status": 0,
+    "changed": [],
+    "failures": [],
+    "mesh_sha256": "24b494c1aa6c89002b249ba6b915424585a09d624da4b28c8c930f95ba438203"
+  },
+  "stairs/stable": {
+    "status": 0,
+    "changed": [],
+    "failures": [],
+    "mesh_sha256": "398a2d6c0d35d4aaebf6ea7289679060bcb32adae1802dba847cb7cfc3312e72"
+  },
+  "stairs/free": {
+    "status": 0,
+    "changed": [],
+    "failures": [],
+    "mesh_sha256": "93702cfe4b5b321033348338be5e0985e4d5664d6cdff6a31ff60d21ef38a08e"
+  },
+  "ramp/walk": {
+    "status": 0,
+    "changed": [],
+    "failures": [],
+    "mesh_sha256": "48a8c4dec97743667a262c795681a89d0b3c2577b66197f2c9e462e2afc949e7"
+  },
+  "ramp/stable": {
+    "status": 0,
+    "changed": [],
+    "failures": [],
+    "mesh_sha256": "1d80d8a35901402a12e892edd720a3425e44b14ed55533ff6b87b487d9306603"
+  },
+  "ramp/free": {
+    "status": 0,
+    "changed": [],
+    "failures": [],
+    "mesh_sha256": "441ef6110a0944de061a52b27fb82da854ec690702f97d602d2785f6c68c5cec"
+  },
+  "rough/walk": {
+    "status": 0,
+    "changed": [],
+    "failures": [],
+    "mesh_sha256": "f12a157824945526da775ab58f5500432f647da53da692bce5949b88607f8384"
+  },
+  "rough/stable": {
+    "status": 0,
+    "changed": [],
+    "failures": [],
+    "mesh_sha256": "2c29fdaef10e06f62a21d0fd8dcddbb813d91d874435c99e8252ae9a89fca51a"
+  },
+  "rough/free": {
+    "status": 0,
+    "changed": [],
+    "failures": [],
+    "mesh_sha256": "7d721f6016b03323aa425e165b7bbb2227c667e6f61118bfd3a0799f1c2d06cc"
+  }
+}

@@ -50,6 +50,21 @@ def render(folder, fps=30):
     model.vis.headlight.ambient[:] = 0.26
     model.vis.quality.shadowsize = 1024
     model.vis.quality.offsamples = 2 if task.terrain.kind == 'stairs' and r.name != 'g1' else 0
+    if r.name == 'tron2_sf' and task.terrain.kind == 'rough':
+        camera.azimuth, camera.elevation, camera.distance = 119, -17, 1.86
+        model.vis.headlight.diffuse[:] = 0.5
+        model.vis.headlight.ambient[:] = 0.38
+        model.vis.quality.offsamples = 2
+        floor = model.material('studio_floor_mat')
+        floor.texrepeat[:] = 4
+        model.geom_matid[model.geom_type == mj.mjtGeom.mjGEOM_HFIELD] = floor.id
+    if r.name == 'tron2_sf' and task.terrain.kind == 'step_stone':
+        camera.azimuth, camera.elevation, camera.distance = 115, -13, 2.0
+        model.vis.headlight.diffuse[:] = 0.5
+        model.vis.headlight.ambient[:] = 0.38
+        # Lighter platforms make the dark sole and its clearance visible.
+        platforms = (model.geom_bodyid == 0) & (model.geom_type == mj.mjtGeom.mjGEOM_BOX)
+        model.geom_rgba[platforms, :3] += 0.22
     frames = round(t[-1] * fps)
     ids = np.rint(np.interp(np.linspace(0, t[-1], frames), t, np.arange(len(t)))).astype(int)
     cmd = [
@@ -163,7 +178,7 @@ def compare(folders, output):
     groups = {}
     courses = {}
     unsolved = []
-    for folder in map(Path, folders):
+    for folder in folders:
         config = TerrainTask.read(folder / 'config.json')
         key = (config.robot, config.terrain, config.style.min_normal_force_n, config.style.contact_gap_tol_m)
         scaled = config.course_id.endswith('_03')
@@ -182,6 +197,7 @@ def compare(folders, output):
                 'legs': [s.name for s in model.supports],
                 'label': label,
                 'dimensions': dimensions,
+                'stones': len(config.terrain.heights) if config.terrain.kind == 'step_stone' else 0,
                 'force': config.style.min_normal_force_n,
                 'gap': 1000 * config.style.contact_gap_tol_m,
                 'runs': [],
@@ -237,6 +253,8 @@ def compare(folders, output):
                     ),
                 )
             )
+        elif config.robot == 'tron2_sf' and 'slip_speed' in tr:
+            traces = np.column_stack((traces, tr['slip_speed']))
         # Keep vertical total separate from local normal loads on inclined surfaces.
         if 'normal_force' in tr:
             traces[:, 2 : 2 + len(model.supports)] = tr['normal_force']

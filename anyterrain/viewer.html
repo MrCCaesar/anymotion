@@ -31,6 +31,8 @@ small{display:block;color:#587085;font-size:12px}
 .foot b{width:26px}.foot output{text-align:right;width:44px}
 canvas{width:100%;min-width:0;display:block;cursor:crosshair;touch-action:none}
 .foot canvas{height:11px;flex:1;border-radius:3px}
+.stones{display:flex;gap:5px;padding:10px 0 2px}
+.stones span{flex:1;text-align:center;background:#edf2f7;border-radius:4px;color:#61758b;font-size:12px;line-height:24px;font-weight:600}
 .chart{height:92px}.row{margin:10px 0 6px;justify-content:space-between;font-size:12px;font-weight:600}
 .row span:last-child{color:#597189;font-weight:400}
 .summary{padding:18px 22px;overflow:auto}
@@ -52,7 +54,7 @@ select{font-size:13px}
 
 #filters{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 #filters select{font-size:20px;letter-spacing:-.5px;font-weight:700}
-#spec{text-align:right}#overview{margin-top:18px}#overview tr[data-current]{background:#eaf6f3}
+#spec{text-align:right}#overview{margin-top:18px;scroll-margin-top:95px}#results{font-size:13px;color:#08685e;text-decoration:none;margin-left:16px}#results:hover{text-decoration:underline}#overview tr[data-current]{background:#eaf6f3}
 #overview td:nth-child(-n+3),#overview th:nth-child(-n+3){text-align:left}
 #overview button{padding:3px 8px;font-size:12px}
 @media(max-width:760px){header{align-items:start;flex-direction:column}#spec{text-align:left}}
@@ -63,7 +65,7 @@ select{font-size:13px}
 #grid.single{max-width:740px;margin-inline:auto}
 </style>
 <main>
-<header><div><div class="brand"><svg width="26" height="21" viewBox="0 0 26 21"><path d="M1 18H9V11H17V4H25" fill="none" stroke="#16877e" stroke-width="5"/></svg>AnyTerrain</div>
+<header><div><div class="brand"><svg width="26" height="21" viewBox="0 0 26 21"><path d="M1 18H9V11H17V4H25" fill="none" stroke="#16877e" stroke-width="5"/></svg>AnyTerrain</div><a href="#overview" id="results" hidden></a>
 <div id="filters"><select id="robot" aria-label="Robot"></select><select id="terrain" aria-label="Terrain"></select><select id="style" aria-label="Motion style"></select></div></div>
 <div class="sub" id="spec"><b id="dimensions"></b><br>Full-body contact-implicit optimization &nbsp;·&nbsp; AnyTO</div></header>
 <nav>
@@ -100,8 +102,11 @@ for(const values of /*UNSOLVED*/){
 }
 for(const name of new Set(groups.map(g=>g.robot)))robot.add(new Option(name,name))
 const accepted=groups.reduce((n,g)=>n+g.runs.length,0)
-get('count').textContent=accepted+' accepted · '+get('attempts').rows.length+' unsuccessful'
-get('overview').hidden=groups.length===1
+const failed=get('attempts').rows.length,totalRuns=accepted+failed
+const rate=fmt(100*accepted/totalRuns,1)+'%'
+get('results').textContent=accepted+' / '+totalRuns+' accepted · '+rate+' ↓'
+get('count').textContent=accepted+' accepted · '+failed+' unsuccessful · '+rate
+get('results').hidden=get('overview').hidden=groups.length===1
 for(const [i,g] of groups.entries()){
  for(const r of g.runs){
    const s=r.stats,row=get('all').insertRow()
@@ -152,28 +157,37 @@ const wheeled='rolling_fraction' in runs[0].stats
 const highSlip=runs.filter(r=>wheeled && r.stats.peak_loaded_slip_mps>0.05)
 get('warning').hidden=!highSlip.length
 get('warning').textContent='Peak loaded slip exceeds the 0.05 m/s soft target for '+highSlip.map(r=>r.name+' ('+fmt(r.stats.peak_loaded_slip_mps,3)+' m/s)').join(' and ')+'.'
-const N=legs.length, mask=2+N, pitch=2+2*N, spin=pitch+4+N, distance=spin+N, slipIndex=distance+N, hub=slipIndex+N, torque=hub+N
+const N=legs.length, mask=2+N, pitch=2+2*N, spin=pitch+4+N, distance=spin+N, slipIndex=wheeled?distance+N:spin, hub=slipIndex+N, torque=hub+N
 const series=i=>legs.map((_,j)=>i+j)
 const maxForce=Math.ceil(Math.max(...runs.map(r=>r.data.reduce((v,d)=>Math.max(v,...d.slice(2,mask)),0)))/50)*50;
 const pitchLimit=5*Math.ceil(Math.max(45,...runs.map(r=>r.stats.peak_pitch_deg))/5)
 const charts=[['Normal force',0,maxForce,series(2),'N'],['Trunk pitch',-pitchLimit,pitchLimit,[pitch],'°'],['CoM height',0,2,[pitch+1],'m'],['CoM vertical acceleration',-12,30,[pitch+2],'m/s²'],['Base force residual',0,2,[pitch+3],'% BW']];
 get('rollingNote').hidden=get('wheelHeading').hidden=!wheeled
+const slipChart=['Loaded slip',0,Math.max(.08,Math.ceil(100*Math.max(...runs.map(r=>r.stats.peak_loaded_slip_mps)))/100),series(slipIndex),'m/s']
+if(!wheeled && runs.every(r=>r.data[0].length===slipIndex+N+1))charts.push(slipChart)
 if(wheeled){
  get('legend').insertAdjacentHTML('beforeend','<i class="dot" style="background:#f58e0b"></i>Wheel rotation')
 
  const peak=(i,min)=>Math.max(min,...runs.map(r=>r.data.reduce((v,d)=>Math.max(v,...d.slice(i,i+N).map(Math.abs)),0)))
  const rate=Math.ceil(peak(spin,1)),dist=Math.ceil(peak(distance,1))
- charts.push(['Wheel spin',-rate,rate,series(spin),'rad/s'],['Rolling distance',0,dist,series(distance),'m'],['Loaded slip',0,Math.max(.08,Math.ceil(100*Math.max(...runs.map(r=>r.stats.peak_loaded_slip_mps)))/100),series(slipIndex),'m/s'],['Wheel torque utilization',0,100,series(torque),'%'])
+ charts.push(['Wheel spin',-rate,rate,series(spin),'rad/s'],['Rolling distance',0,dist,series(distance),'m'],slipChart,['Wheel torque utilization',0,100,series(torque),'%'])
 }
 function init(r,j){
  const s=r.stats,el=document.createElement('article'),accent=['#ad582a','#205fad','#007a70'][j%3];
  r.T=s.duration_s;r.el=el;el.style.setProperty('--color',accent)
- el.innerHTML='<div class="headline"><h2>'+r.name+'</h2><span class="tag">Min. '+r.minimum+(wheeled?' wheels':' feet')+'</span></div>'+
+ el.innerHTML='<div class="headline"><h2>'+r.name+'</h2><span class="tag">Min. '+r.minimum+(wheeled?' wheels':r.minimum===1?' foot':' feet')+'</span></div>'+
  '<div class="stage"><video muted playsinline preload="auto"></video><span class="stamp"></span></div>'+
  '<div class="metrics">'+['Support','Vertical load','Pitch'].map(x=>'<div><small>'+x+'</small><b></b></div>').join('')+'</div>'+
  '<div class="traces"><div class="row"><span>Stance timeline</span><span>Normal load</span></div>'+
  legs.map((leg,i)=>'<div class="foot"><b style="color:'+colors[i]+'">'+leg+'</b><canvas></canvas><output></output></div>').join('')+
  '<div class="row"><select aria-label="Plot series">'+charts.map((c,i)=>'<option value="'+i+'">'+c[0]+'</option>').join('')+'</select><span class="scale"></span></div><canvas class="chart"></canvas></div>';
+ if(g.stones){
+  const strip=document.createElement('div')
+  strip.className='stones';strip.title='Supporting platform by foot'
+  for(let k=0;k<g.stones;k++)strip.append(document.createElement('span'))
+  el.querySelector('.traces').prepend(strip)
+  r.stones=strip.children
+ }
  if(wheeled){
   el.querySelector('.traces').insertAdjacentHTML('beforeend',
    '<div class="roll">Effective rolling fraction <b>'+fmt(100*s.rolling_fraction,1)+'%</b></div>'+
@@ -250,6 +264,12 @@ function sync(r,hard){
  r.stamp.textContent=fmt(t)+' / '+fmt(r.T)+' s'
  r.metrics[0].textContent=d[1]+' / '+N;r.metrics[1].textContent=fmt(d.at(-1)/r.weight)+' BW';r.metrics[2].textContent=fmt(d[pitch],1)+'°'
  r.forces.forEach((x,i)=>x.textContent=fmt(Math.max(d[2+i],0),0)+' N')
+ if(r.stones)Array.from(r.stones).forEach((tile,k)=>{
+  const on=legs.filter((leg,i)=>d[mask+i]&&d[pitch+4+i]===k)
+  tile.textContent=[k,...on].join(' ')
+  tile.style.background=on.length>1?'#274662':on.length?colors[legs.indexOf(on[0])]:''
+  tile.style.color=on.length?'white':''
+ })
  if(wheeled)r.wheels.forEach((row,i)=>{
   const cell=row.children,active=d[mask+i],slip=d[slipIndex+i]
   cell[1].textContent=fmt(d[spin+i])

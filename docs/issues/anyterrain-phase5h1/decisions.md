@@ -1,0 +1,7 @@
+# Phase 5H.1 decisions
+
+Keep the original two wrench points per foot. Evaluate all four sphere centres and both finite capsule axes for collision, including unloaded feet. At eight times per interval identify near-ground points on the seed (0.25 mm search threshold, 17 points per capsule) and impose a 0.16 mm normal clearance there using the unknown full-body spline. Reuse the original knot constraints. This targeted sampling does not prove continuous collision freedom. Check the final motion independently using MuJoCo at 1 kHz.
+
+Only three integer knots receive a nonzero contribution from each interior cubic height control. Couple that control to the three loads to avoid holding down an unloaded foot two knots before landing. Keep all force and state variables free within their original bounds and keep the horizontal coupling. Retain the full interval support checks and all physical thresholds. Increase the warm-state regularizer from 70 to 2070 for the rough final solve to limit motion away from geometry samples. A warm start influences the local solution and does not prescribe contact switches.
+
+Keep previous Phase 5G outputs intact. Use portable sibling seeds for the three new cases. Default rough SF presets prefer these new case configurations when available. Explicit warm-start overrides still take precedence. The visual comparison uses the original terrain mesh with the existing studio checker material and a closer camera. All rendering changes are visual only.

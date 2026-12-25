@@ -112,9 +112,15 @@ def refine(r, phase, levels=2, iterations=3, support_task=None, terrain=None):
     cols[:, force] = col[force] - 3 * nv + nv * count + np.arange(count)[:, None] * nf
     cols = cols.ravel()
     pos = (P[:, :-2] + 4 * P[:, 1:-1] + P[:, 2:]) / 6
+    sf_stones = sf and terrain is not None and terrain.kind == 'step_stone'
     scales = np.ones(e.numel())
     scales[:6] = 0.0002 if beni else 0.0004
     scales[6:] = 1e-6
+    if sf_stones:
+        # Avoid amplifying interpolation errors into large joint accelerations.
+        # The independent dense audit still applies the original physical limits.
+        scales[:6] = 0.003
+        scales[6:] = 1e-5
     if not sf:
         scales[-2:] = 0.00015
     scales = np.tile(scales, count)
@@ -128,6 +134,8 @@ def refine(r, phase, levels=2, iterations=3, support_task=None, terrain=None):
         step_f[:] = 0
     du = np.r_[du, step_f.T.ravel()]
     sc = scales.reshape(count, -1)
+    if sf_stones:
+        sc[[0, -1], 6:] = 1e-8
     if support_task is not None:
         sc[:, 10:12] = 0.00022
         sc[:, [6, 8]] = 3e-5

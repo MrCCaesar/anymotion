@@ -1,0 +1,370 @@
+{
+  "free": {
+    "config": {
+      "robot": "tron2_sf",
+      "terrain": {
+        "type": "rough",
+        "length": 3.0,
+        "width": 2.0,
+        "friction": 0.6,
+        "amplitude": 0.1,
+        "correlation_length": 0.3,
+        "resolution": 0.0125,
+        "seed": 9
+      },
+      "style": {
+        "preset": "free",
+        "min_support": 0,
+        "min_normal_force_n": 5.2476633,
+        "contact_gap_tol_m": 0.001,
+        "max_pitch_deg": null,
+        "max_total_force_bw": null,
+        "min_normal_force_bw": null
+      },
+      "duration": [
+        1.5,
+        8.1
+      ],
+      "solver": {
+        "intervals": 130,
+        "warm_start": "./seed.npz",
+        "max_iter": 100,
+        "redistribute_s": null
+      }
+    },
+    "seed_sha256": "c22cf80b050b8a85c4fa1fdbf4e6503ffdf3faa14293bc0c5cd07fe905dcdded",
+    "previous": {
+      "failures": [
+        "clearance",
+        "endpoints"
+      ],
+      "environment_mm": 1.1183784170146986,
+      "endpoint_error": 1.2638419566381512e-05
+    },
+    "solver": {
+      "ok": true,
+      "status": "Solve_Succeeded",
+      "iters": 52,
+      "wall_s": 75.70027705898974,
+      "setup_s": 1.730414182995446,
+      "objective": 27.23439171389041,
+      "nx": 4494,
+      "ng": 13167,
+      "mu_last": 3.181153312090489e-08,
+      "inf_pr_last": 1.7881867427765874e-11,
+      "n": 130,
+      "epsilon": 5e-06,
+      "T": 8.1,
+      "subdivisions": 0,
+      "physical_acceptance": true
+    },
+    "physical": {
+      "cells": 8320,
+      "min_support": 1,
+      "uncertified_cells": 0,
+      "max_off_tread_N": 0.11383621425311892,
+      "max_pitch_bound_deg": 8.385071457375712,
+      "max_load_mg": 1.3555192155058313,
+      "min_load_mg": 0.6922891942593908,
+      "duration_s": 8.1,
+      "samples": 8101,
+      "sampled_min": 1,
+      "support_seconds": [
+        0.0,
+        7.018000000000002,
+        1.0819999999999983
+      ],
+      "peak_pitch_deg": 8.294249279457015,
+      "peak_force_bw": 1.351694975994766,
+      "max_loaded_gap_mm": 0.8433490692432677,
+      "max_off_surface_sum_n": 0.10516533713735164,
+      "peak_loaded_slip_mps": 0.25510335507478626,
+      "max_force_residual_bw": 0.013637360046846712,
+      "max_moment_residual_bw_height": 0.006099882931278962,
+      "max_speed_ratio": 0.20004909518021252,
+      "max_torque_ratio": 0.9301931517665756,
+      "motor_envelope": 0.2810819591927493,
+      "joint_violation_rad": 0.0,
+      "friction_violation_n": 0.0,
+      "endpoint_speed": 1.7763568394002505e-15,
+      "endpoint_error": 3.618958431539365e-15,
+      "environment_mm": 0.0,
+      "self_mm": 0.0,
+      "visited": {
+        "L": [
+          0
+        ],
+        "R": [
+          0
+        ]
+      },
+      "sampled_min_gap_mm": 0.3555694391159508,
+      "failures": [],
+      "flights": []
+    },
+    "intervals128": {
+      "cells": 16640,
+      "min_support": 1,
+      "uncertified_cells": 0,
+      "max_off_tread_N": 0.10953710539801817,
+      "max_pitch_bound_deg": 8.385071457375712,
+      "max_load_mg": 1.3555192155058313,
+      "min_load_mg": 0.6922891942593908
+    },
+    "playback_250hz": {
+      "slip_median_mps": 0.007347285142652136,
+      "slip_p95_mps": 0.042673078898517236,
+      "pitch_rms_deg": 7.705379543894697,
+      "double_support_percent": 13.358024691358004,
+      "swing_counts_by_foot": [
+        7,
+        6
+      ]
+    }
+  },
+  "walk": {
+    "config": {
+      "robot": "tron2_sf",
+      "terrain": {
+        "type": "rough",
+        "length": 3.0,
+        "width": 2.0,
+        "friction": 0.6,
+        "amplitude": 0.1,
+        "correlation_length": 0.3,
+        "resolution": 0.0125,
+        "seed": 9
+      },
+      "style": {
+        "preset": "walk",
+        "min_support": 1,
+        "min_normal_force_n": 5.2476633,
+        "contact_gap_tol_m": 0.001,
+        "max_pitch_deg": 35.0,
+        "max_total_force_bw": 1.4,
+        "min_normal_force_bw": null
+      },
+      "duration": [
+        1.5,
+        8.2
+      ],
+      "solver": {
+        "intervals": 130,
+        "warm_start": "./seed.npz",
+        "max_iter": 100,
+        "redistribute_s": null
+      }
+    },
+    "seed_sha256": "ffd61412130abab470ed74a9d7b9661bb5aa9b68fba7183de1f2d65e6e4d342e",
+    "previous": {
+      "failures": [
+        "clearance",
+        "endpoints"
+      ],
+      "environment_mm": 1.1159639769316325,
+      "endpoint_error": 1.2889290110018722e-05
+    },
+    "solver": {
+      "ok": true,
+      "status": "Solve_Succeeded",
+      "iters": 51,
+      "wall_s": 73.71282267407514,
+      "setup_s": 1.690473294002004,
+      "objective": 27.285578271941507,
+      "nx": 4494,
+      "ng": 13166,
+      "mu_last": 4.370513400704099e-08,
+      "inf_pr_last": 1.569707922671748e-10,
+      "n": 130,
+      "epsilon": 5e-06,
+      "T": 8.2,
+      "subdivisions": 0,
+      "physical_acceptance": true
+    },
+    "physical": {
+      "cells": 8320,
+      "min_support": 1,
+      "uncertified_cells": 0,
+      "max_off_tread_N": 0.11282375685334137,
+      "max_pitch_bound_deg": 8.431320390356328,
+      "max_load_mg": 1.3531998658992952,
+      "min_load_mg": 0.7036625423496576,
+      "duration_s": 8.2,
+      "samples": 8201,
+      "sampled_min": 1,
+      "support_seconds": [
+        0.0,
+        7.101000000000001,
+        1.0989999999999993
+      ],
+      "peak_pitch_deg": 8.301646860572749,
+      "peak_force_bw": 1.3520308774399301,
+      "max_loaded_gap_mm": 0.8426116578579032,
+      "max_off_surface_sum_n": 0.1013371752414329,
+      "peak_loaded_slip_mps": 0.24773332224075884,
+      "max_force_residual_bw": 0.013457475997465114,
+      "max_moment_residual_bw_height": 0.005868983005201624,
+      "max_speed_ratio": 0.19947811638505,
+      "max_torque_ratio": 0.9302542504257567,
+      "motor_envelope": 0.2773657667090931,
+      "joint_violation_rad": 0.0,
+      "friction_violation_n": 0.0,
+      "endpoint_speed": 0.0,
+      "endpoint_error": 4.1946323801542174e-13,
+      "environment_mm": 0.0,
+      "self_mm": 0.0,
+      "visited": {
+        "L": [
+          0
+        ],
+        "R": [
+          0
+        ]
+      },
+      "sampled_min_gap_mm": 0.35524512985399814,
+      "failures": [],
+      "flights": []
+    },
+    "intervals128": {
+      "cells": 16640,
+      "min_support": 1,
+      "uncertified_cells": 0,
+      "max_off_tread_N": 0.10853198995535128,
+      "max_pitch_bound_deg": 8.431320390356328,
+      "max_load_mg": 1.3531998658992952,
+      "min_load_mg": 0.7036625423496576
+    },
+    "playback_250hz": {
+      "slip_median_mps": 0.007383541929288459,
+      "slip_p95_mps": 0.04211290248020728,
+      "pitch_rms_deg": 7.7033081183237,
+      "double_support_percent": 13.402439024390237,
+      "swing_counts_by_foot": [
+        7,
+        6
+      ]
+    }
+  },
+  "stable": {
+    "config": {
+      "robot": "tron2_sf",
+      "terrain": {
+        "type": "rough",
+        "length": 3.0,
+        "width": 2.0,
+        "friction": 0.6,
+        "amplitude": 0.1,
+        "correlation_length": 0.3,
+        "resolution": 0.0125,
+        "seed": 9
+      },
+      "style": {
+        "preset": "stable",
+        "min_support": 1,
+        "min_normal_force_n": 5.2476633,
+        "contact_gap_tol_m": 0.001,
+        "max_pitch_deg": 35.0,
+        "max_total_force_bw": 1.4,
+        "min_normal_force_bw": null
+      },
+      "duration": [
+        1.5,
+        8.4
+      ],
+      "solver": {
+        "intervals": 130,
+        "warm_start": "./seed.npz",
+        "max_iter": 100,
+        "redistribute_s": null
+      }
+    },
+    "seed_sha256": "de20ec713859d2d1e9ec4730bf9f0531dc40fdafa22ccf10b059e89c2b2052fb",
+    "previous": {
+      "failures": [
+        "clearance"
+      ],
+      "environment_mm": 1.071894501862342,
+      "endpoint_error": 1.0352899167395202e-06
+    },
+    "solver": {
+      "ok": true,
+      "status": "Solve_Succeeded",
+      "iters": 56,
+      "wall_s": 80.900855122949,
+      "setup_s": 1.6791768530383706,
+      "objective": 71.00050135762484,
+      "nx": 4494,
+      "ng": 13164,
+      "mu_last": 1.3884953916198367e-08,
+      "inf_pr_last": 5.84542718217455e-11,
+      "n": 130,
+      "epsilon": 5e-06,
+      "T": 8.4,
+      "subdivisions": 0,
+      "physical_acceptance": true
+    },
+    "physical": {
+      "cells": 8320,
+      "min_support": 1,
+      "uncertified_cells": 0,
+      "max_off_tread_N": 0.10044267578664076,
+      "max_pitch_bound_deg": 7.632978553165376,
+      "max_load_mg": 1.2501119695036296,
+      "min_load_mg": 0.7809238820505842,
+      "duration_s": 8.4,
+      "samples": 8401,
+      "sampled_min": 1,
+      "support_seconds": [
+        0.0,
+        7.306000000000001,
+        1.0939999999999992
+      ],
+      "peak_pitch_deg": 7.601350872978876,
+      "peak_force_bw": 1.2487549754396134,
+      "max_loaded_gap_mm": 0.8518297415425728,
+      "max_off_surface_sum_n": 0.0914402481636364,
+      "peak_loaded_slip_mps": 0.24310981181948377,
+      "max_force_residual_bw": 0.012574966905728445,
+      "max_moment_residual_bw_height": 0.005581276010505538,
+      "max_speed_ratio": 0.19875987195005432,
+      "max_torque_ratio": 0.8875610960712678,
+      "motor_envelope": 0.2602554060023512,
+      "joint_violation_rad": 0.0,
+      "friction_violation_n": 0.0,
+      "endpoint_speed": 1.7763568394002505e-15,
+      "endpoint_error": 1.3322676295501878e-15,
+      "environment_mm": 0.0,
+      "self_mm": 0.0,
+      "visited": {
+        "L": [
+          0
+        ],
+        "R": [
+          0
+        ]
+      },
+      "sampled_min_gap_mm": 0.36251586600071267,
+      "failures": [],
+      "flights": []
+    },
+    "intervals128": {
+      "cells": 16640,
+      "min_support": 1,
+      "uncertified_cells": 0,
+      "max_off_tread_N": 0.09591087195690184,
+      "max_pitch_bound_deg": 7.632978553165376,
+      "max_load_mg": 1.2501119695036296,
+      "min_load_mg": 0.7809238820505842
+    },
+    "playback_250hz": {
+      "slip_median_mps": 0.007642218582313255,
+      "slip_p95_mps": 0.041494071412242844,
+      "pitch_rms_deg": 7.20811252338732,
+      "double_support_percent": 13.023809523809513,
+      "swing_counts_by_foot": [
+        7,
+        6
+      ]
+    }
+  }
+}
